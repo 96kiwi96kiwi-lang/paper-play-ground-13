@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 17 (odd, 2026-11-28): order-blueprint metadata floor
+
+Wired `orderBlueprintReason` into the persistent OrderManager so a present `blueprint`, `orderBlueprint`, or `clientBlueprint` is refused before any adapter call, matching the order-architecture pattern.
+
+- Helper in `src/lib/orders/order-blueprint.ts`.
+- Tests in `tests/order-blueprint.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_BLUEPRINT_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-architecture, order-framework, etc.) remain in place.
+
 ## Hour 15 (odd, 2026-11-28): order-architecture metadata floor
 
 Wired `orderArchitectureReason` into the persistent OrderManager so a present `architecture`, `orderArchitecture`, or `clientArchitecture` is refused before any adapter call, matching the order-framework pattern.
