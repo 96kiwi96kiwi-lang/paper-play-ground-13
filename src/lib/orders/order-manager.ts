@@ -69,6 +69,7 @@ import { orderShapeReason } from "./order-shape";
 import { orderStructureReason } from "./order-structure";
 import { orderFrameworkReason } from "./order-framework";
 import { orderArchitectureReason } from "./order-architecture";
+import { orderBlueprintReason } from "./order-blueprint";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -224,6 +225,8 @@ export class OrderManager {
     if (frameworkReason) return { ok: false, reason: frameworkReason };
     const architectureReason = orderArchitectureReason(req.architecture, req.orderArchitecture, req.clientArchitecture);
     if (architectureReason) return { ok: false, reason: architectureReason };
+    const blueprintReason = orderBlueprintReason(req.blueprint, req.orderBlueprint, req.clientBlueprint);
+    if (blueprintReason) return { ok: false, reason: blueprintReason };
     return { ok: true };
   }
 
