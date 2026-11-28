@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 23 (odd, 2026-11-28): order-composition metadata floor
+
+Wired `orderCompositionReason` into the persistent OrderManager so a present `composition`, `orderComposition`, or `clientComposition` is refused before any adapter call, matching the order-layout pattern.
+
+- Helper in `src/lib/orders/order-composition.ts`.
+- Tests in `tests/order-composition.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_COMPOSITION_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-layout, order-design, etc.) remain in place.
+
 ## Hour 21 (odd, 2026-11-28): order-layout metadata floor
 
 Wired `orderLayoutReason` into the persistent OrderManager so a present `layout`, `orderLayout`, or `clientLayout` is refused before any adapter call, matching the order-design pattern.
