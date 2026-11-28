@@ -235,6 +235,8 @@ import { orderMotifReason } from "./order-motif";
 import { orderPatternReason } from "./order-pattern";
 import { orderFormReason } from "./order-form";
 import { orderShapeReason } from "./order-shape";
+import { orderStructureReason } from "./order-structure";
+import { orderFrameworkReason } from "./order-framework";
 import { orderUserReason } from "./order-user";
 import { orderKindReason } from "./order-kind";
 import { orderLegReason } from "./order-leg";
@@ -640,6 +642,12 @@ export type OrderIntent = {
   shape?: unknown;
   orderShape?: unknown;
   clientShape?: unknown;
+  structure?: unknown;
+  orderStructure?: unknown;
+  clientStructure?: unknown;
+  framework?: unknown;
+  orderFramework?: unknown;
+  clientFramework?: unknown;
   user?: unknown;
   orderUser?: unknown;
   clientUser?: unknown;
@@ -1751,6 +1759,20 @@ export class OrderManager {
 
     const shape = orderShapeReason(intent.shape, intent.orderShape, intent.clientShape);
     if (shape) return this.fail(shape);
+
+    const structure = orderStructureReason(
+      intent.structure,
+      intent.orderStructure,
+      intent.clientStructure,
+    );
+    if (structure) return this.fail(structure);
+
+    const framework = orderFrameworkReason(
+      intent.framework,
+      intent.orderFramework,
+      intent.clientFramework,
+    );
+    if (framework) return this.fail(framework);
 
     const user = orderUserReason(intent.user, intent.orderUser, intent.clientUser);
     if (user) return this.fail(user);
