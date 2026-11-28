@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 19 (odd, 2026-11-28): order-design metadata floor
+
+Wired `orderDesignReason` into the persistent OrderManager so a present `design`, `orderDesign`, or `clientDesign` is refused before any adapter call, matching the order-blueprint pattern.
+
+- Helper in `src/lib/orders/order-design.ts`.
+- Tests in `tests/order-design.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_DESIGN_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-blueprint, order-architecture, etc.) remain in place.
+
 ## Hour 17 (odd, 2026-11-28): order-blueprint metadata floor
 
 Wired `orderBlueprintReason` into the persistent OrderManager so a present `blueprint`, `orderBlueprint`, or `clientBlueprint` is refused before any adapter call, matching the order-architecture pattern.
