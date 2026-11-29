@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 17 (odd, 2026-11-29): order-routine metadata floor
+
+Wired `orderRoutineReason` into the persistent OrderManager so a present `routine`, `orderRoutine`, or `clientRoutine` is refused before any adapter call, matching the order-protocol pattern.
+
+- Helper in `src/lib/orders/order-routine.ts`.
+- Tests in `tests/order-routine.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ROUTINE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-protocol, order-procedure, etc.) remain in place.
+
 ## Hour 15 (odd, 2026-11-29): order-protocol metadata floor
 
 Wired `orderProtocolReason` into the persistent OrderManager so a present `protocol`, `orderProtocol`, or `clientProtocol` is refused before any adapter call, matching the order-procedure pattern.
