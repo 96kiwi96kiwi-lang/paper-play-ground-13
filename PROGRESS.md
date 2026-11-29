@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 15 (odd, 2026-11-29): order-protocol metadata floor
+
+Wired `orderProtocolReason` into the persistent OrderManager so a present `protocol`, `orderProtocol`, or `clientProtocol` is refused before any adapter call, matching the order-procedure pattern.
+
+- Helper in `src/lib/orders/order-protocol.ts`.
+- Tests in `tests/order-protocol.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_PROTOCOL_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-procedure, order-technique, etc.) remain in place.
+
 ## Hour 13 (odd, 2026-11-29): order-procedure metadata floor
 
 Wired `orderProcedureReason` into the persistent OrderManager so a present `procedure`, `orderProcedure`, or `clientProcedure` is refused before any adapter call, matching the order-technique pattern.
