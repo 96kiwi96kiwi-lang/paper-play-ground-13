@@ -83,6 +83,7 @@ import { orderProcedureReason } from "./order-procedure";
 import { orderProtocolReason } from "./order-protocol";
 import { orderRoutineReason } from "./order-routine";
 import { orderHabitReason } from "./order-habit";
+import { orderPracticeReason } from "./order-practice";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -266,6 +267,8 @@ export class OrderManager {
     if (routineReason) return { ok: false, reason: routineReason };
     const habitReason = orderHabitReason(req.habit, req.orderHabit, req.clientHabit);
     if (habitReason) return { ok: false, reason: habitReason };
+    const practiceReason = orderPracticeReason(req.practice, req.orderPractice, req.clientPractice);
+    if (practiceReason) return { ok: false, reason: practiceReason };
     return { ok: true };
   }
 
