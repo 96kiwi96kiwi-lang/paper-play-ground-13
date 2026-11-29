@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 3 (odd, 2026-11-29): order-organization metadata floor
+
+Wired `orderOrganizationReason` into the persistent OrderManager so a present `organization`, `orderOrganization`, or `clientOrganization` is refused before any adapter call, matching the order-arrangement pattern.
+
+- Helper in `src/lib/orders/order-organization.ts`.
+- Tests in `tests/order-organization.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ORGANIZATION_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-arrangement, order-composition, etc.) remain in place.
+
 ## Hour 1 (odd, 2026-11-29): order-arrangement metadata floor
 
 Wired `orderArrangementReason` into the persistent OrderManager so a present `arrangement`, `orderArrangement`, or `clientArrangement` is refused before any adapter call, matching the order-composition pattern.
