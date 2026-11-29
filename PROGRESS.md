@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 23 (odd, 2026-11-29): order-exercise metadata floor
+
+Wired `orderExerciseReason` into the persistent OrderManager so a present `exercise`, `orderExercise`, or `clientExercise` is refused before any adapter call, matching the order-practice pattern.
+
+- Helper in `src/lib/orders/order-exercise.ts`.
+- Tests in `tests/order-exercise.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_EXERCISE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-practice, order-habit, etc.) remain in place.
+
 ## Hour 21 (odd, 2026-11-29): order-practice metadata floor
 
 Wired `orderPracticeReason` into the persistent OrderManager so a present `practice`, `orderPractice`, or `clientPractice` is refused before any adapter call, matching the order-habit pattern.
