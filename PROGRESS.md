@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 7 (odd, 2026-11-29): order-process metadata floor
+
+Wired `orderProcessReason` into the persistent OrderManager so a present `process`, `orderProcess`, or `clientProcess` is refused before any adapter call, matching the order-system pattern.
+
+- Helper in `src/lib/orders/order-process.ts`.
+- Tests in `tests/order-process.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_PROCESS_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-system, order-organization, etc.) remain in place.
+
 ## Hour 5 (odd, 2026-11-29): order-system metadata floor
 
 Wired `orderSystemReason` into the persistent OrderManager so a present `system`, `orderSystem`, or `clientSystem` is refused before any adapter call, matching the order-organization pattern.
