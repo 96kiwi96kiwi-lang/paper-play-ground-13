@@ -75,6 +75,7 @@ import { orderLayoutReason } from "./order-layout";
 import { orderCompositionReason } from "./order-composition";
 import { orderArrangementReason } from "./order-arrangement";
 import { orderOrganizationReason } from "./order-organization";
+import { orderSystemReason } from "./order-system";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -242,6 +243,8 @@ export class OrderManager {
     if (arrangementReason) return { ok: false, reason: arrangementReason };
     const organizationReason = orderOrganizationReason(req.organization, req.orderOrganization, req.clientOrganization);
     if (organizationReason) return { ok: false, reason: organizationReason };
+    const systemReason = orderSystemReason(req.system, req.orderSystem, req.clientSystem);
+    if (systemReason) return { ok: false, reason: systemReason };
     return { ok: true };
   }
 
