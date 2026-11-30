@@ -96,6 +96,7 @@ import { orderProspectReason } from "./order-prospect";
 import { orderOutlookReason } from "./order-outlook";
 import { orderPerspectiveReason } from "./order-perspective";
 import { orderViewpointReason } from "./order-viewpoint";
+import { orderAngleReason } from "./order-angle";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -130,6 +131,8 @@ export class OrderManager {
     if (perspectiveReason) return { ok: false, reason: perspectiveReason };
     const viewpointReason = orderViewpointReason(req.viewpoint, req.orderViewpoint, req.clientViewpoint);
     if (viewpointReason) return { ok: false, reason: viewpointReason };
+    const angleReason = orderAngleReason(req.angle, req.orderAngle, req.clientAngle);
+    if (angleReason) return { ok: false, reason: angleReason };
     return { ok: true };
   }
 
