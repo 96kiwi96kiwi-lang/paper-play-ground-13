@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 19 (odd, 2026-11-30): order-perspective metadata floor
+
+Wired `orderPerspectiveReason` into the persistent OrderManager so a present `perspective`, `orderPerspective`, or `clientPerspective` is refused before any adapter call, matching the order-outlook pattern.
+
+- Helper in `src/lib/orders/order-perspective.ts`.
+- Tests in `tests/order-perspective.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_PERSPECTIVE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-outlook, order-prospect, etc.) remain in place.
+
 ## Hour 17 (odd, 2026-11-30): order-outlook metadata floor
 
 Wired `orderOutlookReason` into the persistent OrderManager so a present `outlook`, `orderOutlook`, or `clientOutlook` is refused before any adapter call, matching the order-prospect pattern.
