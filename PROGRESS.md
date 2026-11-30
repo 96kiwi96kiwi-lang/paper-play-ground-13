@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 21 (odd, 2026-11-30): order-viewpoint metadata floor
+
+Wired `orderViewpointReason` into the persistent OrderManager so a present `viewpoint`, `orderViewpoint`, or `clientViewpoint` is refused before any adapter call, matching the order-perspective pattern.
+
+- Helper in `src/lib/orders/order-viewpoint.ts`.
+- Tests in `tests/order-viewpoint.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_VIEWPOINT_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-perspective, order-outlook, etc.) remain in place.
+
 ## Hour 19 (odd, 2026-11-30): order-perspective metadata floor
 
 Wired `orderPerspectiveReason` into the persistent OrderManager so a present `perspective`, `orderPerspective`, or `clientPerspective` is refused before any adapter call, matching the order-outlook pattern.
