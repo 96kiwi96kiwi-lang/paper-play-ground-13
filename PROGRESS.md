@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 3 (odd, 2026-11-30): order-drill metadata floor
+
+Wired `orderDrillReason` into the persistent OrderManager so a present `drill`, `orderDrill`, or `clientDrill` is refused before any adapter call, matching the order-training pattern.
+
+- Helper in `src/lib/orders/order-drill.ts`.
+- Tests in `tests/order-drill.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_DRILL_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-training, order-exercise, etc.) remain in place.
+
 ## Hour 1 (odd, 2026-11-30): order-training metadata floor
 
 Wired `orderTrainingReason` into the persistent OrderManager so a present `training`, `orderTraining`, or `clientTraining` is refused before any adapter call, matching the order-exercise pattern.
