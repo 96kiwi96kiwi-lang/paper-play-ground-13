@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 7 (odd, 2026-11-30): order-simulation metadata floor
+
+Wired `orderSimulationReason` into the persistent OrderManager so a present `simulation`, `orderSimulation`, or `clientSimulation` is refused before any adapter call, matching the order-rehearsal pattern.
+
+- Helper in `src/lib/orders/order-simulation.ts`.
+- Tests in `tests/order-simulation.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_SIMULATION_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-rehearsal, order-drill, etc.) remain in place.
+
 ## Hour 5 (odd, 2026-11-30): order-rehearsal metadata floor
 
 Wired `orderRehearsalReason` into the persistent OrderManager so a present `rehearsal`, `orderRehearsal`, or `clientRehearsal` is refused before any adapter call, matching the order-drill pattern.

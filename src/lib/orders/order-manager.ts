@@ -88,6 +88,7 @@ import { orderExerciseReason } from "./order-exercise";
 import { orderTrainingReason } from "./order-training";
 import { orderDrillReason } from "./order-drill";
 import { orderRehearsalReason } from "./order-rehearsal";
+import { orderSimulationReason } from "./order-simulation";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -281,6 +282,8 @@ export class OrderManager {
     if (drillReason) return { ok: false, reason: drillReason };
     const rehearsalReason = orderRehearsalReason(req.rehearsal, req.orderRehearsal, req.clientRehearsal);
     if (rehearsalReason) return { ok: false, reason: rehearsalReason };
+    const simulationReason = orderSimulationReason(req.simulation, req.orderSimulation, req.clientSimulation);
+    if (simulationReason) return { ok: false, reason: simulationReason };
     return { ok: true };
   }
 
