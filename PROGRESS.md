@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 15 (odd, 2026-11-30): order-prospect metadata floor
+
+Wired `orderProspectReason` into the persistent OrderManager so a present `prospect`, `orderProspect`, or `clientProspect` is refused before any adapter call, matching the order-projection pattern.
+
+- Helper in `src/lib/orders/order-prospect.ts`.
+- Tests in `tests/order-prospect.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_PROSPECT_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-projection, order-forecast, etc.) remain in place.
+
 ## Hour 13 (odd, 2026-11-30): order-projection metadata floor
 
 Wired `orderProjectionReason` into the persistent OrderManager so a present `projection`, `orderProjection`, or `clientProjection` is refused before any adapter call, matching the order-forecast pattern.
@@ -23,17 +35,5 @@ Wired `orderForecastReason` into the persistent OrderManager so a present `forec
 Default remains paper. No secrets. No live trading without server-side owner credentials.
 
 Previous floors (order-preview, order-simulation, etc.) remain in place.
-
-## Hour 9 (odd, 2026-11-30): order-preview metadata floor
-
-Wired `orderPreviewReason` into the persistent OrderManager so a present `preview`, `orderPreview`, or `clientPreview` is refused before any adapter call, matching the order-simulation pattern.
-
-- Helper in `src/lib/orders/order-preview.ts`.
-- Tests in `tests/order-preview.test.ts` cover the helper and the submit path.
-- Updated README current status, docs/ORDER_PREVIEW_FLOOR.md, and this progress note.
-
-Default remains paper. No secrets. No live trading without server-side owner credentials.
-
-Previous floors (order-simulation, order-rehearsal, etc.) remain in place.
 
 (Earlier hours continue the same pattern of adding one metadata floor per odd hour. Full history preserved in git.)
