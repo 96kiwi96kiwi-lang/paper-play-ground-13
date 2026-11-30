@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 13 (odd, 2026-11-30): order-projection metadata floor
+
+Wired `orderProjectionReason` into the persistent OrderManager so a present `projection`, `orderProjection`, or `clientProjection` is refused before any adapter call, matching the order-forecast pattern.
+
+- Helper in `src/lib/orders/order-projection.ts`.
+- Tests in `tests/order-projection.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_PROJECTION_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-forecast, order-preview, etc.) remain in place.
+
 ## Hour 11 (odd, 2026-11-30): order-forecast metadata floor
 
 Wired `orderForecastReason` into the persistent OrderManager so a present `forecast`, `orderForecast`, or `clientForecast` is refused before any adapter call, matching the order-preview pattern.
