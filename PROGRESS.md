@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 17 (odd, 2026-11-30): order-outlook metadata floor
+
+Wired `orderOutlookReason` into the persistent OrderManager so a present `outlook`, `orderOutlook`, or `clientOutlook` is refused before any adapter call, matching the order-prospect pattern.
+
+- Helper in `src/lib/orders/order-outlook.ts`.
+- Tests in `tests/order-outlook.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_OUTLOOK_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-prospect, order-projection, etc.) remain in place.
+
 ## Hour 15 (odd, 2026-11-30): order-prospect metadata floor
 
 Wired `orderProspectReason` into the persistent OrderManager so a present `prospect`, `orderProspect`, or `clientProspect` is refused before any adapter call, matching the order-projection pattern.
