@@ -91,6 +91,7 @@ import { orderRehearsalReason } from "./order-rehearsal";
 import { orderSimulationReason } from "./order-simulation";
 import { orderPreviewReason } from "./order-preview";
 import { orderForecastReason } from "./order-forecast";
+import { orderProjectionReason } from "./order-projection";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -290,6 +291,8 @@ export class OrderManager {
     if (previewReason) return { ok: false, reason: previewReason };
     const forecastReason = orderForecastReason(req.forecast, req.orderForecast, req.clientForecast);
     if (forecastReason) return { ok: false, reason: forecastReason };
+    const projectionReason = orderProjectionReason(req.projection, req.orderProjection, req.clientProjection);
+    if (projectionReason) return { ok: false, reason: projectionReason };
     return { ok: true };
   }
 
