@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 5 (odd, 2026-11-30): order-rehearsal metadata floor
+
+Wired `orderRehearsalReason` into the persistent OrderManager so a present `rehearsal`, `orderRehearsal`, or `clientRehearsal` is refused before any adapter call, matching the order-drill pattern.
+
+- Helper in `src/lib/orders/order-rehearsal.ts`.
+- Tests in `tests/order-rehearsal.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_REHEARSAL_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-drill, order-training, etc.) remain in place.
+
 ## Hour 3 (odd, 2026-11-30): order-drill metadata floor
 
 Wired `orderDrillReason` into the persistent OrderManager so a present `drill`, `orderDrill`, or `clientDrill` is refused before any adapter call, matching the order-training pattern.
