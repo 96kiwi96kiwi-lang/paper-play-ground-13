@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 13 (odd, 2026-12-01): order-opinion metadata floor
+
+Wired `orderOpinionReason` into the persistent OrderManager so a present `opinion`, `orderOpinion`, or `clientOpinion` is refused before any adapter call, matching the order-sentiment pattern.
+
+- Helper in `src/lib/orders/order-opinion.ts`.
+- Tests in `tests/order-opinion.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_OPINION_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-sentiment, order-emotion, etc.) remain in place.
+
 ## Hour 11 (odd, 2026-12-01): order-sentiment metadata floor
 
 Wired `orderSentimentReason` into the persistent OrderManager so a present `sentiment`, `orderSentiment`, or `clientSentiment` is refused before any adapter call, matching the order-emotion pattern.
