@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 17 (odd, 2026-12-01): order-bias metadata floor
+
+Wired `orderBiasReason` into the persistent OrderManager so a present `bias`, `orderBias`, or `clientBias` is refused before any adapter call, matching the order-stance pattern.
+
+- Helper in `src/lib/orders/order-bias.ts`.
+- Tests in `tests/order-bias.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_BIAS_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-stance, order-opinion, etc.) remain in place.
+
 ## Hour 15 (odd, 2026-12-01): order-stance metadata floor
 
 Wired `orderStanceReason` into the persistent OrderManager so a present `stance`, `orderStance`, or `clientStance` is refused before any adapter call, matching the order-opinion pattern.
