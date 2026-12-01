@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 15 (odd, 2026-12-01): order-stance metadata floor
+
+Wired `orderStanceReason` into the persistent OrderManager so a present `stance`, `orderStance`, or `clientStance` is refused before any adapter call, matching the order-opinion pattern.
+
+- Helper in `src/lib/orders/order-stance.ts`.
+- Tests in `tests/order-stance.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_STANCE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-opinion, order-sentiment, etc.) remain in place.
+
 ## Hour 13 (odd, 2026-12-01): order-opinion metadata floor
 
 Wired `orderOpinionReason` into the persistent OrderManager so a present `opinion`, `orderOpinion`, or `clientOpinion` is refused before any adapter call, matching the order-sentiment pattern.
