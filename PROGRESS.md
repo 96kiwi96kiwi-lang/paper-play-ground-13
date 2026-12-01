@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 3 (odd, 2026-12-01): order-attitude metadata floor
+
+Wired `orderAttitudeReason` into the persistent OrderManager so a present `attitude`, `orderAttitude`, or `clientAttitude` is refused before any adapter call, matching the order-aspect pattern.
+
+- Helper in `src/lib/orders/order-attitude.ts`.
+- Tests in `tests/order-attitude.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ATTITUDE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-aspect, order-angle, etc.) remain in place.
+
 ## Hour 1 (odd, 2026-12-01): order-aspect metadata floor
 
 Wired `orderAspectReason` into the persistent OrderManager so a present `aspect`, `orderAspect`, or `clientAspect` is refused before any adapter call, matching the order-angle pattern.
