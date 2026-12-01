@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 19 (odd, 2026-12-01): order-prejudice metadata floor
+
+Wired `orderPrejudiceReason` into the persistent OrderManager so a present `prejudice`, `orderPrejudice`, or `clientPrejudice` is refused before any adapter call, matching the order-bias pattern.
+
+- Helper in `src/lib/orders/order-prejudice.ts`.
+- Tests in `tests/order-prejudice.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_PREJUDICE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-bias, order-stance, etc.) remain in place.
+
 ## Hour 17 (odd, 2026-12-01): order-bias metadata floor
 
 Wired `orderBiasReason` into the persistent OrderManager so a present `bias`, `orderBias`, or `clientBias` is refused before any adapter call, matching the order-stance pattern.
