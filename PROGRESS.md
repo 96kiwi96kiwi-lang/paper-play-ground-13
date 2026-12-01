@@ -1,5 +1,18 @@
 # Progress
 
+## Hour 23 (odd, 2026-12-01): order-favoritism metadata floor
+
+Wired `orderFavoritismReason` into the persistent OrderManager so a present `favoritism`, `orderFavoritism`, or `clientFavoritism` is refused before any adapter call, matching the order-partiality pattern.
+
+- Helper in `src/lib/orders/order-favoritism.ts`.
+- Tests in `tests/order-favoritism.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_FAVORITISM_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-partiality, order-prejudice, etc.) remain in place.
+
+
 ## Hour 21 (odd, 2026-12-01): order-partiality metadata floor
 
 Wired `orderPartialityReason` into the persistent OrderManager so a present `partiality`, `orderPartiality`, or `clientPartiality` is refused before any adapter call, matching the order-prejudice pattern.
