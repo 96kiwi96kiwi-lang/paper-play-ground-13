@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 11 (odd, 2026-12-01): order-sentiment metadata floor
+
+Wired `orderSentimentReason` into the persistent OrderManager so a present `sentiment`, `orderSentiment`, or `clientSentiment` is refused before any adapter call, matching the order-emotion pattern.
+
+- Helper in `src/lib/orders/order-sentiment.ts`.
+- Tests in `tests/order-sentiment.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_SENTIMENT_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-emotion, order-feeling, etc.) remain in place.
+
 ## Hour 9 (odd, 2026-12-01): order-emotion metadata floor
 
 Wired `orderEmotionReason` into the persistent OrderManager so a present `emotion`, `orderEmotion`, or `clientEmotion` is refused before any adapter call, matching the order-feeling pattern.
