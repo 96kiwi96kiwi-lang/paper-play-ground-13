@@ -104,6 +104,7 @@ import { orderFeelingReason } from "./order-feeling";
 import { orderEmotionReason } from "./order-emotion";
 import { orderSentimentReason } from "./order-sentiment";
 import { orderOpinionReason } from "./order-opinion";
+import { orderStanceReason } from "./order-stance";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -154,6 +155,8 @@ export class OrderManager {
     if (sentimentReason) return { ok: false, reason: sentimentReason };
     const opinionReason = orderOpinionReason(req.opinion, req.orderOpinion, req.clientOpinion);
     if (opinionReason) return { ok: false, reason: opinionReason };
+    const stanceReason = orderStanceReason(req.stance, req.orderStance, req.clientStance);
+    if (stanceReason) return { ok: false, reason: stanceReason };
     return { ok: true };
   }
 
