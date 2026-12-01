@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 1 (odd, 2026-12-01): order-aspect metadata floor
+
+Wired `orderAspectReason` into the persistent OrderManager so a present `aspect`, `orderAspect`, or `clientAspect` is refused before any adapter call, matching the order-angle pattern.
+
+- Helper in `src/lib/orders/order-aspect.ts`.
+- Tests in `tests/order-aspect.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ASPECT_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-angle, order-viewpoint, etc.) remain in place.
+
 ## Hour 23 (odd, 2026-11-30): order-angle metadata floor
 
 Wired `orderAngleReason` into the persistent OrderManager so a present `angle`, `orderAngle`, or `clientAngle` is refused before any adapter call, matching the order-viewpoint pattern.
