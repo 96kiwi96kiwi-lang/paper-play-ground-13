@@ -316,11 +316,13 @@ import { orderTrustReason } from "./order-trust";
 import { orderFaithReason } from "./order-faith";
 
 import { orderAffinityReason } from "./order-affinity";
+import { orderAllureReason } from "./order-allure";
 import { orderAngleReason } from "./order-angle";
 import { orderArchitectureReason } from "./order-architecture";
 import { orderArrangementReason } from "./order-arrangement";
 import { orderAspectReason } from "./order-aspect";
 import { orderAttachmentReason } from "./order-attachment";
+import { orderAttractionReason } from "./order-attraction";
 import { orderAttitudeReason } from "./order-attitude";
 import { orderBiasReason } from "./order-bias";
 import { orderBlueprintReason } from "./order-blueprint";
@@ -1827,11 +1829,13 @@ export class OrderManager {
     const extendedIntent = intent as OrderIntent & Record<string, unknown>;
     const currentMainMetadataFloors = [
       orderAffinityReason(extendedIntent.affinity, extendedIntent.orderAffinity, extendedIntent.clientAffinity),
+      orderAllureReason(extendedIntent.allure, extendedIntent.orderAllure, extendedIntent.clientAllure),
       orderAngleReason(extendedIntent.angle, extendedIntent.orderAngle, extendedIntent.clientAngle),
       orderArchitectureReason(extendedIntent.architecture, extendedIntent.orderArchitecture, extendedIntent.clientArchitecture),
       orderArrangementReason(extendedIntent.arrangement, extendedIntent.orderArrangement, extendedIntent.clientArrangement),
       orderAspectReason(extendedIntent.aspect, extendedIntent.orderAspect, extendedIntent.clientAspect),
       orderAttachmentReason(extendedIntent.attachment, extendedIntent.orderAttachment, extendedIntent.clientAttachment),
+      orderAttractionReason(extendedIntent.attraction, extendedIntent.orderAttraction, extendedIntent.clientAttraction),
       orderAttitudeReason(extendedIntent.attitude, extendedIntent.orderAttitude, extendedIntent.clientAttitude),
       orderBiasReason(extendedIntent.bias, extendedIntent.orderBias, extendedIntent.clientBias),
       orderBlueprintReason(extendedIntent.blueprint, extendedIntent.orderBlueprint, extendedIntent.clientBlueprint),
