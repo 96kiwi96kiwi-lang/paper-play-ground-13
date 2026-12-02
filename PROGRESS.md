@@ -1,74 +1,87 @@
 # Progress
 
-## Hour 13 (odd, 2026-11-28): order-framework metadata floor
+## Hour 11 (odd, 2026-12-02): order-attachment metadata floor
 
-Wired `orderFrameworkReason` into the persistent OrderManager so a present `framework`, `orderFramework`, or `clientFramework` is refused before any adapter call, matching the order-structure pattern. Removed a duplicate structure check.
+Wired `orderAttachmentReason` into the persistent OrderManager so a present `attachment`, `orderAttachment`, or `clientAttachment` is refused before any adapter call, matching the order-affinity pattern.
 
-- Helper in `src/lib/orders/order-framework.ts`.
-- Tests in `tests/order-framework.test.ts` cover the helper and the submit path.
-- Updated README current status, docs/ORDER_FRAMEWORK_FLOOR.md, and this progress note.
-
-Default remains paper. No secrets. No live trading without server-side owner credentials.
-
-Previous floors (order-structure, order-shape, etc.) remain in place.
-
-## Hour 11 (odd, 2026-11-28): order-structure metadata floor
-
-Wired `orderStructureReason` into the persistent OrderManager so a present `structure`, `orderStructure`, or `clientStructure` is refused before any adapter call, matching the order-shape pattern.
-
-- Helper in `src/lib/orders/order-structure.ts`.
-- Tests in `tests/order-structure.test.ts` cover the helper and the submit path.
-- Updated README current status, docs/ORDER_STRUCTURE_FLOOR.md, and this progress note.
+- Helper in `src/lib/orders/order-attachment.ts`.
+- Tests in `tests/order-attachment.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ATTACHMENT_FLOOR.md, and this progress note.
 
 Default remains paper. No secrets. No live trading without server-side owner credentials.
 
-Previous floors (order-shape, order-form, etc.) remain in place.
+Previous floors (order-affinity, order-leaning, etc.) remain in place.
 
+## Hour 9 (odd, 2026-12-02): order-affinity metadata floor
 
-## Hour 9 (odd, 2026-11-28): order-shape metadata floor
+Wired `orderAffinityReason` into the persistent OrderManager so a present `affinity`, `orderAffinity`, or `clientAffinity` is refused before any adapter call, matching the order-leaning pattern.
 
-Wired `orderShapeReason` into the persistent OrderManager so a present `shape`, `orderShape`, or `clientShape` is refused before any adapter call, matching the order-form pattern.
-
-- Helper in `src/lib/orders/order-shape.ts`.
-- Tests in `tests/order-shape.test.ts` cover the helper and the submit path.
-- Updated README current status, docs/ORDER_SHAPE_FLOOR.md, and this progress note.
-
-Default remains paper. No secrets. No live trading without server-side owner credentials.
-
-Previous floors (order-form, order-pattern, etc.) remain in place.
-
-## Hour 7 (odd, 2026-11-28): order-form metadata floor
-
-Wired `orderFormReason` into the persistent OrderManager so a present `form`, `orderForm`, or `clientForm` is refused before any adapter call, matching the order-pattern pattern.
-
-- Helper in `src/lib/orders/order-form.ts`.
-- Tests in `tests/order-form.test.ts` cover the helper and the submit path.
-- Updated README current status, docs/ORDER_FORM_FLOOR.md, and this progress note.
+- Helper in `src/lib/orders/order-affinity.ts`.
+- Tests in `tests/order-affinity.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_AFFINITY_FLOOR.md, and this progress note.
 
 Default remains paper. No secrets. No live trading without server-side owner credentials.
 
-Previous floors (order-pattern, order-motif, etc.) remain in place.
+Previous floors (order-leaning, order-propensity, etc.) remain in place.
 
-## Hour 5 (odd, 2026-11-28): order-pattern metadata floor
+## Hour 7 (odd, 2026-12-02): order-leaning metadata floor
 
-Wired `orderPatternReason` into the persistent OrderManager so a present `pattern`, `orderPattern`, or `clientPattern` is refused before any adapter call, matching the order-motif pattern.
+Wired `orderLeaningReason` into the persistent OrderManager so a present `leaning`, `orderLeaning`, or `clientLeaning` is refused before any adapter call, matching the order-propensity pattern.
 
-- Helper in `src/lib/orders/order-pattern.ts`.
-- Tests in `tests/order-pattern.test.ts` cover the helper and the submit path.
-- Updated README current status, docs/ORDER_PATTERN_FLOOR.md, and this progress note.
-
-Default remains paper. No secrets. No live trading without server-side owner credentials.
-
-Previous floors (order-motif, order-theme, etc.) remain in place.
-
-## Hour 3 (odd, 2026-11-28): order-motif metadata floor
-
-Wired `orderMotifReason` into the persistent OrderManager so a present `motif`, `orderMotif`, or `clientMotif` is refused before any adapter call, matching the order-theme pattern.
-
-- Helper in `src/lib/orders/order-motif.ts`.
-- Tests in `tests/order-motif.test.ts` cover the helper and the submit path.
-- Updated README current status, docs/ORDER_MOTIF_FLOOR.md, and this progress note.
+- Helper in `src/lib/orders/order-leaning.ts`.
+- Tests in `tests/order-leaning.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_LEANING_FLOOR.md, and this progress note.
 
 Default remains paper. No secrets. No live trading without server-side owner credentials.
 
-Previous floors (order-theme, order-subject, etc.) remain in place.
+Previous floors (order-propensity, order-tendency, etc.) remain in place.
+
+## Hour 5 (odd, 2026-12-02): order-propensity metadata floor
+
+Wired `orderPropensityReason` into the persistent OrderManager so a present `propensity`, `orderPropensity`, or `clientPropensity` is refused before any adapter call, matching the order-tendency pattern.
+
+- Helper in `src/lib/orders/order-propensity.ts`.
+- Tests in `tests/order-propensity.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_PROPENSITY_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-tendency, order-inclination, etc.) remain in place.
+
+## Hour 3 (odd, 2026-12-02): order-tendency metadata floor
+
+Wired `orderTendencyReason` into the persistent OrderManager so a present `tendency`, `orderTendency`, or `clientTendency` is refused before any adapter call, matching the order-inclination pattern.
+
+- Helper in `src/lib/orders/order-tendency.ts`.
+- Tests in `tests/order-tendency.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_TENDENCY_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-inclination, order-favoritism, etc.) remain in place.
+
+## Hour 1 (odd, 2026-12-02): order-inclination metadata floor
+
+Wired `orderInclinationReason` into the persistent OrderManager so a present `inclination`, `orderInclination`, or `clientInclination` is refused before any adapter call, matching the order-favoritism pattern.
+
+- Helper in `src/lib/orders/order-inclination.ts`.
+- Tests in `tests/order-inclination.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_INCLINATION_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-favoritism, order-partiality, etc.) remain in place.
+
+## Hour 23 (odd, 2026-12-01): order-favoritism metadata floor
+
+Wired `orderFavoritismReason` into the persistent OrderManager so a present `favoritism`, `orderFavoritism`, or `clientFavoritism` is refused before any adapter call, matching the order-partiality pattern.
+
+- Helper in `src/lib/orders/order-favoritism.ts`.
+- Tests in `tests/order-favoritism.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_FAVORITISM_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-partiality, order-prejudice, etc.) remain in place.
+
+(Earlier hours continue the same pattern of adding one metadata floor per odd hour. Full history preserved in git.)

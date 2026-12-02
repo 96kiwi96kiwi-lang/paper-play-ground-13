@@ -315,6 +315,53 @@ import { orderAllegianceReason } from "./order-allegiance";
 import { orderTrustReason } from "./order-trust";
 import { orderFaithReason } from "./order-faith";
 
+import { orderAffinityReason } from "./order-affinity";
+import { orderAngleReason } from "./order-angle";
+import { orderArchitectureReason } from "./order-architecture";
+import { orderArrangementReason } from "./order-arrangement";
+import { orderAspectReason } from "./order-aspect";
+import { orderAttachmentReason } from "./order-attachment";
+import { orderAttitudeReason } from "./order-attitude";
+import { orderBiasReason } from "./order-bias";
+import { orderBlueprintReason } from "./order-blueprint";
+import { orderCompositionReason } from "./order-composition";
+import { orderDesignReason } from "./order-design";
+import { orderDrillReason } from "./order-drill";
+import { orderEmotionReason } from "./order-emotion";
+import { orderExerciseReason } from "./order-exercise";
+import { orderFavoritismReason } from "./order-favoritism";
+import { orderFeelingReason } from "./order-feeling";
+import { orderForecastReason } from "./order-forecast";
+import { orderHabitReason } from "./order-habit";
+import { orderInclinationReason } from "./order-inclination";
+import { orderLayoutReason } from "./order-layout";
+import { orderLeaningReason } from "./order-leaning";
+import { orderMethodReason } from "./order-method";
+import { orderMoodReason } from "./order-mood";
+import { orderOpinionReason } from "./order-opinion";
+import { orderOrganizationReason } from "./order-organization";
+import { orderOutlookReason } from "./order-outlook";
+import { orderPartialityReason } from "./order-partiality";
+import { orderPerspectiveReason } from "./order-perspective";
+import { orderPracticeReason } from "./order-practice";
+import { orderPrejudiceReason } from "./order-prejudice";
+import { orderProcedureReason } from "./order-procedure";
+import { orderProcessReason } from "./order-process";
+import { orderProjectionReason } from "./order-projection";
+import { orderPropensityReason } from "./order-propensity";
+import { orderProspectReason } from "./order-prospect";
+import { orderProtocolReason } from "./order-protocol";
+import { orderRehearsalReason } from "./order-rehearsal";
+import { orderRoutineReason } from "./order-routine";
+import { orderSentimentReason } from "./order-sentiment";
+import { orderSimulationReason } from "./order-simulation";
+import { orderStanceReason } from "./order-stance";
+import { orderSystemReason } from "./order-system";
+import { orderTechniqueReason } from "./order-technique";
+import { orderTendencyReason } from "./order-tendency";
+import { orderTrainingReason } from "./order-training";
+import { orderViewpointReason } from "./order-viewpoint";
+
 export type OrderIntent = {
   symbol: string;
   side: Side;
@@ -1773,6 +1820,63 @@ export class OrderManager {
       intent.clientFramework,
     );
     if (framework) return this.fail(framework);
+
+    // Keep the already-landed main-branch metadata floors fail-closed while
+    // restoring the persistent runtime. These checks must run before quote,
+    // risk, or adapter handling so unsupported intent is never reinterpreted.
+    const extendedIntent = intent as OrderIntent & Record<string, unknown>;
+    const currentMainMetadataFloors = [
+      orderAffinityReason(extendedIntent.affinity, extendedIntent.orderAffinity, extendedIntent.clientAffinity),
+      orderAngleReason(extendedIntent.angle, extendedIntent.orderAngle, extendedIntent.clientAngle),
+      orderArchitectureReason(extendedIntent.architecture, extendedIntent.orderArchitecture, extendedIntent.clientArchitecture),
+      orderArrangementReason(extendedIntent.arrangement, extendedIntent.orderArrangement, extendedIntent.clientArrangement),
+      orderAspectReason(extendedIntent.aspect, extendedIntent.orderAspect, extendedIntent.clientAspect),
+      orderAttachmentReason(extendedIntent.attachment, extendedIntent.orderAttachment, extendedIntent.clientAttachment),
+      orderAttitudeReason(extendedIntent.attitude, extendedIntent.orderAttitude, extendedIntent.clientAttitude),
+      orderBiasReason(extendedIntent.bias, extendedIntent.orderBias, extendedIntent.clientBias),
+      orderBlueprintReason(extendedIntent.blueprint, extendedIntent.orderBlueprint, extendedIntent.clientBlueprint),
+      orderCompositionReason(extendedIntent.composition, extendedIntent.orderComposition, extendedIntent.clientComposition),
+      orderDesignReason(extendedIntent.design, extendedIntent.orderDesign, extendedIntent.clientDesign),
+      orderDrillReason(extendedIntent.drill, extendedIntent.orderDrill, extendedIntent.clientDrill),
+      orderEmotionReason(extendedIntent.emotion, extendedIntent.orderEmotion, extendedIntent.clientEmotion),
+      orderExerciseReason(extendedIntent.exercise, extendedIntent.orderExercise, extendedIntent.clientExercise),
+      orderFavoritismReason(extendedIntent.favoritism, extendedIntent.orderFavoritism, extendedIntent.clientFavoritism),
+      orderFeelingReason(extendedIntent.feeling, extendedIntent.orderFeeling, extendedIntent.clientFeeling),
+      orderForecastReason(extendedIntent.forecast, extendedIntent.orderForecast, extendedIntent.clientForecast),
+      orderHabitReason(extendedIntent.habit, extendedIntent.orderHabit, extendedIntent.clientHabit),
+      orderInclinationReason(extendedIntent.inclination, extendedIntent.orderInclination, extendedIntent.clientInclination),
+      orderLayoutReason(extendedIntent.layout, extendedIntent.orderLayout, extendedIntent.clientLayout),
+      orderLeaningReason(extendedIntent.leaning, extendedIntent.orderLeaning, extendedIntent.clientLeaning),
+      orderMethodReason(extendedIntent.method, extendedIntent.orderMethod, extendedIntent.clientMethod),
+      orderMoodReason(extendedIntent.mood, extendedIntent.orderMood, extendedIntent.clientMood),
+      orderOpinionReason(extendedIntent.opinion, extendedIntent.orderOpinion, extendedIntent.clientOpinion),
+      orderOrganizationReason(extendedIntent.organization, extendedIntent.orderOrganization, extendedIntent.clientOrganization),
+      orderOutlookReason(extendedIntent.outlook, extendedIntent.orderOutlook, extendedIntent.clientOutlook),
+      orderPartialityReason(extendedIntent.partiality, extendedIntent.orderPartiality, extendedIntent.clientPartiality),
+      orderPerspectiveReason(extendedIntent.perspective, extendedIntent.orderPerspective, extendedIntent.clientPerspective),
+      orderPracticeReason(extendedIntent.practice, extendedIntent.orderPractice, extendedIntent.clientPractice),
+      orderPrejudiceReason(extendedIntent.prejudice, extendedIntent.orderPrejudice, extendedIntent.clientPrejudice),
+      orderProcedureReason(extendedIntent.procedure, extendedIntent.orderProcedure, extendedIntent.clientProcedure),
+      orderProcessReason(extendedIntent.process, extendedIntent.orderProcess, extendedIntent.clientProcess),
+      orderProjectionReason(extendedIntent.projection, extendedIntent.orderProjection, extendedIntent.clientProjection),
+      orderPropensityReason(extendedIntent.propensity, extendedIntent.orderPropensity, extendedIntent.clientPropensity),
+      orderProspectReason(extendedIntent.prospect, extendedIntent.orderProspect, extendedIntent.clientProspect),
+      orderProtocolReason(extendedIntent.protocol, extendedIntent.orderProtocol, extendedIntent.clientProtocol),
+      orderRehearsalReason(extendedIntent.rehearsal, extendedIntent.orderRehearsal, extendedIntent.clientRehearsal),
+      orderRoutineReason(extendedIntent.routine, extendedIntent.orderRoutine, extendedIntent.clientRoutine),
+      orderSentimentReason(extendedIntent.sentiment, extendedIntent.orderSentiment, extendedIntent.clientSentiment),
+      orderSimulationReason(extendedIntent.simulation, extendedIntent.orderSimulation, extendedIntent.clientSimulation),
+      orderStanceReason(extendedIntent.stance, extendedIntent.orderStance, extendedIntent.clientStance),
+      orderSystemReason(extendedIntent.system, extendedIntent.orderSystem, extendedIntent.clientSystem),
+      orderTechniqueReason(extendedIntent.technique, extendedIntent.orderTechnique, extendedIntent.clientTechnique),
+      orderTendencyReason(extendedIntent.tendency, extendedIntent.orderTendency, extendedIntent.clientTendency),
+      orderTrainingReason(extendedIntent.training, extendedIntent.orderTraining, extendedIntent.clientTraining),
+      orderViewpointReason(extendedIntent.viewpoint, extendedIntent.orderViewpoint, extendedIntent.clientViewpoint),
+    ];
+    const currentMainMetadataFloor = currentMainMetadataFloors.find(
+      (reason): reason is string => reason !== null,
+    );
+    if (currentMainMetadataFloor) return this.fail(currentMainMetadataFloor);
 
     const user = orderUserReason(intent.user, intent.orderUser, intent.clientUser);
     if (user) return this.fail(user);

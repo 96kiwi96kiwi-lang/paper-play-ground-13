@@ -1,11 +1,11 @@
 # Order preview floor
 
-Refuse a present `preview`, `orderPreview`, or `clientPreview` on submit before the adapter.
+A submit is refused when `preview`, `orderPreview`, or `clientPreview` is present (`Order preview is not supported` / `Order preview alias is not supported` / `Client preview alias is not supported`).
 
-- Omitted, null, false, and blank pass.
-- Zero is present and is refused.
-- This is a metadata floor, not a halt, and does not flatten positions.
-- Paper and KuCoin adapters place one plain spot order and do not set an order preview, so a preview-tracking intent would otherwise be dropped.
-- Does not burn `maxRejectsInWindow`.
+Paper and KuCoin adapters place one plain spot order and do not set an order preview, so a preview intent would be ignored and the base size would rest or fill as a plain spot order.
 
-See `src/lib/orders/order-preview.ts` and `tests/order-preview.test.ts`.
+Omitted, null, false, and blank still pass. Zero is present and is refused.
+
+`OrderManager.submit` calls `orderPreviewReason` before the adapter, so a refuse does not burn `maxRejectsInWindow`. This is a metadata floor, not a halt, and does not flatten positions.
+
+Vitest: `tests/order-preview.test.ts` (no exchange, no secrets).
