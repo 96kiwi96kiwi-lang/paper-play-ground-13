@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 15 (odd, 2026-12-02): order-allure metadata floor
+
+Wired `orderAllureReason` into the persistent OrderManager so a present `allure`, `orderAllure`, or `clientAllure` is refused before any adapter call, matching the order-attraction pattern.
+
+- Helper in `src/lib/orders/order-allure.ts`.
+- Tests in `tests/order-allure.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ALLURE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-attraction, order-attachment, etc.) remain in place.
+
 ## Hour 13 (odd, 2026-12-02): order-attraction metadata floor
 
 Wired `orderAttractionReason` into the persistent OrderManager so a present `attraction`, `orderAttraction`, or `clientAttraction` is refused before any adapter call, matching the order-attachment pattern.
