@@ -114,6 +114,7 @@ import { orderTendencyReason } from "./order-tendency";
 import { orderPropensityReason } from "./order-propensity";
 import { orderLeaningReason } from "./order-leaning";
 import { orderAffinityReason } from "./order-affinity";
+import { orderAttachmentReason } from "./order-attachment";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -184,6 +185,8 @@ export class OrderManager {
     if (leaningReason) return { ok: false, reason: leaningReason };
     const affinityReason = orderAffinityReason(req.affinity, req.orderAffinity, req.clientAffinity);
     if (affinityReason) return { ok: false, reason: affinityReason };
+    const attachmentReason = orderAttachmentReason(req.attachment, req.orderAttachment, req.clientAttachment);
+    if (attachmentReason) return { ok: false, reason: attachmentReason };
     return { ok: true };
   }
 
