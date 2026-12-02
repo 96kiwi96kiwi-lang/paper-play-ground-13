@@ -111,6 +111,7 @@ import { orderPartialityReason } from "./order-partiality";
 import { orderFavoritismReason } from "./order-favoritism";
 import { orderInclinationReason } from "./order-inclination";
 import { orderTendencyReason } from "./order-tendency";
+import { orderPropensityReason } from "./order-propensity";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -175,6 +176,8 @@ export class OrderManager {
     if (inclinationReason) return { ok: false, reason: inclinationReason };
     const tendencyReason = orderTendencyReason(req.tendency, req.orderTendency, req.clientTendency);
     if (tendencyReason) return { ok: false, reason: tendencyReason };
+    const propensityReason = orderPropensityReason(req.propensity, req.orderPropensity, req.clientPropensity);
+    if (propensityReason) return { ok: false, reason: propensityReason };
     return { ok: true };
   }
 

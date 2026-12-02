@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 5 (odd, 2026-12-02): order-propensity metadata floor
+
+Wired `orderPropensityReason` into the persistent OrderManager so a present `propensity`, `orderPropensity`, or `clientPropensity` is refused before any adapter call, matching the order-tendency pattern.
+
+- Helper in `src/lib/orders/order-propensity.ts`.
+- Tests in `tests/order-propensity.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_PROPENSITY_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-tendency, order-inclination, etc.) remain in place.
+
 ## Hour 3 (odd, 2026-12-02): order-tendency metadata floor
 
 Wired `orderTendencyReason` into the persistent OrderManager so a present `tendency`, `orderTendency`, or `clientTendency` is refused before any adapter call, matching the order-inclination pattern.
