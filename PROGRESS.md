@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 13 (odd, 2026-12-02): order-attraction metadata floor
+
+Wired `orderAttractionReason` into the persistent OrderManager so a present `attraction`, `orderAttraction`, or `clientAttraction` is refused before any adapter call, matching the order-attachment pattern.
+
+- Helper in `src/lib/orders/order-attraction.ts`.
+- Tests in `tests/order-attraction.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ATTRACTION_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-attachment, order-affinity, etc.) remain in place.
+
 ## Hour 11 (odd, 2026-12-02): order-attachment metadata floor
 
 Wired `orderAttachmentReason` into the persistent OrderManager so a present `attachment`, `orderAttachment`, or `clientAttachment` is refused before any adapter call, matching the order-affinity pattern.
