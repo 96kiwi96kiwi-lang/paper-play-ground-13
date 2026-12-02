@@ -1,5 +1,18 @@
 # Progress
 
+## Hour 1 (odd, 2026-12-02): order-inclination metadata floor
+
+Wired `orderInclinationReason` into the persistent OrderManager so a present `inclination`, `orderInclination`, or `clientInclination` is refused before any adapter call, matching the order-favoritism pattern.
+
+- Helper in `src/lib/orders/order-inclination.ts`.
+- Tests in `tests/order-inclination.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_INCLINATION_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-favoritism, order-partiality, etc.) remain in place.
+
+
 ## Hour 23 (odd, 2026-12-01): order-favoritism metadata floor
 
 Wired `orderFavoritismReason` into the persistent OrderManager so a present `favoritism`, `orderFavoritism`, or `clientFavoritism` is refused before any adapter call, matching the order-partiality pattern.
