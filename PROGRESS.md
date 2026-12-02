@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 9 (odd, 2026-12-02): order-affinity metadata floor
+
+Wired `orderAffinityReason` into the persistent OrderManager so a present `affinity`, `orderAffinity`, or `clientAffinity` is refused before any adapter call, matching the order-leaning pattern.
+
+- Helper in `src/lib/orders/order-affinity.ts`.
+- Tests in `tests/order-affinity.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_AFFINITY_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-leaning, order-propensity, etc.) remain in place.
+
 ## Hour 7 (odd, 2026-12-02): order-leaning metadata floor
 
 Wired `orderLeaningReason` into the persistent OrderManager so a present `leaning`, `orderLeaning`, or `clientLeaning` is refused before any adapter call, matching the order-propensity pattern.
