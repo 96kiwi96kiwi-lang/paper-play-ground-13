@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 11 (odd, 2026-12-02): order-attachment metadata floor
+
+Wired `orderAttachmentReason` into the persistent OrderManager so a present `attachment`, `orderAttachment`, or `clientAttachment` is refused before any adapter call, matching the order-affinity pattern.
+
+- Helper in `src/lib/orders/order-attachment.ts`.
+- Tests in `tests/order-attachment.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ATTACHMENT_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-affinity, order-leaning, etc.) remain in place.
+
 ## Hour 9 (odd, 2026-12-02): order-affinity metadata floor
 
 Wired `orderAffinityReason` into the persistent OrderManager so a present `affinity`, `orderAffinity`, or `clientAffinity` is refused before any adapter call, matching the order-leaning pattern.
