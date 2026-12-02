@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 23 (odd, 2026-12-02): order-charisma metadata floor
+
+Wired `orderCharismaReason` into the persistent OrderManager so a present `charisma`, `orderCharisma`, or `clientCharisma` is refused before any adapter call, matching the order-appeal pattern.
+
+- Helper in `src/lib/orders/order-charisma.ts`.
+- Tests in `tests/order-charisma.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_CHARISMA_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 19 (odd, 2026-12-02): order-glamour metadata floor
 
 Wired `orderGlamourReason` into the persistent OrderManager so a present `glamour`, `orderGlamour`, or `clientGlamour` is refused before any adapter call, matching the order-charm pattern.
