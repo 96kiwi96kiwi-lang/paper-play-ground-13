@@ -1,5 +1,17 @@
 # Progress
 
+## Hour 17 (odd, 2026-12-02): order-charm metadata floor
+
+Wired `orderCharmReason` into the persistent OrderManager so a present `charm`, `orderCharm`, or `clientCharm` is refused before any adapter call, matching the order-allure pattern.
+
+- Helper in `src/lib/orders/order-charm.ts`.
+- Tests in `tests/order-charm.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_CHARM_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-allure, order-attraction, etc.) remain in place.
+
 ## Hour 15 (odd, 2026-12-02): order-allure metadata floor
 
 Wired `orderAllureReason` into the persistent OrderManager so a present `allure`, `orderAllure`, or `clientAllure` is refused before any adapter call, matching the order-attraction pattern.

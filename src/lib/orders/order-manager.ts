@@ -117,6 +117,7 @@ import { orderAffinityReason } from "./order-affinity";
 import { orderAttachmentReason } from "./order-attachment";
 import { orderAttractionReason } from "./order-attraction";
 import { orderAllureReason } from "./order-allure";
+import { orderCharmReason } from "./order-charm";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -193,6 +194,8 @@ export class OrderManager {
     if (attractionReason) return { ok: false, reason: attractionReason };
     const allureReason = orderAllureReason(req.allure, req.orderAllure, req.clientAllure);
     if (allureReason) return { ok: false, reason: allureReason };
+    const charmReason = orderCharmReason(req.charm, req.orderCharm, req.clientCharm);
+    if (charmReason) return { ok: false, reason: charmReason };
     return { ok: true };
   }
 
