@@ -126,6 +126,7 @@ import { orderGravityReason } from "./order-gravity";
 import { orderWeightReason } from "./order-weight";
 import { orderMassReason } from "./order-mass";
 import { orderVolumeReason } from "./order-volume";
+import { orderDensityReason } from "./order-density";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -220,6 +221,8 @@ export class OrderManager {
     if (massReason) return { ok: false, reason: massReason };
     const volumeReason = orderVolumeReason(req.volume, req.orderVolume, req.clientVolume);
     if (volumeReason) return { ok: false, reason: volumeReason };
+    const densityReason = orderDensityReason(req.density, req.orderDensity, req.clientDensity);
+    if (densityReason) return { ok: false, reason: densityReason };
     return { ok: true };
   }
 
