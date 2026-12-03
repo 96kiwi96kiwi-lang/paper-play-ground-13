@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 19 (odd, 2026-12-03): order-anxiety metadata floor
+
+Wired `orderAnxietyReason` into the persistent OrderManager so a present `anxiety`, `orderAnxiety`, or `clientAnxiety` is refused before any adapter call, matching the order-tension pattern.
+
+- Helper in `src/lib/orders/order-anxiety.ts`.
+- Tests in `tests/order-anxiety.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ANXIETY_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 17 (odd, 2026-12-03): order-tension metadata floor
 
 Wired `orderTensionReason` into the persistent OrderManager so a present `tension`, `orderTension`, or `clientTension` is refused before any adapter call, matching the order-stress pattern.

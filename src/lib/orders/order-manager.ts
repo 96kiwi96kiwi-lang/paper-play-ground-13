@@ -130,6 +130,7 @@ import { orderDensityReason } from "./order-density";
 import { orderPressureReason } from "./order-pressure";
 import { orderStressReason } from "./order-stress";
 import { orderTensionReason } from "./order-tension";
+import { orderAnxietyReason } from "./order-anxiety";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -232,6 +233,8 @@ export class OrderManager {
     if (stressReason) return { ok: false, reason: stressReason };
     const tensionReason = orderTensionReason(req.tension, req.orderTension, req.clientTension);
     if (tensionReason) return { ok: false, reason: tensionReason };
+    const anxietyReason = orderAnxietyReason(req.anxiety, req.orderAnxiety, req.clientAnxiety);
+    if (anxietyReason) return { ok: false, reason: anxietyReason };
     return { ok: true };
   }
 
