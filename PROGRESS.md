@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 1 (odd, 2026-12-03): order-magnetism metadata floor
+
+Wired `orderMagnetismReason` into the persistent OrderManager so a present `magnetism`, `orderMagnetism`, or `clientMagnetism` is refused before any adapter call, matching the order-charisma pattern.
+
+- Helper in `src/lib/orders/order-magnetism.ts`.
+- Tests in `tests/order-magnetism.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_MAGNETISM_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 23 (odd, 2026-12-02): order-charisma metadata floor
 
 Wired `orderCharismaReason` into the persistent OrderManager so a present `charisma`, `orderCharisma`, or `clientCharisma` is refused before any adapter call, matching the order-appeal pattern.
