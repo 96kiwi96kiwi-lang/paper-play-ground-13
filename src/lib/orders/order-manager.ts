@@ -124,6 +124,7 @@ import { orderCharismaReason } from "./order-charisma";
 import { orderMagnetismReason } from "./order-magnetism";
 import { orderGravityReason } from "./order-gravity";
 import { orderWeightReason } from "./order-weight";
+import { orderMassReason } from "./order-mass";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -214,6 +215,8 @@ export class OrderManager {
     if (gravityReason) return { ok: false, reason: gravityReason };
     const weightReason = orderWeightReason(req.weight, req.orderWeight, req.clientWeight);
     if (weightReason) return { ok: false, reason: weightReason };
+    const massReason = orderMassReason(req.mass, req.orderMass, req.clientMass);
+    if (massReason) return { ok: false, reason: massReason };
     return { ok: true };
   }
 
