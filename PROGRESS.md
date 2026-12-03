@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 9 (odd, 2026-12-03): order-volume metadata floor
+
+Wired `orderVolumeReason` into the persistent OrderManager so a present `volume`, `orderVolume`, or `clientVolume` is refused before any adapter call, matching the order-mass pattern.
+
+- Helper in `src/lib/orders/order-volume.ts`.
+- Tests in `tests/order-volume.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_VOLUME_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 7 (odd, 2026-12-03): order-mass metadata floor
 
 Wired `orderMassReason` into the persistent OrderManager so a present `mass`, `orderMass`, or `clientMass` is refused before any adapter call, matching the order-weight pattern.
