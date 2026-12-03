@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 23 (odd, 2026-12-03): order-dread metadata floor
+
+Wired `orderDreadReason` into the persistent OrderManager so a present `dread`, `orderDread`, or `clientDread` is refused before any adapter call, matching the order-fear pattern.
+
+- Helper in `src/lib/orders/order-dread.ts`.
+- Tests in `tests/order-dread.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_DREAD_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 21 (odd, 2026-12-03): order-fear metadata floor
 
 Wired `orderFearReason` into the persistent OrderManager so a present `fear`, `orderFear`, or `clientFear` is refused before any adapter call, matching the order-anxiety pattern.
