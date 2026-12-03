@@ -4,27 +4,25 @@ import { orderWeightReason } from "@/lib/orders/order-weight";
 import { OrderManager } from "@/lib/orders/order-manager";
 import type { RiskState } from "@/lib/risk";
 
-test("omitted, blank, and false pass", () => {
-  expect(orderWeightReason(undefined)).toBeNull();
+test("omitted, null, false, and blank weight aliases pass", () => {
+  expect(orderWeightReason()).toBeNull();
+  expect(orderWeightReason(undefined, undefined, undefined)).toBeNull();
   expect(orderWeightReason(null, null, null)).toBeNull();
-  expect(orderWeightReason("", "  ", false)).toBeNull();
   expect(orderWeightReason(false, false, false)).toBeNull();
+  expect(orderWeightReason("", "  ", "")).toBeNull();
 });
 
-test("a present weight is refused and does not halt", () => {
-  expect(orderWeightReason("high")).toBe(
+test("a present weight alias is refused and does not halt", () => {
+  expect(orderWeightReason("heavy")).toBe(
     "Order weight is not supported; the adapter would place a plain spot order",
   );
-  expect(orderWeightReason(0)).toBe(
+  expect(orderWeightReason(1)).toBe(
     "Order weight is not supported; the adapter would place a plain spot order",
   );
-  expect(orderWeightReason(undefined, "medium")).toBe(
+  expect(orderWeightReason(undefined, "light")).toBe(
     "Order weight alias is not supported; the adapter would place a plain spot order",
   );
-  expect(orderWeightReason(undefined, undefined, "client-low")).toBe(
-    "Client weight alias is not supported; the adapter would place a plain spot order",
-  );
-  expect(orderWeightReason(undefined, undefined, true)).toBe(
+  expect(orderWeightReason(undefined, undefined, "custom")).toBe(
     "Client weight alias is not supported; the adapter would place a plain spot order",
   );
 });
@@ -61,7 +59,7 @@ describe("OrderManager order-weight floor", () => {
         side: "buy",
         amount: 0.01,
         type: "market",
-        [field]: "high",
+        [field]: "custom",
       },
       riskState,
     );

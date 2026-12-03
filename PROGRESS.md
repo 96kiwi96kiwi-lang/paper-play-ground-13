@@ -1,5 +1,107 @@
 # Progress
 
+## Hour 13 (odd, 2026-12-03): order-pressure metadata floor
+
+Wired `orderPressureReason` into the persistent OrderManager so a present `pressure`, `orderPressure`, or `clientPressure` is refused before any adapter call, matching the order-density pattern.
+
+- Helper in `src/lib/orders/order-pressure.ts`.
+- Tests in `tests/order-pressure.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_PRESSURE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 11 (odd, 2026-12-03): order-density metadata floor
+
+Wired `orderDensityReason` into the persistent OrderManager so a present `density`, `orderDensity`, or `clientDensity` is refused before any adapter call, matching the order-volume pattern.
+
+- Helper in `src/lib/orders/order-density.ts`.
+- Tests in `tests/order-density.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_DENSITY_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 9 (odd, 2026-12-03): order-volume metadata floor
+
+Wired `orderVolumeReason` into the persistent OrderManager so a present `volume`, `orderVolume`, or `clientVolume` is refused before any adapter call, matching the order-mass pattern.
+
+- Helper in `src/lib/orders/order-volume.ts`.
+- Tests in `tests/order-volume.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_VOLUME_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 7 (odd, 2026-12-03): order-mass metadata floor
+
+Wired `orderMassReason` into the persistent OrderManager so a present `mass`, `orderMass`, or `clientMass` is refused before any adapter call, matching the order-weight pattern.
+
+- Helper in `src/lib/orders/order-mass.ts`.
+- Tests in `tests/order-mass.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_MASS_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 5 (odd, 2026-12-03): order-weight metadata floor
+
+Wired `orderWeightReason` into the persistent OrderManager so a present `weight`, `orderWeight`, or `clientWeight` is refused before any adapter call, matching the order-gravity pattern.
+
+- Helper in `src/lib/orders/order-weight.ts`.
+- Tests in `tests/order-weight.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_WEIGHT_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 3 (odd, 2026-12-03): order-gravity metadata floor
+
+Wired `orderGravityReason` into the persistent OrderManager so a present `gravity`, `orderGravity`, or `clientGravity` is refused before any adapter call, matching the order-magnetism pattern.
+
+- Helper in `src/lib/orders/order-gravity.ts`.
+- Tests in `tests/order-gravity.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_GRAVITY_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 1 (odd, 2026-12-03): order-magnetism metadata floor
+
+Wired `orderMagnetismReason` into the persistent OrderManager so a present `magnetism`, `orderMagnetism`, or `clientMagnetism` is refused before any adapter call, matching the order-charisma pattern.
+
+- Helper in `src/lib/orders/order-magnetism.ts`.
+- Tests in `tests/order-magnetism.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_MAGNETISM_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 23 (odd, 2026-12-02): order-charisma metadata floor
+
+Wired `orderCharismaReason` into the persistent OrderManager so a present `charisma`, `orderCharisma`, or `clientCharisma` is refused before any adapter call, matching the order-appeal pattern.
+
+- Helper in `src/lib/orders/order-charisma.ts`.
+- Tests in `tests/order-charisma.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_CHARISMA_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 19 (odd, 2026-12-02): order-glamour metadata floor
+
+Wired `orderGlamourReason` into the persistent OrderManager so a present `glamour`, `orderGlamour`, or `clientGlamour` is refused before any adapter call, matching the order-charm pattern.
+
+- Helper in `src/lib/orders/order-glamour.ts`.
+- Tests in `tests/order-glamour.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_GLAMOUR_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 17 (odd, 2026-12-02): order-charm metadata floor
+
+Wired `orderCharmReason` into the persistent OrderManager so a present `charm`, `orderCharm`, or `clientCharm` is refused before any adapter call, matching the order-allure pattern.
+
+- Helper in `src/lib/orders/order-charm.ts`.
+- Tests in `tests/order-charm.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_CHARM_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+Previous floors (order-allure, order-attraction, etc.) remain in place.
+
 ## Hour 15 (odd, 2026-12-02): order-allure metadata floor
 
 Wired `orderAllureReason` into the persistent OrderManager so a present `allure`, `orderAllure`, or `clientAllure` is refused before any adapter call, matching the order-attraction pattern.

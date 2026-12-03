@@ -317,6 +317,7 @@ import { orderFaithReason } from "./order-faith";
 
 import { orderAffinityReason } from "./order-affinity";
 import { orderAllureReason } from "./order-allure";
+import { orderAppealReason } from "./order-appeal";
 import { orderAngleReason } from "./order-angle";
 import { orderArchitectureReason } from "./order-architecture";
 import { orderArrangementReason } from "./order-arrangement";
@@ -326,7 +327,10 @@ import { orderAttractionReason } from "./order-attraction";
 import { orderAttitudeReason } from "./order-attitude";
 import { orderBiasReason } from "./order-bias";
 import { orderBlueprintReason } from "./order-blueprint";
+import { orderCharismaReason } from "./order-charisma";
+import { orderCharmReason } from "./order-charm";
 import { orderCompositionReason } from "./order-composition";
+import { orderDensityReason } from "./order-density";
 import { orderDesignReason } from "./order-design";
 import { orderDrillReason } from "./order-drill";
 import { orderEmotionReason } from "./order-emotion";
@@ -334,11 +338,15 @@ import { orderExerciseReason } from "./order-exercise";
 import { orderFavoritismReason } from "./order-favoritism";
 import { orderFeelingReason } from "./order-feeling";
 import { orderForecastReason } from "./order-forecast";
+import { orderGlamourReason } from "./order-glamour";
+import { orderGravityReason } from "./order-gravity";
 import { orderHabitReason } from "./order-habit";
 import { orderInclinationReason } from "./order-inclination";
 import { orderLayoutReason } from "./order-layout";
 import { orderLeaningReason } from "./order-leaning";
 import { orderMethodReason } from "./order-method";
+import { orderMagnetismReason } from "./order-magnetism";
+import { orderMassReason } from "./order-mass";
 import { orderMoodReason } from "./order-mood";
 import { orderOpinionReason } from "./order-opinion";
 import { orderOrganizationReason } from "./order-organization";
@@ -346,6 +354,7 @@ import { orderOutlookReason } from "./order-outlook";
 import { orderPartialityReason } from "./order-partiality";
 import { orderPerspectiveReason } from "./order-perspective";
 import { orderPracticeReason } from "./order-practice";
+import { orderPressureReason } from "./order-pressure";
 import { orderPrejudiceReason } from "./order-prejudice";
 import { orderProcedureReason } from "./order-procedure";
 import { orderProcessReason } from "./order-process";
@@ -363,6 +372,7 @@ import { orderTechniqueReason } from "./order-technique";
 import { orderTendencyReason } from "./order-tendency";
 import { orderTrainingReason } from "./order-training";
 import { orderViewpointReason } from "./order-viewpoint";
+import { orderVolumeReason } from "./order-volume";
 
 export type OrderIntent = {
   symbol: string;
@@ -1830,6 +1840,7 @@ export class OrderManager {
     const currentMainMetadataFloors = [
       orderAffinityReason(extendedIntent.affinity, extendedIntent.orderAffinity, extendedIntent.clientAffinity),
       orderAllureReason(extendedIntent.allure, extendedIntent.orderAllure, extendedIntent.clientAllure),
+      orderAppealReason(extendedIntent.appeal, extendedIntent.orderAppeal, extendedIntent.clientAppeal),
       orderAngleReason(extendedIntent.angle, extendedIntent.orderAngle, extendedIntent.clientAngle),
       orderArchitectureReason(extendedIntent.architecture, extendedIntent.orderArchitecture, extendedIntent.clientArchitecture),
       orderArrangementReason(extendedIntent.arrangement, extendedIntent.orderArrangement, extendedIntent.clientArrangement),
@@ -1839,7 +1850,10 @@ export class OrderManager {
       orderAttitudeReason(extendedIntent.attitude, extendedIntent.orderAttitude, extendedIntent.clientAttitude),
       orderBiasReason(extendedIntent.bias, extendedIntent.orderBias, extendedIntent.clientBias),
       orderBlueprintReason(extendedIntent.blueprint, extendedIntent.orderBlueprint, extendedIntent.clientBlueprint),
+      orderCharismaReason(extendedIntent.charisma, extendedIntent.orderCharisma, extendedIntent.clientCharisma),
+      orderCharmReason(extendedIntent.charm, extendedIntent.orderCharm, extendedIntent.clientCharm),
       orderCompositionReason(extendedIntent.composition, extendedIntent.orderComposition, extendedIntent.clientComposition),
+      orderDensityReason(extendedIntent.density, extendedIntent.orderDensity, extendedIntent.clientDensity),
       orderDesignReason(extendedIntent.design, extendedIntent.orderDesign, extendedIntent.clientDesign),
       orderDrillReason(extendedIntent.drill, extendedIntent.orderDrill, extendedIntent.clientDrill),
       orderEmotionReason(extendedIntent.emotion, extendedIntent.orderEmotion, extendedIntent.clientEmotion),
@@ -1847,10 +1861,14 @@ export class OrderManager {
       orderFavoritismReason(extendedIntent.favoritism, extendedIntent.orderFavoritism, extendedIntent.clientFavoritism),
       orderFeelingReason(extendedIntent.feeling, extendedIntent.orderFeeling, extendedIntent.clientFeeling),
       orderForecastReason(extendedIntent.forecast, extendedIntent.orderForecast, extendedIntent.clientForecast),
+      orderGlamourReason(extendedIntent.glamour, extendedIntent.orderGlamour, extendedIntent.clientGlamour),
+      orderGravityReason(extendedIntent.gravity, extendedIntent.orderGravity, extendedIntent.clientGravity),
       orderHabitReason(extendedIntent.habit, extendedIntent.orderHabit, extendedIntent.clientHabit),
       orderInclinationReason(extendedIntent.inclination, extendedIntent.orderInclination, extendedIntent.clientInclination),
       orderLayoutReason(extendedIntent.layout, extendedIntent.orderLayout, extendedIntent.clientLayout),
       orderLeaningReason(extendedIntent.leaning, extendedIntent.orderLeaning, extendedIntent.clientLeaning),
+      orderMagnetismReason(extendedIntent.magnetism, extendedIntent.orderMagnetism, extendedIntent.clientMagnetism),
+      orderMassReason(extendedIntent.mass, extendedIntent.orderMass, extendedIntent.clientMass),
       orderMethodReason(extendedIntent.method, extendedIntent.orderMethod, extendedIntent.clientMethod),
       orderMoodReason(extendedIntent.mood, extendedIntent.orderMood, extendedIntent.clientMood),
       orderOpinionReason(extendedIntent.opinion, extendedIntent.orderOpinion, extendedIntent.clientOpinion),
@@ -1860,6 +1878,7 @@ export class OrderManager {
       orderPerspectiveReason(extendedIntent.perspective, extendedIntent.orderPerspective, extendedIntent.clientPerspective),
       orderPracticeReason(extendedIntent.practice, extendedIntent.orderPractice, extendedIntent.clientPractice),
       orderPrejudiceReason(extendedIntent.prejudice, extendedIntent.orderPrejudice, extendedIntent.clientPrejudice),
+      orderPressureReason(extendedIntent.pressure, extendedIntent.orderPressure, extendedIntent.clientPressure),
       orderProcedureReason(extendedIntent.procedure, extendedIntent.orderProcedure, extendedIntent.clientProcedure),
       orderProcessReason(extendedIntent.process, extendedIntent.orderProcess, extendedIntent.clientProcess),
       orderProjectionReason(extendedIntent.projection, extendedIntent.orderProjection, extendedIntent.clientProjection),
@@ -1876,6 +1895,7 @@ export class OrderManager {
       orderTendencyReason(extendedIntent.tendency, extendedIntent.orderTendency, extendedIntent.clientTendency),
       orderTrainingReason(extendedIntent.training, extendedIntent.orderTraining, extendedIntent.clientTraining),
       orderViewpointReason(extendedIntent.viewpoint, extendedIntent.orderViewpoint, extendedIntent.clientViewpoint),
+      orderVolumeReason(extendedIntent.volume, extendedIntent.orderVolume, extendedIntent.clientVolume),
     ];
     const currentMainMetadataFloor = currentMainMetadataFloors.find(
       (reason): reason is string => reason !== null,
