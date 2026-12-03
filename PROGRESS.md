@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 7 (odd, 2026-12-03): order-mass metadata floor
+
+Wired `orderMassReason` into the persistent OrderManager so a present `mass`, `orderMass`, or `clientMass` is refused before any adapter call, matching the order-weight pattern.
+
+- Helper in `src/lib/orders/order-mass.ts`.
+- Tests in `tests/order-mass.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_MASS_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 5 (odd, 2026-12-03): order-weight metadata floor
 
 Wired `orderWeightReason` into the persistent OrderManager so a present `weight`, `orderWeight`, or `clientWeight` is refused before any adapter call, matching the order-gravity pattern.
