@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 3 (odd, 2026-12-03): order-gravity metadata floor
+
+Wired `orderGravityReason` into the persistent OrderManager so a present `gravity`, `orderGravity`, or `clientGravity` is refused before any adapter call, matching the order-magnetism pattern.
+
+- Helper in `src/lib/orders/order-gravity.ts`.
+- Tests in `tests/order-gravity.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_GRAVITY_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 1 (odd, 2026-12-03): order-magnetism metadata floor
 
 Wired `orderMagnetismReason` into the persistent OrderManager so a present `magnetism`, `orderMagnetism`, or `clientMagnetism` is refused before any adapter call, matching the order-charisma pattern.
