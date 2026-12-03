@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 15 (odd, 2026-12-03): order-stress metadata floor
+
+Wired `orderStressReason` into the persistent OrderManager so a present `stress`, `orderStress`, or `clientStress` is refused before any adapter call, matching the order-pressure pattern.
+
+- Helper in `src/lib/orders/order-stress.ts`.
+- Tests in `tests/order-stress.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_STRESS_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 13 (odd, 2026-12-03): order-pressure metadata floor
 
 Wired `orderPressureReason` into the persistent OrderManager so a present `pressure`, `orderPressure`, or `clientPressure` is refused before any adapter call, matching the order-density pattern.
