@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 13 (odd, 2026-12-03): order-pressure metadata floor
+
+Wired `orderPressureReason` into the persistent OrderManager so a present `pressure`, `orderPressure`, or `clientPressure` is refused before any adapter call, matching the order-density pattern.
+
+- Helper in `src/lib/orders/order-pressure.ts`.
+- Tests in `tests/order-pressure.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_PRESSURE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 11 (odd, 2026-12-03): order-density metadata floor
 
 Wired `orderDensityReason` into the persistent OrderManager so a present `density`, `orderDensity`, or `clientDensity` is refused before any adapter call, matching the order-volume pattern.
