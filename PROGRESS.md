@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 11 (odd, 2026-12-03): order-density metadata floor
+
+Wired `orderDensityReason` into the persistent OrderManager so a present `density`, `orderDensity`, or `clientDensity` is refused before any adapter call, matching the order-volume pattern.
+
+- Helper in `src/lib/orders/order-density.ts`.
+- Tests in `tests/order-density.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_DENSITY_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 9 (odd, 2026-12-03): order-volume metadata floor
 
 Wired `orderVolumeReason` into the persistent OrderManager so a present `volume`, `orderVolume`, or `clientVolume` is refused before any adapter call, matching the order-mass pattern.
