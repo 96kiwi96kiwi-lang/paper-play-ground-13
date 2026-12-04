@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 15 (odd, 2026-12-04): order-injury metadata floor
+
+Wired `orderInjuryReason` into the persistent OrderManager so a present `injury`, `orderInjury`, or `clientInjury` is refused before any adapter call, matching the order-wound pattern.
+
+- Helper in `src/lib/orders/order-injury.ts`.
+- Tests in `tests/order-injury.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_INJURY_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 13 (odd, 2026-12-04): order-wound metadata floor
 
 Wired `orderWoundReason` into the persistent OrderManager so a present `wound`, `orderWound`, or `clientWound` is refused before any adapter call, matching the order-trauma pattern.
