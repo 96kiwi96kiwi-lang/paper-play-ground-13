@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 19 (odd, 2026-12-04): order-hurt metadata floor
+
+Wired `orderHurtReason` into the persistent OrderManager so a present `hurt`, `orderHurt`, or `clientHurt` is refused before any adapter call, matching the order-pain pattern.
+
+- Helper in `src/lib/orders/order-hurt.ts`.
+- Tests in `tests/order-hurt.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_HURT_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 17 (odd, 2026-12-04): order-pain metadata floor
 
 Wired `orderPainReason` into the persistent OrderManager so a present `pain`, `orderPain`, or `clientPain` is refused before any adapter call, matching the order-injury pattern.
