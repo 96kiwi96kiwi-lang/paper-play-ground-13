@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 23 (odd, 2026-12-04): order-harm metadata floor
+
+Wired `orderHarmReason` into the persistent OrderManager so a present `harm`, `orderHarm`, or `clientHarm` is refused before any adapter call, matching the order-damage pattern.
+
+- Helper in `src/lib/orders/order-harm.ts`.
+- Tests in `tests/order-harm.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_HARM_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 21 (odd, 2026-12-04): order-damage metadata floor
 
 Wired `orderDamageReason` into the persistent OrderManager so a present `damage`, `orderDamage`, or `clientDamage` is refused before any adapter call, matching the order-hurt pattern.
