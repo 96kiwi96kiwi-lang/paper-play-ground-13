@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 7 (odd, 2026-12-04): order-nightmare metadata floor
+
+Wired `orderNightmareReason` into the persistent OrderManager so a present `nightmare`, `orderNightmare`, or `clientNightmare` is refused before any adapter call, matching the order-horror pattern.
+
+- Helper in `src/lib/orders/order-nightmare.ts`.
+- Tests in `tests/order-nightmare.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_NIGHTMARE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 5 (odd, 2026-12-04): order-horror metadata floor
 
 Wired `orderHorrorReason` into the persistent OrderManager so a present `horror`, `orderHorror`, or `clientHorror` is refused before any adapter call, matching the order-terror pattern.
