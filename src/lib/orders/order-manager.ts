@@ -135,6 +135,7 @@ import { orderFearReason } from "./order-fear";
 import { orderDreadReason } from "./order-dread";
 import { orderPanicReason } from "./order-panic";
 import { orderTerrorReason } from "./order-terror";
+import { orderHorrorReason } from "./order-horror";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -247,6 +248,8 @@ export class OrderManager {
     if (panicReason) return { ok: false, reason: panicReason };
     const terrorReason = orderTerrorReason(req.terror, req.orderTerror, req.clientTerror);
     if (terrorReason) return { ok: false, reason: terrorReason };
+    const horrorReason = orderHorrorReason(req.horror, req.orderHorror, req.clientHorror);
+    if (horrorReason) return { ok: false, reason: horrorReason };
     return { ok: true };
   }
 
