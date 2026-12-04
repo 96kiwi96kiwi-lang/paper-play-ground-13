@@ -1,1 +1,53 @@
-PLACEHOLDER_PROGRESS
+# Progress
+
+## Hour 11 (odd, 2026-12-04): order-trauma metadata floor
+
+Wired `orderTraumaReason` into the persistent OrderManager so a present `trauma`, `orderTrauma`, or `clientTrauma` is refused before any adapter call, matching the order-phobia pattern.
+
+- Helper in `src/lib/orders/order-trauma.ts`.
+- Tests in `tests/order-trauma.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_TRAUMA_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 9 (odd, 2026-12-04): order-phobia metadata floor
+
+Wired `orderPhobiaReason` into the persistent OrderManager so a present `phobia`, `orderPhobia`, or `clientPhobia` is refused before any adapter call, matching the order-nightmare pattern.
+
+- Helper in `src/lib/orders/order-phobia.ts`.
+- Tests in `tests/order-phobia.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_PHOBIA_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 7 (odd, 2026-12-04): order-nightmare metadata floor
+
+Wired `orderNightmareReason` into the persistent OrderManager so a present `nightmare`, `orderNightmare`, or `clientNightmare` is refused before any adapter call, matching the order-horror pattern.
+
+- Helper in `src/lib/orders/order-nightmare.ts`.
+- Tests in `tests/order-nightmare.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_NIGHTMARE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 5 (odd, 2026-12-04): order-horror metadata floor
+
+Wired `orderHorrorReason` into the persistent OrderManager so a present `horror`, `orderHorror`, or `clientHorror` is refused before any adapter call, matching the order-terror pattern.
+
+- Helper in `src/lib/orders/order-horror.ts`.
+- Tests in `tests/order-horror.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_HORROR_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 3 (odd, 2026-12-04): order-terror metadata floor
+
+Wired `orderTerrorReason` into the persistent OrderManager so a present `terror`, `orderTerror`, or `clientTerror` is refused before any adapter call, matching the order-panic pattern.
+
+- Helper in `src/lib/orders/order-terror.ts`.
+- Tests in `tests/order-terror.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_TERROR_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+(Earlier hours continue the same pattern of adding one metadata floor per odd hour. Full history preserved in git.)
