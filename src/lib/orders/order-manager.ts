@@ -141,6 +141,7 @@ import { orderPhobiaReason } from "./order-phobia";
 import { orderTraumaReason } from "./order-trauma";
 import { orderWoundReason } from "./order-wound";
 import { orderInjuryReason } from "./order-injury";
+import { orderPainReason } from "./order-pain";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -265,6 +266,8 @@ export class OrderManager {
     if (woundReason) return { ok: false, reason: woundReason };
     const injuryReason = orderInjuryReason(req.injury, req.orderInjury, req.clientInjury);
     if (injuryReason) return { ok: false, reason: injuryReason };
+    const painReason = orderPainReason(req.pain, req.orderPain, req.clientPain);
+    if (painReason) return { ok: false, reason: painReason };
     return { ok: true };
   }
 

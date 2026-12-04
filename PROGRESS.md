@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 17 (odd, 2026-12-04): order-pain metadata floor
+
+Wired `orderPainReason` into the persistent OrderManager so a present `pain`, `orderPain`, or `clientPain` is refused before any adapter call, matching the order-injury pattern.
+
+- Helper in `src/lib/orders/order-pain.ts`.
+- Tests in `tests/order-pain.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_PAIN_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 15 (odd, 2026-12-04): order-injury metadata floor
 
 Wired `orderInjuryReason` into the persistent OrderManager so a present `injury`, `orderInjury`, or `clientInjury` is refused before any adapter call, matching the order-wound pattern.
