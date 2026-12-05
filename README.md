@@ -18,7 +18,7 @@ See `SAFETY.md` for the full checklist.
 
 ## Current status
 
-**Hour (odd):** After an operator clears a hard-stop, `clearHalt` now sets a 60-second cooldown. The bot will refuse new submits during that window. Hard-stops, Paper/Live gating, default-paper, and metadata floors are unchanged. No secrets. No live without server-side owner credentials.
+**Hour (odd):** Wired `orderAbsenceReason` into the persistent OrderManager so a present `absence`, `orderAbsence`, or `clientAbsence` is refused before any adapter call, matching the order-lack pattern. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, and earlier metadata floors are unchanged. No secrets. No live without server-side owner credentials.
 
 ## Run
 

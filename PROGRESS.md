@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 19 (odd, 2026-12-05): order-absence metadata floor
+
+Wired `orderAbsenceReason` into the persistent OrderManager so a present `absence`, `orderAbsence`, or `clientAbsence` is refused before any adapter call, matching the order-lack pattern.
+
+- Helper in `src/lib/orders/order-absence.ts`.
+- Tests in `tests/order-absence.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ABSENCE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 17 (odd, 2026-12-05): post-clear cooldown
 
 After an operator clears a hard-stop, `clearHalt` now sets `cooldownUntil` to now + 60 seconds. The bot refuses new submits during that window. The cooldown is not a halt and does not require another operator action. Hard-stops, Paper/Live gating, default-paper behavior, and metadata floors are unchanged.
