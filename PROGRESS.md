@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 5 (odd, 2026-12-05): order-shortage metadata floor
+
+Wired `orderShortageReason` into the persistent OrderManager so a present `shortage`, `orderShortage`, or `clientShortage` is refused before any adapter call, matching the order-deficit pattern.
+
+- Helper in `src/lib/orders/order-shortage.ts`.
+- Tests in `tests/order-shortage.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_SHORTAGE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 3 (odd, 2026-12-05): order-deficit metadata floor
 
 Wired `orderDeficitReason` into the persistent OrderManager so a present `deficit`, `orderDeficit`, or `clientDeficit` is refused before any adapter call, matching the order-loss pattern.
@@ -81,7 +91,6 @@ Wired `orderWoundReason` into the persistent OrderManager so a present `wound`, 
 Default remains paper. No secrets. No live trading without server-side owner credentials.
 
 ## Hour 11 (odd, 2026-12-04): order-trauma metadata floor
-
 
 Wired `orderTraumaReason` into the persistent OrderManager so a present `trauma`, `orderTrauma`, or `clientTrauma` is refused before any adapter call, matching the order-phobia pattern.
 
