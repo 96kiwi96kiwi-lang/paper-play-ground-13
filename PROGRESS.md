@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 13 (odd, 2026-12-05): order-lack metadata floor
+
+Wired `orderLackReason` into the persistent OrderManager so a present `lack`, `orderLack`, or `clientLack` is refused before any adapter call, matching the order-poverty pattern.
+
+- Helper in `src/lib/orders/order-lack.ts`.
+- Tests in `tests/order-lack.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_LACK_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 11 (odd, 2026-12-05): order-poverty metadata floor
 
 Wired `orderPovertyReason` into the persistent OrderManager so a present `poverty`, `orderPoverty`, or `clientPoverty` is refused before any adapter call, matching the order-dearth pattern.
