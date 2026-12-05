@@ -151,6 +151,7 @@ import { orderShortageReason } from "./order-shortage";
 import { orderScarcityReason } from "./order-scarcity";
 import { orderDearthReason } from "./order-dearth";
 import { orderPovertyReason } from "./order-poverty";
+import { orderLackReason } from "./order-lack";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -295,6 +296,8 @@ export class OrderManager {
     if (dearthReason) return { ok: false, reason: dearthReason };
     const povertyReason = orderPovertyReason(req.poverty, req.orderPoverty, req.clientPoverty);
     if (povertyReason) return { ok: false, reason: povertyReason };
+    const lackReason = orderLackReason(req.lack, req.orderLack, req.clientLack);
+    if (lackReason) return { ok: false, reason: lackReason };
     return { ok: true };
   }
 
