@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 9 (odd, 2026-12-05): order-dearth metadata floor
+
+Wired `orderDearthReason` into the persistent OrderManager so a present `dearth`, `orderDearth`, or `clientDearth` is refused before any adapter call, matching the order-scarcity pattern.
+
+- Helper in `src/lib/orders/order-dearth.ts`.
+- Tests in `tests/order-dearth.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_DEARTH_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 7 (odd, 2026-12-05): order-scarcity metadata floor
 
 Wired `orderScarcityReason` into the persistent OrderManager so a present `scarcity`, `orderScarcity`, or `clientScarcity` is refused before any adapter call, matching the order-shortage pattern.
