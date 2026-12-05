@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 3 (odd, 2026-12-05): order-deficit metadata floor
+
+Wired `orderDeficitReason` into the persistent OrderManager so a present `deficit`, `orderDeficit`, or `clientDeficit` is refused before any adapter call, matching the order-loss pattern.
+
+- Helper in `src/lib/orders/order-deficit.ts`.
+- Tests in `tests/order-deficit.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_DEFICIT_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 1 (odd, 2026-12-05): order-loss metadata floor
 
 Wired `orderLossReason` into the persistent OrderManager so a present `loss`, `orderLoss`, or `clientLoss` is refused before any adapter call, matching the order-harm pattern.
