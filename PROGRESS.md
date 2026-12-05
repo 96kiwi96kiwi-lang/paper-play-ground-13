@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 21 (odd, 2026-12-05): order-emptiness metadata floor
+
+Wired `orderEmptinessReason` into the persistent OrderManager so a present `emptiness`, `orderEmptiness`, or `clientEmptiness` is refused before any adapter call, matching the order-absence pattern.
+
+- Helper in `src/lib/orders/order-emptiness.ts`.
+- Tests in `tests/order-emptiness.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_EMPTINESS_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 19 (odd, 2026-12-05): order-absence metadata floor
 
 Wired `orderAbsenceReason` into the persistent OrderManager so a present `absence`, `orderAbsence`, or `clientAbsence` is refused before any adapter call, matching the order-lack pattern.

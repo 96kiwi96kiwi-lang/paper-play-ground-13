@@ -18,7 +18,7 @@ See `SAFETY.md` for the full checklist.
 
 ## Current status
 
-**Hour (odd):** Wired `orderAbsenceReason` into the persistent OrderManager so a present `absence`, `orderAbsence`, or `clientAbsence` is refused before any adapter call, matching the order-lack pattern. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, and earlier metadata floors are unchanged. No secrets. No live without server-side owner credentials.
+**Hour (odd):** Wired `orderEmptinessReason` into the persistent OrderManager so a present `emptiness`, `orderEmptiness`, or `clientEmptiness` is refused before any adapter call, matching the order-absence pattern. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, and earlier metadata floors are unchanged. No secrets. No live without server-side owner credentials.
 
 ## Run
 
