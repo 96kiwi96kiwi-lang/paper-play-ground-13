@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 11 (odd, 2026-12-05): order-poverty metadata floor
+
+Wired `orderPovertyReason` into the persistent OrderManager so a present `poverty`, `orderPoverty`, or `clientPoverty` is refused before any adapter call, matching the order-dearth pattern.
+
+- Helper in `src/lib/orders/order-poverty.ts`.
+- Tests in `tests/order-poverty.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_POVERTY_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 9 (odd, 2026-12-05): order-dearth metadata floor
 
 Wired `orderDearthReason` into the persistent OrderManager so a present `dearth`, `orderDearth`, or `clientDearth` is refused before any adapter call, matching the order-scarcity pattern.
