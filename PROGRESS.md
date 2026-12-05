@@ -1,5 +1,11 @@
 # Progress
 
+## Hour 17 (odd, 2026-12-05): post-clear cooldown
+
+After an operator clears a hard-stop, `clearHalt` now sets `cooldownUntil` to now + 60 seconds. The bot refuses new submits during that window. The cooldown is not a halt and does not require another operator action. Hard-stops, Paper/Live gating, default-paper behavior, and metadata floors are unchanged.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 15 (odd, 2026-12-05): condensed safety documentation
 
 Replaced the exhaustive enumeration of every order-XXX metadata floor in README.md and SAFETY.md with a concise summary. Runtime OrderManager checks, hard-stops, Paper/Live gating, and default-paper behavior are unchanged. The docs are now readable while still stating that unsupported metadata is refused before any adapter call.
