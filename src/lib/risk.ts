@@ -7,6 +7,10 @@
  * Daily trade cap refuses further submits without setting haltReason.
  * minCashReserveUsd refuses buys that would drain cash below the reserve.
  * Price gap hard-stop uses risk.priceGapLimitPct from TRADING_CONFIG.
+ *
+ * Hour 17: after an operator clears a halt, a short cooldown is applied so
+ * the bot does not immediately re-submit. The cooldown is not a halt and
+ * does not require another operator action.
  */
 
 import { TRADING_CONFIG } from "@/config/trading";
@@ -79,6 +83,9 @@ export const NETWORK_ERROR_HARD_STOP = 5;
 /** Relative price jump limit (decimal), kept as a public invariant for tests and callers. */
 export const PRICE_GAP_LIMIT = TRADING_CONFIG.risk.priceGapLimitPct / 100;
 
+/** Short cooldown applied after an operator clears a halt (ms). */
+export const POST_CLEAR_COOLDOWN_MS = 60_000;
+
 /** Relative price jump limit from config (decimal). */
 function priceGapLimit(): number {
   return PRICE_GAP_LIMIT;
@@ -129,17 +136,19 @@ export function clearRiskLog(): void {
 /**
  * Operator acknowledgement of a halt.
  * Clears haltReason and count-based streaks that would instantly re-fire.
+ * Sets a short cooldown so the bot does not immediately resume trading.
  * Does not reset daily PnL or drawdown — those still hard-stop if still breached.
  * Does not enable live mode.
  */
-export function clearHalt(state: RiskState): RiskState {
+export function clearHalt(state: RiskState, now = Date.now()): RiskState {
   state.haltReason = null;
   state.losingStreak = 0;
   state.networkErrorStreak = 0;
+  state.cooldownUntil = now + POST_CLEAR_COOLDOWN_MS;
   logDecision({
     allowed: true,
     hardStop: false,
-    reason: "Operator cleared halt",
+    reason: `Operator cleared halt; cooldown ${POST_CLEAR_COOLDOWN_MS / 1000}s`,
     code: "manual",
     snapshot: snap(state),
   });
