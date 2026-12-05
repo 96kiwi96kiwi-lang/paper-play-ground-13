@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 1 (odd, 2026-12-05): order-loss metadata floor
+
+Wired `orderLossReason` into the persistent OrderManager so a present `loss`, `orderLoss`, or `clientLoss` is refused before any adapter call, matching the order-harm pattern.
+
+- Helper in `src/lib/orders/order-loss.ts`.
+- Tests in `tests/order-loss.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_LOSS_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 23 (odd, 2026-12-04): order-harm metadata floor
 
 Wired `orderHarmReason` into the persistent OrderManager so a present `harm`, `orderHarm`, or `clientHarm` is refused before any adapter call, matching the order-damage pattern.
