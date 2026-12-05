@@ -1,5 +1,11 @@
 # Progress
 
+## Hour 15 (odd, 2026-12-05): condensed safety documentation
+
+Replaced the exhaustive enumeration of every order-XXX metadata floor in README.md and SAFETY.md with a concise summary. Runtime OrderManager checks, hard-stops, Paper/Live gating, and default-paper behavior are unchanged. The docs are now readable while still stating that unsupported metadata is refused before any adapter call.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 13 (odd, 2026-12-05): order-lack metadata floor
 
 Wired `orderLackReason` into the persistent OrderManager so a present `lack`, `orderLack`, or `clientLack` is refused before any adapter call, matching the order-poverty pattern.
