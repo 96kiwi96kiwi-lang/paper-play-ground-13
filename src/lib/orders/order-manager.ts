@@ -1,1 +1,1 @@
-$(cat /tmp/order-manager-new.ts)
+PLACEHOLDER_TO_BE_REPLACED
