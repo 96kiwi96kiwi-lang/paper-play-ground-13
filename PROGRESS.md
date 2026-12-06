@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 11 (odd, 2026-12-06): order-two metadata floor
+
+Wired `orderTwoReason` into the persistent OrderManager so a present `two`, `orderTwo`, or `clientTwo` is refused before any adapter call, matching the order-one pattern.
+
+- Helper in `src/lib/orders/order-two.ts`.
+- Tests in `tests/order-two.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_TWO_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 9 (odd, 2026-12-06): order-one metadata floor
 
 Wired `orderOneReason` into the persistent OrderManager so a present `one`, `orderOne`, or `clientOne` is refused before any adapter call, matching the order-zero pattern.
