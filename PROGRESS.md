@@ -1,5 +1,11 @@
 # Progress
 
+## Hour 5 (odd, 2026-12-06): core controls summary
+
+Added `docs/CORE_CONTROLS.md` with a concise overview of hard-stops, OrderManager floors, and grid strategy behavior. Updated README current status and safety pointer.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 1 (odd, 2026-12-06): order-nil metadata floor
 
 Wired `orderNilReason` into the persistent OrderManager so a present `nil`, `orderNil`, or `clientNil` is refused before any adapter call, matching the order-nothing pattern.
