@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 13 (odd, 2026-12-06): order-three metadata floor
+
+Wired `orderThreeReason` into the persistent OrderManager so a present `three`, `orderThree`, or `clientThree` is refused before any adapter call, matching the order-two pattern.
+
+- Helper in `src/lib/orders/order-three.ts`.
+- Tests in `tests/order-three.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_THREE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 11 (odd, 2026-12-06): order-two metadata floor
 
 Wired `orderTwoReason` into the persistent OrderManager so a present `two`, `orderTwo`, or `clientTwo` is refused before any adapter call, matching the order-one pattern.
