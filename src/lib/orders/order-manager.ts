@@ -161,6 +161,7 @@ import { orderZeroReason } from "./order-zero";
 import { orderOneReason } from "./order-one";
 import { orderTwoReason } from "./order-two";
 import { orderThreeReason } from "./order-three";
+import { orderFourReason } from "./order-four";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -325,6 +326,8 @@ export class OrderManager {
     if (twoReason) return { ok: false, reason: twoReason };
     const threeReason = orderThreeReason(req.three, req.orderThree, req.clientThree);
     if (threeReason) return { ok: false, reason: threeReason };
+    const fourReason = orderFourReason(req.four, req.orderFour, req.clientFour);
+    if (fourReason) return { ok: false, reason: fourReason };
     return { ok: true };
   }
 
