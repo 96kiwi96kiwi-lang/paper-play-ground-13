@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 23 (odd, 2026-12-06): order-eight metadata floor
+
+Wired `orderEightReason` into the persistent OrderManager so a present `eight`, `orderEight`, or `clientEight` is refused before any adapter call, matching the order-seven pattern.
+
+- Helper in `src/lib/orders/order-eight.ts`.
+- Tests in `tests/order-eight.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_EIGHT_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 21 (odd, 2026-12-06): order-seven metadata floor
 
 Wired `orderSevenReason` into the persistent OrderManager so a present `seven`, `orderSeven`, or `clientSeven` is refused before any adapter call, matching the order-six pattern.
