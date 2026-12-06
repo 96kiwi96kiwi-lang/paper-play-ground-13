@@ -14,11 +14,11 @@ Paper trading bot (default) with an optional live path on KuCoin spot.
 - OrderManager applies cash-reserve, daily-trade-cap, notional, precision, alias, and a set of metadata floors (unsupported flags such as order-nothing, order-void, order-emptiness, order-nil, and earlier variants) before any adapter call. A present unsupported metadata flag is refused; omitted/null/false/blank still pass.
 - No live trading occurs without owner credentials present on the server.
 
-See `SAFETY.md` for the full checklist.
+See `SAFETY.md` for the full checklist and `docs/CORE_CONTROLS.md` for a concise summary of the real risk, order, and grid controls.
 
 ## Current status
 
-**Hour (odd):** Wired `orderNilReason` into the persistent OrderManager so a present `nil`, `orderNil`, or `clientNil` is refused before any adapter call, matching the order-nothing pattern. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, and earlier metadata floors are unchanged. No secrets. No live without server-side owner credentials.
+**Hour 5 (odd):** Added `docs/CORE_CONTROLS.md` summarizing hard-stops, OrderManager floors, and grid strategy behavior. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, and earlier metadata floors are unchanged. No secrets. No live without server-side owner credentials.
 
 ## Run
 
