@@ -160,6 +160,7 @@ import { orderNilReason } from "./order-nil";
 import { orderZeroReason } from "./order-zero";
 import { orderOneReason } from "./order-one";
 import { orderTwoReason } from "./order-two";
+import { orderThreeReason } from "./order-three";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -322,6 +323,8 @@ export class OrderManager {
     if (oneReason) return { ok: false, reason: oneReason };
     const twoReason = orderTwoReason(req.two, req.orderTwo, req.clientTwo);
     if (twoReason) return { ok: false, reason: twoReason };
+    const threeReason = orderThreeReason(req.three, req.orderThree, req.clientThree);
+    if (threeReason) return { ok: false, reason: threeReason };
     return { ok: true };
   }
 
