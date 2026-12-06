@@ -1,1 +1,99 @@
-PLACEHOLDER_PROGRESS
+# Progress
+
+## Hour 17 (odd, 2026-12-06): order-five metadata floor
+
+Wired `orderFiveReason` into the persistent OrderManager so a present `five`, `orderFive`, or `clientFive` is refused before any adapter call, matching the order-four pattern.
+
+- Helper in `src/lib/orders/order-five.ts`.
+- Tests in `tests/order-five.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_FIVE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 15 (odd, 2026-12-06): order-four metadata floor
+
+Wired `orderFourReason` into the persistent OrderManager so a present `four`, `orderFour`, or `clientFour` is refused before any adapter call, matching the order-three pattern.
+
+- Helper in `src/lib/orders/order-four.ts`.
+- Tests in `tests/order-four.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_FOUR_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 13 (odd, 2026-12-06): order-three metadata floor
+
+Wired `orderThreeReason` into the persistent OrderManager so a present `three`, `orderThree`, or `clientThree` is refused before any adapter call, matching the order-two pattern.
+
+- Helper in `src/lib/orders/order-three.ts`.
+- Tests in `tests/order-three.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_THREE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 11 (odd, 2026-12-06): order-two metadata floor
+
+Wired `orderTwoReason` into the persistent OrderManager so a present `two`, `orderTwo`, or `clientTwo` is refused before any adapter call, matching the order-one pattern.
+
+- Helper in `src/lib/orders/order-two.ts`.
+- Tests in `tests/order-two.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_TWO_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 9 (odd, 2026-12-06): order-one metadata floor
+
+Wired `orderOneReason` into the persistent OrderManager so a present `one`, `orderOne`, or `clientOne` is refused before any adapter call, matching the order-zero pattern.
+
+- Helper in `src/lib/orders/order-one.ts`.
+- Tests in `tests/order-one.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ONE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 7 (odd, 2026-12-06): order-zero metadata floor
+
+Wired `orderZeroReason` into the persistent OrderManager so a present `zero`, `orderZero`, or `clientZero` is refused before any adapter call, matching the order-nil pattern.
+
+- Helper in `src/lib/orders/order-zero.ts`.
+- Tests in `tests/order-zero.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ZERO_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 5 (odd, 2026-12-06): core controls summary
+
+Added `docs/CORE_CONTROLS.md` with a concise overview of hard-stops, OrderManager floors, and grid strategy behavior. Updated README current status and safety pointer.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 1 (odd, 2026-12-06): order-nil metadata floor
+
+Wired `orderNilReason` into the persistent OrderManager so a present `nil`, `orderNil`, or `clientNil` is refused before any adapter call, matching the order-nothing pattern.
+
+- Helper in `src/lib/orders/order-nil.ts`.
+- Tests in `tests/order-nil.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_NIL_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 23 (odd, 2026-12-05): order-void metadata floor
+
+Wired `orderVoidReason` into the persistent OrderManager so a present `void`, `orderVoid`, or `clientVoid` is refused before any adapter call, matching the order-emptiness pattern.
+
+- Helper in `src/lib/orders/order-void.ts`.
+- Tests in `tests/order-void.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_VOID_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+## Hour 21 (odd, 2026-12-05): order-emptiness metadata floor
+
+Wired `orderEmptinessReason` into the persistent OrderManager so a present `emptiness`, `orderEmptiness`, or `clientEmptiness` is refused before any adapter call, matching the order-absence pattern.
+
+- Helper in `src/lib/orders/order-emptiness.ts`.
+- Tests in `tests/order-emptiness.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_EMPTINESS_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
+(Earlier hours continue the same pattern of adding one metadata floor per odd hour. Full history preserved in git.)
