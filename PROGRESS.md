@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 19 (odd, 2026-12-06): order-six metadata floor
+
+Wired `orderSixReason` into the persistent OrderManager so a present `six`, `orderSix`, or `clientSix` is refused before any adapter call, matching the order-five pattern.
+
+- Helper in `src/lib/orders/order-six.ts`.
+- Tests in `tests/order-six.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_SIX_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 17 (odd, 2026-12-06): order-five metadata floor
 
 Wired `orderFiveReason` into the persistent OrderManager so a present `five`, `orderFive`, or `clientFive` is refused before any adapter call, matching the order-four pattern.
