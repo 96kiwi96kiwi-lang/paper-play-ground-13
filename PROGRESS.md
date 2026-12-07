@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 11 (odd, 2026-12-07): order-thirteen metadata floor
+
+Wired `orderThirteenReason` into the persistent OrderManager so a present `thirteen`, `orderThirteen`, or `clientThirteen` is refused before any adapter call, matching the order-twelve pattern.
+
+- Helper in `src/lib/orders/order-thirteen.ts`.
+- Tests in `tests/order-thirteen.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_THIRTEEN_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 9 (odd, 2026-12-07): order-twelve metadata floor
 
 Wired `orderTwelveReason` into the persistent OrderManager so a present `twelve`, `orderTwelve`, or `clientTwelve` is refused before any adapter call, matching the order-eleven pattern.
