@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 3 (odd, 2026-12-07): restore real adapter submit + supported-pairs floor
+
+OrderManager.submit now places the order on the adapter (paper or live) after every metadata floor passes, and refuses symbols that are not in `TRADING_CONFIG.pairs`.
+
+- Added supported-pairs check at the start of `submit`.
+- After the order-nine (and all earlier) floors, call `placeMarketOrder` / `placeLimitOrder` and return the adapter result.
+- Updated README current status, SAFETY.md, docs/CORE_CONTROLS.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 1 (odd, 2026-12-07): order-nine metadata floor
 
 Wired `orderNineReason` into the persistent OrderManager so a present `nine`, `orderNine`, or `clientNine` is refused before any adapter call, matching the order-eight pattern.
