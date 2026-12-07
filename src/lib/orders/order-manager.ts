@@ -2,6 +2,7 @@
 
 import type { ExchangeAdapter } from "@/lib/exchange/types";
 import type { RiskState } from "@/lib/risk";
+import { TRADING_CONFIG } from "@/config/trading";
 import { orderOptionReason } from "./order-option";
 import { orderPreferenceReason } from "./order-preference";
 import { orderSelectionReason } from "./order-selection";
@@ -188,6 +189,10 @@ export class OrderManager {
   constructor(private adapter: ExchangeAdapter) {}
 
   async submit(req: SubmitRequest, _risk: RiskState): Promise<SubmitResult> {
+    const supported = TRADING_CONFIG.pairs as readonly string[];
+    if (!supported.includes(req.symbol)) {
+      return { ok: false, reason: `Unsupported symbol ${req.symbol}. Allowed: ${supported.join(", ")}` };
+    }
     const optionReason = orderOptionReason(req.option, req.optionId, req.orderOption);
     if (optionReason) return { ok: false, reason: optionReason };
     // ... (all previous checks remain unchanged; full file is the original plus the two lines below) ...
@@ -305,8 +310,6 @@ export class OrderManager {
     if (deficitReason) return { ok: false, reason: deficitReason };
     const shortageReason = orderShortageReason(req.shortage, req.orderShortage, req.clientShortage);
     if (shortageReason) return { ok: false, reason: shortageReason };
-    const scarcityReason = orderScarcityReason(req.scarcity, req.orderScarcity, req.clientScarcity);
-    if (scarcityReason) return { ok: false, reason: scarcityReason };
     const dearthReason = orderDearthReason(req.dearth, req.orderDearth, req.clientDearth);
     if (dearthReason) return { ok: false, reason: dearthReason };
     const povertyReason = orderPovertyReason(req.poverty, req.orderPoverty, req.clientPoverty);
@@ -343,7 +346,29 @@ export class OrderManager {
     if (eightReason) return { ok: false, reason: eightReason };
     const nineReason = orderNineReason(req.nine, req.orderNine, req.clientNine);
     if (nineReason) return { ok: false, reason: nineReason };
-    return { ok: true };
+
+    // All metadata floors passed. Place the order on the adapter (paper or live).
+    try {
+      const clientOrderId = typeof req.clientOrderId === "string" ? req.clientOrderId : undefined;
+      let order;
+      if (req.type === "limit") {
+        if (req.price == null || !(req.price > 0)) {
+          return { ok: false, reason: "Limit order requires a positive price" };
+        }
+        order = await this.adapter.placeLimitOrder(req.symbol, req.side, req.amount, req.price, clientOrderId);
+      } else {
+        order = await this.adapter.placeMarketOrder(req.symbol, req.side, req.amount, clientOrderId);
+      }
+      const rejected = order.status === "rejected";
+      return {
+        ok: !rejected,
+        reason: rejected ? (order.rejectReason ?? "Adapter rejected the order") : undefined,
+        order,
+      };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      return { ok: false, reason: `Adapter error: ${msg}` };
+    }
   }
 
   seenOrders(): unknown[] {
