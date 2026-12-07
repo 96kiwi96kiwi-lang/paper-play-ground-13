@@ -14,9 +14,9 @@ Clearing a halt applies a short post-clear cooldown (does not enable live).
 
 ## OrderManager floors (applied before any adapter)
 
-Cash reserve, daily/hourly notional caps, min/max order notional, amount/price precision, concurrent open orders, flip/same-side cooldowns, reject-burst windows, working-notional limits, price-age and limit-deviation checks, consecutive-buy and average-down guards, chase-up protection, and the experimental unsupported-metadata flags.
+Cash reserve, daily/hourly notional caps, min/max order notional, amount/price precision, concurrent open orders, flip/same-side cooldowns, reject-burst windows, working-notional limits, price-age and limit-deviation checks, consecutive-buy and average-down guards, chase-up protection, supported-pairs (only symbols listed in `TRADING_CONFIG.pairs`), and the experimental unsupported-metadata flags.
 
-A present unsupported metadata flag is refused; omitted/null/false/blank still pass.
+A present unsupported metadata flag is refused; omitted/null/false/blank still pass. After all floors pass, the order is submitted to the adapter.
 
 ## Grid strategy
 
