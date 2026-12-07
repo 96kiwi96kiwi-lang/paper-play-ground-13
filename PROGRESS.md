@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 15 (odd, 2026-12-07): order-fifteen metadata floor
+
+Wired `orderFifteenReason` into the persistent OrderManager so a present `fifteen`, `orderFifteen`, or `clientFifteen` is refused before any adapter call, matching the order-fourteen pattern.
+
+- Helper in `src/lib/orders/order-fifteen.ts`.
+- Tests in `tests/order-fifteen.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_FIFTEEN_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 13 (odd, 2026-12-07): order-fourteen metadata floor
 
 Wired `orderFourteenReason` into the persistent OrderManager so a present `fourteen`, `orderFourteen`, or `clientFourteen` is refused before any adapter call, matching the order-thirteen pattern.
