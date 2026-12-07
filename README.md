@@ -11,14 +11,14 @@ Paper trading bot (default) with an optional live path on KuCoin spot.
 - Withdraw permission is refused; the key must be Trade-only.
 - Hard-stops (daily loss, max drawdown, losing streak, price gap, network errors) halt the bot until an operator clears them.
 - After an operator clears a halt, a short post-clear cooldown (60s) is applied so the bot does not immediately re-submit. The cooldown is not a halt.
-- OrderManager applies cash-reserve, daily-trade-cap, notional, precision, alias, and a set of metadata floors (unsupported flags such as order-nothing, order-void, order-emptiness, order-nil, order-zero, order-one, order-two, order-three, order-four, order-five, order-six, order-seven, order-eight, and earlier variants) before any adapter call. A present unsupported metadata flag is refused; omitted/null/false/blank still pass.
+- OrderManager applies cash-reserve, daily-trade-cap, notional, precision, alias, and a set of metadata floors (unsupported flags such as order-nothing, order-void, order-emptiness, order-nil, order-zero, order-one, order-two, order-three, order-four, order-five, order-six, order-seven, order-eight, order-nine, and earlier variants) before any adapter call. A present unsupported metadata flag is refused; omitted/null/false/blank still pass.
 - No live trading occurs without owner credentials present on the server.
 
 See `SAFETY.md` for the full checklist and `docs/CORE_CONTROLS.md` for a concise summary of the real risk, order, and grid controls.
 
 ## Current status
 
-**Hour 23 (odd):** Wired order-eight metadata floor into OrderManager. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, and earlier metadata floors (including order-seven) are unchanged. No secrets. No live without server-side owner credentials.
+**Hour 1 (odd, 2026-12-07):** Wired order-nine metadata floor into OrderManager. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, and earlier metadata floors (including order-eight) are unchanged. No secrets. No live without server-side owner credentials.
 
 ## Run
 
