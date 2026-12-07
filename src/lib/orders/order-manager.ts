@@ -168,6 +168,7 @@ import { orderSixReason } from "./order-six";
 import { orderSevenReason } from "./order-seven";
 import { orderEightReason } from "./order-eight";
 import { orderNineReason } from "./order-nine";
+import { orderTenReason } from "./order-ten";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -310,6 +311,8 @@ export class OrderManager {
     if (deficitReason) return { ok: false, reason: deficitReason };
     const shortageReason = orderShortageReason(req.shortage, req.orderShortage, req.clientShortage);
     if (shortageReason) return { ok: false, reason: shortageReason };
+    const scarcityReason = orderScarcityReason(req.scarcity, req.orderScarcity, req.clientScarcity);
+    if (scarcityReason) return { ok: false, reason: scarcityReason };
     const dearthReason = orderDearthReason(req.dearth, req.orderDearth, req.clientDearth);
     if (dearthReason) return { ok: false, reason: dearthReason };
     const povertyReason = orderPovertyReason(req.poverty, req.orderPoverty, req.clientPoverty);
@@ -346,6 +349,9 @@ export class OrderManager {
     if (eightReason) return { ok: false, reason: eightReason };
     const nineReason = orderNineReason(req.nine, req.orderNine, req.clientNine);
     if (nineReason) return { ok: false, reason: nineReason };
+
+    const tenReason = orderTenReason(req.ten, req.orderTen, req.clientTen);
+    if (tenReason) return { ok: false, reason: tenReason };
 
     // All metadata floors passed. Place the order on the adapter (paper or live).
     try {
