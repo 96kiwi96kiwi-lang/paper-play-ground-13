@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 5 (odd, 2026-12-07): order-ten metadata floor
+
+Wired `orderTenReason` into the persistent OrderManager so a present `ten`, `orderTen`, or `clientTen` is refused before any adapter call, matching the order-nine pattern.
+
+- Helper in `src/lib/orders/order-ten.ts`.
+- Tests in `tests/order-ten.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_TEN_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 3 (odd, 2026-12-07): restore real adapter submit + supported-pairs floor
 
 OrderManager.submit now places the order on the adapter (paper or live) after every metadata floor passes, and refuses symbols that are not in `TRADING_CONFIG.pairs`.
