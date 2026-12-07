@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 7 (odd, 2026-12-07): order-eleven metadata floor
+
+Wired `orderElevenReason` into the persistent OrderManager so a present `eleven`, `orderEleven`, or `clientEleven` is refused before any adapter call, matching the order-ten pattern.
+
+- Helper in `src/lib/orders/order-eleven.ts`.
+- Tests in `tests/order-eleven.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_ELEVEN_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 5 (odd, 2026-12-07): order-ten metadata floor
 
 Wired `orderTenReason` into the persistent OrderManager so a present `ten`, `orderTen`, or `clientTen` is refused before any adapter call, matching the order-nine pattern.
