@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 5 (odd, 2026-12-08): order-twenty-one metadata floor
+
+Wired `orderTwentyOneReason` into the persistent OrderManager so a present `twentyOne`, `orderTwentyOne`, or `clientTwentyOne` is refused before any adapter call, matching the order-twenty pattern.
+
+- Helper in `src/lib/orders/order-twenty-one.ts`.
+- Tests in `tests/order-twenty-one.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_TWENTY_ONE_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 3 (odd, 2026-12-08): order-twenty metadata floor
 
 Wired `orderTwentyReason` into the persistent OrderManager so a present `twenty`, `orderTwenty`, or `clientTwenty` is refused before any adapter call, matching the order-nineteen pattern.
