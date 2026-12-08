@@ -180,6 +180,7 @@ import { orderEighteenReason } from "./order-eighteen";
 import { orderNineteenReason } from "./order-nineteen";
 import { orderTwentyReason } from "./order-twenty";
 import { orderTwentyOneReason } from "./order-twenty-one";
+import { orderTwentyTwoReason } from "./order-twenty-two";
 // Prior floors (order-conviction, etc.) follow the same pattern.
 
 export interface SubmitRequest {
@@ -384,6 +385,8 @@ export class OrderManager {
     if (twentyReason) return { ok: false, reason: twentyReason };
     const twentyOneReason = orderTwentyOneReason(req.twentyOne, req.orderTwentyOne, req.clientTwentyOne);
     if (twentyOneReason) return { ok: false, reason: twentyOneReason };
+    const twentyTwoReason = orderTwentyTwoReason(req.twentyTwo, req.orderTwentyTwo, req.clientTwentyTwo);
+    if (twentyTwoReason) return { ok: false, reason: twentyTwoReason };
 
     // All metadata floors passed. Place the order on the adapter (paper or live).
     try {
