@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 15 (odd, 2026-12-08): order-twenty-six metadata floor
+
+Wired `orderTwentySixReason` into the persistent OrderManager so a present `twentySix`, `orderTwentySix`, or `clientTwentySix` is refused before any adapter call, matching the order-twenty-five pattern.
+
+- Helper in `src/lib/orders/order-twenty-six.ts`.
+- Tests in `tests/order-twenty-six.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_TWENTY_SIX_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 13 (odd, 2026-12-08): order-twenty-five metadata floor
 
 Wired `orderTwentyFiveReason` into the persistent OrderManager so a present `twentyFive`, `orderTwentyFive`, or `clientTwentyFive` is refused before any adapter call, matching the order-twenty-four pattern.
