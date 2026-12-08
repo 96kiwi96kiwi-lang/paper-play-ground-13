@@ -6,7 +6,7 @@
 - [ ] No API keys are committed or sent to the browser.
 - [ ] Operator token is required for enable-live and clear-halt.
 - [ ] Hard-stop reasons are persisted and survive restarts.
-- [ ] OrderManager refuses unsupported metadata (order-nothing … order-twenty-four and the earlier metadata-floor family) and unsupported symbols (outside TRADING_CONFIG.pairs) before any adapter call. Omitted, null, false, and blank metadata still pass; a present unsupported flag or unknown symbol is refused and does not burn reject windows.
+- [ ] OrderManager refuses unsupported metadata (order-nothing … order-twenty-six and the earlier metadata-floor family) and unsupported symbols (outside TRADING_CONFIG.pairs) before any adapter call. Omitted, null, false, and blank metadata still pass; a present unsupported flag or unknown symbol is refused and does not burn reject windows.
 
 ## Before any live enablement
 
