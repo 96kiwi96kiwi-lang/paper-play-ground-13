@@ -11,14 +11,14 @@ Paper trading bot (default) with an optional live path on KuCoin spot.
 - Withdraw permission is refused; the key must be Trade-only.
 - Hard-stops (daily loss, max drawdown, losing streak, price gap, network errors) halt the bot until an operator clears them.
 - After an operator clears a halt, a short post-clear cooldown (60s) is applied so the bot does not immediately re-submit. The cooldown is not a halt.
-- OrderManager applies cash-reserve, daily-trade-cap, notional, precision, alias, supported-pairs, and a set of metadata floors (unsupported flags such as order-nothing … order-thirty-one and earlier variants) before any adapter call. A present unsupported metadata flag is refused; omitted/null/false/blank still pass.
+- OrderManager applies cash-reserve, daily-trade-cap, notional, precision, alias, supported-pairs, and a set of metadata floors (unsupported flags such as order-nothing … order-thirty-two and earlier variants) before any adapter call. A present unsupported metadata flag is refused; omitted/null/false/blank still pass.
 - No live trading occurs without owner credentials present on the server.
 
 See `SAFETY.md` for the full checklist and `docs/CORE_CONTROLS.md` for a concise summary of the real risk, order, and grid controls.
 
 ## Current status
 
-**Hour 1 (odd, 2026-12-09):** Wired the order-thirty-one metadata floor into the persistent OrderManager. A present `thirtyOne`, `orderThirtyOne`, or `clientThirtyOne` is refused before the adapter, together with the order-thirty and earlier metadata floors. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, supported-pairs, and real adapter submission after floors are unchanged. No secrets. No live without server-side owner credentials.
+**Hour 3 (odd, 2026-12-09):** Wired the order-thirty-two metadata floor into the persistent OrderManager. A present `thirtyTwo`, `orderThirtyTwo`, or `clientThirtyTwo` is refused before the adapter, together with the order-thirty-one and earlier metadata floors. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, supported-pairs, and real adapter submission after floors are unchanged. No secrets. No live without server-side owner credentials.
 
 ## Run
 

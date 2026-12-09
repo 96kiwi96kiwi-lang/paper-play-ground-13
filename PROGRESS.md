@@ -1,5 +1,15 @@
 # Progress
 
+## Hour 3 (odd, 2026-12-09): order-thirty-two metadata floor
+
+Wired `orderThirtyTwoReason` into the persistent OrderManager so a present `thirtyTwo`, `orderThirtyTwo`, or `clientThirtyTwo` is refused before any adapter call, matching the order-thirty-one pattern.
+
+- Helper in `src/lib/orders/order-thirty-two.ts`.
+- Tests in `tests/order-thirty-two.test.ts` cover the helper and the submit path.
+- Updated README current status, docs/ORDER_THIRTY_TWO_FLOOR.md, and this progress note.
+
+Default remains paper. No secrets. No live trading without server-side owner credentials.
+
 ## Hour 1 (odd, 2026-12-09): order-thirty-one metadata floor
 
 Wired `orderThirtyOneReason` into the persistent OrderManager so a present `thirtyOne`, `orderThirtyOne`, or `clientThirtyOne` is refused before any adapter call, matching the order-thirty pattern.
