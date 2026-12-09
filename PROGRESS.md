@@ -1,1 +1,10 @@
-PLACEHOLDER_PROGRESS
+# Progress
+
+- Paper default locked in.
+- Risk hard-stops (daily loss, drawdown, streak, price gap, network) + post-clear cooldown.
+- OrderManager floors (notional, precision, cooldowns, concurrent, grid inventory, etc.).
+- Paper / Live switch is server-side only; keys never reach the client.
+- Grid strategy with fee-aware spacing, reservation TTL, and inventory ladder.
+- README + SAFETY checklist expanded.
+
+Next ideas (non-blocking): further grid polish, additional strategy metrics, or tighter heartbeat alerts.
