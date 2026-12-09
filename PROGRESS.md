@@ -6,5 +6,6 @@
 - Paper / Live switch is server-side only; keys never reach the client.
 - Grid strategy with fee-aware spacing, reservation TTL, and inventory ladder.
 - README + SAFETY checklist expanded.
+- Heartbeat watchdog re-alerts on continuous stalls (half-threshold) and includes last tick context.
 
-Next ideas (non-blocking): further grid polish, additional strategy metrics, or tighter heartbeat alerts.
+Next ideas (non-blocking): further grid polish or additional strategy metrics.

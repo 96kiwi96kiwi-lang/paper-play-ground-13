@@ -27,4 +27,11 @@ A present unsupported metadata flag is refused; omitted/null/false/blank still p
 - Rebalance recenters mid and remaps lastLevel so scale-in cannot freeze
 - Inventory reconciled with live position so external flatten cannot lock the cap
 
+## Heartbeat watchdog
+
+- Records last bot tick (`orders.staleHeartbeatMs` threshold).
+- Emits a WATCHDOG alert (code `stale_heartbeat`) when the tick age exceeds the threshold.
+- While the stall continues, re-alerts every half-threshold and includes the last known symbol/action.
+- A fresh tick resets the re-alert timer. Does not itself halt trading.
+
 See `src/config/trading.ts` for the exact numeric limits and `SAFETY.md` for the operator checklist.
