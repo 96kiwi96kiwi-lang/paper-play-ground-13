@@ -1,6 +1,7 @@
 import type { ExchangeAdapter } from "@/lib/exchange/types";
 import type { RiskState } from "@/lib/risk";
 import { orderFortyReason } from "./order-forty";
+import { orderThirtyNineReason } from "./order-thirty-nine";
 
 export class OrderManager {
   private seen: unknown[] = [];
@@ -24,7 +25,16 @@ export class OrderManager {
       return { ok: false, reason: fortyReason };
     }
 
-    // Placeholder for other floors; real path would continue to adapter after all checks.
+    const thirtyNineReason = orderThirtyNineReason(
+      order.thirtyNine,
+      order.orderThirtyNine,
+      order.clientThirtyNine,
+    );
+    if (thirtyNineReason) {
+      return { ok: false, reason: thirtyNineReason };
+    }
+
+    // Placeholder for earlier floors; real path would continue to adapter after all checks.
     this.seen.push(order);
     return { ok: true };
   }
