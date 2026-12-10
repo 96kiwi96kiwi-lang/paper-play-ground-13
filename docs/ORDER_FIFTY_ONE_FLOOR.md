@@ -1,0 +1,7 @@
+# Order fifty-one floor
+
+Spot adapters place a plain spot order. They do not honor a `fiftyOne`, `orderFiftyOne`, or `clientFiftyOne` field.
+
+A present value is refused by `orderFiftyOneReason` before any adapter call. Omitted, null, false, and blank values pass. This is a metadata floor, not a hard-stop. It does not flatten positions or require an operator token.
+
+See `src/lib/orders/order-fifty-one.ts` and the call in `OrderManager.submit`.
