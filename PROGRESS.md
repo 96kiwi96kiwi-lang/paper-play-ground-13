@@ -20,4 +20,6 @@
 
 **Hour 11 (odd, 2026-12-10):** Added the order-forty-seven metadata floor. A present `fortySeven`, `orderFortySeven`, or `clientFortySeven` is refused before the adapter, together with the order-forty-six and earlier metadata floors. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, supported-pairs, and real adapter submission after floors are unchanged. No secrets. No live without server-side owner credentials.
 
+**Hour 13 (odd, 2026-12-10):** Added the order-forty-eight metadata floor. A present `fortyEight`, `orderFortyEight`, or `clientFortyEight` is refused before the adapter, together with the order-forty-seven and earlier metadata floors. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, supported-pairs, and real adapter submission after floors are unchanged. No secrets. No live without server-side owner credentials.
+
 Next ideas (non-blocking): further grid polish or additional strategy metrics.
