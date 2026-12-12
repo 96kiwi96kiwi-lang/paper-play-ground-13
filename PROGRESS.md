@@ -72,4 +72,6 @@
 
 **Hour 13 (odd, 2026-12-12):** Added the order-seventy-two metadata floor. A present `seventyTwo`, `orderSeventyTwo`, or `clientSeventyTwo` is refused before the adapter, together with the order-seventy-one and earlier metadata floors. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, supported-pairs, and real adapter submission after floors are unchanged. No secrets. No live without server-side owner credentials.
 
+**Hour 15 (odd, 2026-12-12):** Added the order-seventy-three metadata floor. A present `seventyThree`, `orderSeventyThree`, or `clientSeventyThree` is refused before the adapter, together with the order-seventy-two and earlier metadata floors. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, supported-pairs, and real adapter submission after floors are unchanged. No secrets. No live without server-side owner credentials.
+
 Next ideas (non-blocking): further grid polish or additional strategy metrics.
