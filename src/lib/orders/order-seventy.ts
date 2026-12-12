@@ -1,0 +1,32 @@
+/** Refuse order-seventy flags the spot adapters do not set. Not a halt. */
+
+/**
+ * Omitted, null, false, and blank pass. A present seventy, orderSeventy, or
+ * clientSeventy is refused: placeLimitOrder / placeMarketOrder do not set an
+ * order seventy, so a seventy intent would be ignored and the order would rest or
+ * fill as a plain spot order. Seventy is present and is refused. This is a
+ * metadata floor, not a halt, and does not flatten positions.
+ */
+function present(value: unknown): boolean {
+  if (value == null) return false;
+  if (typeof value === "boolean") return value;
+  if (typeof value === "string" && value.trim() === "") return false;
+  return true;
+}
+
+export function orderSeventyReason(
+  seventy?: unknown,
+  orderSeventy?: unknown,
+  clientSeventy?: unknown,
+): string | null {
+  if (present(seventy)) {
+    return "Order seventy is not supported; the adapter would place a plain spot order";
+  }
+  if (present(orderSeventy)) {
+    return "Order seventy alias is not supported; the adapter would place a plain spot order";
+  }
+  if (present(clientSeventy)) {
+    return "Client seventy alias is not supported; the adapter would place a plain spot order";
+  }
+  return null;
+}
