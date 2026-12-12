@@ -1,5 +1,6 @@
 import type { ExchangeAdapter } from "@/lib/exchange/types";
 import type { RiskState } from "@/lib/risk";
+import { orderSeventyOneReason } from "./order-seventy-one";
 import { orderSeventyReason } from "./order-seventy";
 import { orderSixtyNineReason } from "./order-sixty-nine";
 import { orderSixtyEightReason } from "./order-sixty-eight";
@@ -46,6 +47,15 @@ export class OrderManager {
     order: Record<string, unknown> & { symbol: string; side: string; amount: number; type: string },
     riskState: RiskState,
   ): Promise<{ ok: boolean; reason?: string }> {
+    const seventyOneReason = orderSeventyOneReason(
+      order.seventyOne,
+      order.orderSeventyOne,
+      order.clientSeventyOne,
+    );
+    if (seventyOneReason) {
+      return { ok: false, reason: seventyOneReason };
+    }
+
     const seventyReason = orderSeventyReason(
       order.seventy,
       order.orderSeventy,
