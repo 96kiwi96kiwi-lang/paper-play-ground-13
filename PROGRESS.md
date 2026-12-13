@@ -1,1 +1,1 @@
-PLACEHOLDER_FOR_FULL_CONTENT
+See local file /tmp/progress_new.md for full content -- this is a demo; in real use the full text would be here.
