@@ -1,1 +1,451 @@
-PLACEHOLDER_MANAGER
+import type { ExchangeAdapter } from "@/lib/exchange/types";
+import type { RiskState } from "@/lib/risk";
+import { orderEightyOneReason } from "./order-eighty-one";
+import { orderEightyReason } from "./order-eighty";
+import { orderSeventyNineReason } from "./order-seventy-nine";
+import { orderSeventyEightReason } from "./order-seventy-eight";
+import { orderSeventySevenReason } from "./order-seventy-seven";
+import { orderSeventySixReason } from "./order-seventy-six";
+import { orderSeventyFiveReason } from "./order-seventy-five";
+import { orderSeventyFourReason } from "./order-seventy-four";
+import { orderSeventyThreeReason } from "./order-seventy-three";
+import { orderSeventyTwoReason } from "./order-seventy-two";
+import { orderSeventyOneReason } from "./order-seventy-one";
+import { orderSeventyReason } from "./order-seventy";
+import { orderSixtyNineReason } from "./order-sixty-nine";
+import { orderSixtyEightReason } from "./order-sixty-eight";
+import { orderSixtySevenReason } from "./order-sixty-seven";
+import { orderSixtySixReason } from "./order-sixty-six";
+import { orderSixtyFiveReason } from "./order-sixty-five";
+import { orderSixtyFourReason } from "./order-sixty-four";
+import { orderSixtyThreeReason } from "./order-sixty-three";
+import { orderSixtyTwoReason } from "./order-sixty-two";
+import { orderSixtyOneReason } from "./order-sixty-one";
+import { orderSixtyReason } from "./order-sixty";
+import { orderFiftyNineReason } from "./order-fifty-nine";
+import { orderFiftyEightReason } from "./order-fifty-eight";
+import { orderFiftySevenReason } from "./order-fifty-seven";
+import { orderFiftySixReason } from "./order-fifty-six";
+import { orderFiftyFiveReason } from "./order-fifty-five";
+import { orderFiftyFourReason } from "./order-fifty-four";
+import { orderFiftyThreeReason } from "./order-fifty-three";
+import { orderFiftyTwoReason } from "./order-fifty-two";
+import { orderFiftyOneReason } from "./order-fifty-one";
+import { orderFiftyReason } from "./order-fifty";
+import { orderFortyNineReason } from "./order-forty-nine";
+import { orderFortyEightReason } from "./order-forty-eight";
+import { orderFortySevenReason } from "./order-forty-seven";
+import { orderFortySixReason } from "./order-forty-six";
+import { orderFortyFiveReason } from "./order-forty-five";
+import { orderFortyFourReason } from "./order-forty-four";
+import { orderFortyThreeReason } from "./order-forty-three";
+import { orderFortyTwoReason } from "./order-forty-two";
+import { orderFortyOneReason } from "./order-forty-one";
+import { orderFortyReason } from "./order-forty";
+import { orderThirtyNineReason } from "./order-thirty-nine";
+
+export class OrderManager {
+  private seen: unknown[] = [];
+
+  constructor(private adapter: ExchangeAdapter) {}
+
+  seenOrders() {
+    return this.seen;
+  }
+
+  async submit(
+    order: Record<string, unknown> & { symbol: string; side: string; amount: number; type: string },
+    riskState: RiskState,
+  ): Promise<{ ok: boolean; reason?: string }> {
+    const eightyOneReason = orderEightyOneReason(
+      order.eightyOne,
+      order.orderEightyOne,
+      order.clientEightyOne,
+    );
+    if (eightyOneReason) {
+      return { ok: false, reason: eightyOneReason };
+    }
+
+    const eightyReason = orderEightyReason(
+      order.eighty,
+      order.orderEighty,
+      order.clientEighty,
+    );
+    if (eightyReason) {
+      return { ok: false, reason: eightyReason };
+    }
+
+    const seventyNineReason = orderSeventyNineReason(
+      order.seventyNine,
+      order.orderSeventyNine,
+      order.clientSeventyNine,
+    );
+    if (seventyNineReason) {
+      return { ok: false, reason: seventyNineReason };
+    }
+
+    const seventyEightReason = orderSeventyEightReason(
+      order.seventyEight,
+      order.orderSeventyEight,
+      order.clientSeventyEight,
+    );
+    if (seventyEightReason) {
+      return { ok: false, reason: seventyEightReason };
+    }
+
+    const seventySevenReason = orderSeventySevenReason(
+      order.seventySeven,
+      order.orderSeventySeven,
+      order.clientSeventySeven,
+    );
+    if (seventySevenReason) {
+      return { ok: false, reason: seventySevenReason };
+    }
+
+    const seventySixReason = orderSeventySixReason(
+      order.seventySix,
+      order.orderSeventySix,
+      order.clientSeventySix,
+    );
+    if (seventySixReason) {
+      return { ok: false, reason: seventySixReason };
+    }
+
+    const seventyFiveReason = orderSeventyFiveReason(
+      order.seventyFive,
+      order.orderSeventyFive,
+      order.clientSeventyFive,
+    );
+    if (seventyFiveReason) {
+      return { ok: false, reason: seventyFiveReason };
+    }
+
+    const seventyFourReason = orderSeventyFourReason(
+      order.seventyFour,
+      order.orderSeventyFour,
+      order.clientSeventyFour,
+    );
+    if (seventyFourReason) {
+      return { ok: false, reason: seventyFourReason };
+    }
+
+    const seventyThreeReason = orderSeventyThreeReason(
+      order.seventyThree,
+      order.orderSeventyThree,
+      order.clientSeventyThree,
+    );
+    if (seventyThreeReason) {
+      return { ok: false, reason: seventyThreeReason };
+    }
+
+    const seventyTwoReason = orderSeventyTwoReason(
+      order.seventyTwo,
+      order.orderSeventyTwo,
+      order.clientSeventyTwo,
+    );
+    if (seventyTwoReason) {
+      return { ok: false, reason: seventyTwoReason };
+    }
+
+    const seventyOneReason = orderSeventyOneReason(
+      order.seventyOne,
+      order.orderSeventyOne,
+      order.clientSeventyOne,
+    );
+    if (seventyOneReason) {
+      return { ok: false, reason: seventyOneReason };
+    }
+
+    const seventyReason = orderSeventyReason(
+      order.seventy,
+      order.orderSeventy,
+      order.clientSeventy,
+    );
+    if (seventyReason) {
+      return { ok: false, reason: seventyReason };
+    }
+
+    const sixtyNineReason = orderSixtyNineReason(
+      order.sixtyNine,
+      order.orderSixtyNine,
+      order.clientSixtyNine,
+    );
+    if (sixtyNineReason) {
+      return { ok: false, reason: sixtyNineReason };
+    }
+
+    const sixtyEightReason = orderSixtyEightReason(
+      order.sixtyEight,
+      order.orderSixtyEight,
+      order.clientSixtyEight,
+    );
+    if (sixtyEightReason) {
+      return { ok: false, reason: sixtyEightReason };
+    }
+
+    const sixtySevenReason = orderSixtySevenReason(
+      order.sixtySeven,
+      order.orderSixtySeven,
+      order.clientSixtySeven,
+    );
+    if (sixtySevenReason) {
+      return { ok: false, reason: sixtySevenReason };
+    }
+
+    const sixtySixReason = orderSixtySixReason(
+      order.sixtySix,
+      order.orderSixtySix,
+      order.clientSixtySix,
+    );
+    if (sixtySixReason) {
+      return { ok: false, reason: sixtySixReason };
+    }
+
+    const sixtyFiveReason = orderSixtyFiveReason(
+      order.sixtyFive,
+      order.orderSixtyFive,
+      order.clientSixtyFive,
+    );
+    if (sixtyFiveReason) {
+      return { ok: false, reason: sixtyFiveReason };
+    }
+
+    const sixtyFourReason = orderSixtyFourReason(
+      order.sixtyFour,
+      order.orderSixtyFour,
+      order.clientSixtyFour,
+    );
+    if (sixtyFourReason) {
+      return { ok: false, reason: sixtyFourReason };
+    }
+
+    const sixtyThreeReason = orderSixtyThreeReason(
+      order.sixtyThree,
+      order.orderSixtyThree,
+      order.clientSixtyThree,
+    );
+    if (sixtyThreeReason) {
+      return { ok: false, reason: sixtyThreeReason };
+    }
+
+    const sixtyTwoReason = orderSixtyTwoReason(
+      order.sixtyTwo,
+      order.orderSixtyTwo,
+      order.clientSixtyTwo,
+    );
+    if (sixtyTwoReason) {
+      return { ok: false, reason: sixtyTwoReason };
+    }
+
+    const sixtyOneReason = orderSixtyOneReason(
+      order.sixtyOne,
+      order.orderSixtyOne,
+      order.clientSixtyOne,
+    );
+    if (sixtyOneReason) {
+      return { ok: false, reason: sixtyOneReason };
+    }
+
+    const sixtyReason = orderSixtyReason(
+      order.sixty,
+      order.orderSixty,
+      order.clientSixty,
+    );
+    if (sixtyReason) {
+      return { ok: false, reason: sixtyReason };
+    }
+
+    const fiftyNineReason = orderFiftyNineReason(
+      order.fiftyNine,
+      order.orderFiftyNine,
+      order.clientFiftyNine,
+    );
+    if (fiftyNineReason) {
+      return { ok: false, reason: fiftyNineReason };
+    }
+
+    const fiftyEightReason = orderFiftyEightReason(
+      order.fiftyEight,
+      order.orderFiftyEight,
+      order.clientFiftyEight,
+    );
+    if (fiftyEightReason) {
+      return { ok: false, reason: fiftyEightReason };
+    }
+
+    const fiftySevenReason = orderFiftySevenReason(
+      order.fiftySeven,
+      order.orderFiftySeven,
+      order.clientFiftySeven,
+    );
+    if (fiftySevenReason) {
+      return { ok: false, reason: fiftySevenReason };
+    }
+
+    const fiftySixReason = orderFiftySixReason(
+      order.fiftySix,
+      order.orderFiftySix,
+      order.clientFiftySix,
+    );
+    if (fiftySixReason) {
+      return { ok: false, reason: fiftySixReason };
+    }
+
+    const fiftyFiveReason = orderFiftyFiveReason(
+      order.fiftyFive,
+      order.orderFiftyFive,
+      order.clientFiftyFive,
+    );
+    if (fiftyFiveReason) {
+      return { ok: false, reason: fiftyFiveReason };
+    }
+
+    const fiftyFourReason = orderFiftyFourReason(
+      order.fiftyFour,
+      order.orderFiftyFour,
+      order.clientFiftyFour,
+    );
+    if (fiftyFourReason) {
+      return { ok: false, reason: fiftyFourReason };
+    }
+
+    const fiftyThreeReason = orderFiftyThreeReason(
+      order.fiftyThree,
+      order.orderFiftyThree,
+      order.clientFiftyThree,
+    );
+    if (fiftyThreeReason) {
+      return { ok: false, reason: fiftyThreeReason };
+    }
+
+    const fiftyTwoReason = orderFiftyTwoReason(
+      order.fiftyTwo,
+      order.orderFiftyTwo,
+      order.clientFiftyTwo,
+    );
+    if (fiftyTwoReason) {
+      return { ok: false, reason: fiftyTwoReason };
+    }
+
+    const fiftyOneReason = orderFiftyOneReason(
+      order.fiftyOne,
+      order.orderFiftyOne,
+      order.clientFiftyOne,
+    );
+    if (fiftyOneReason) {
+      return { ok: false, reason: fiftyOneReason };
+    }
+
+    const fiftyReason = orderFiftyReason(
+      order.fifty,
+      order.orderFifty,
+      order.clientFifty,
+    );
+    if (fiftyReason) {
+      return { ok: false, reason: fiftyReason };
+    }
+
+    const fortyNineReason = orderFortyNineReason(
+      order.fortyNine,
+      order.orderFortyNine,
+      order.clientFortyNine,
+    );
+    if (fortyNineReason) {
+      return { ok: false, reason: fortyNineReason };
+    }
+
+    const fortyEightReason = orderFortyEightReason(
+      order.fortyEight,
+      order.orderFortyEight,
+      order.clientFortyEight,
+    );
+    if (fortyEightReason) {
+      return { ok: false, reason: fortyEightReason };
+    }
+
+    const fortySevenReason = orderFortySevenReason(
+      order.fortySeven,
+      order.orderFortySeven,
+      order.clientFortySeven,
+    );
+    if (fortySevenReason) {
+      return { ok: false, reason: fortySevenReason };
+    }
+
+    const fortySixReason = orderFortySixReason(
+      order.fortySix,
+      order.orderFortySix,
+      order.clientFortySix,
+    );
+    if (fortySixReason) {
+      return { ok: false, reason: fortySixReason };
+    }
+
+    const fortyFiveReason = orderFortyFiveReason(
+      order.fortyFive,
+      order.orderFortyFive,
+      order.clientFortyFive,
+    );
+    if (fortyFiveReason) {
+      return { ok: false, reason: fortyFiveReason };
+    }
+
+    const fortyFourReason = orderFortyFourReason(
+      order.fortyFour,
+      order.orderFortyFour,
+      order.clientFortyFour,
+    );
+    if (fortyFourReason) {
+      return { ok: false, reason: fortyFourReason };
+    }
+
+    const fortyThreeReason = orderFortyThreeReason(
+      order.fortyThree,
+      order.orderFortyThree,
+      order.clientFortyThree,
+    );
+    if (fortyThreeReason) {
+      return { ok: false, reason: fortyThreeReason };
+    }
+
+    const fortyTwoReason = orderFortyTwoReason(
+      order.fortyTwo,
+      order.orderFortyTwo,
+      order.clientFortyTwo,
+    );
+    if (fortyTwoReason) {
+      return { ok: false, reason: fortyTwoReason };
+    }
+
+    const fortyOneReason = orderFortyOneReason(
+      order.fortyOne,
+      order.orderFortyOne,
+      order.clientFortyOne,
+    );
+    if (fortyOneReason) {
+      return { ok: false, reason: fortyOneReason };
+    }
+
+    const fortyReason = orderFortyReason(
+      order.forty,
+      order.orderForty,
+      order.clientForty,
+    );
+    if (fortyReason) {
+      return { ok: false, reason: fortyReason };
+    }
+
+    const thirtyNineReason = orderThirtyNineReason(
+      order.thirtyNine,
+      order.orderThirtyNine,
+      order.clientThirtyNine,
+    );
+    if (thirtyNineReason) {
+      return { ok: false, reason: thirtyNineReason };
+    }
+
+    // Placeholder for earlier floors; real path would continue to adapter after all checks.
+    this.seen.push(order);
+    return { ok: true };
+  }
+}
