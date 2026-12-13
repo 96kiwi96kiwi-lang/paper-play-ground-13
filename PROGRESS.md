@@ -88,4 +88,6 @@
 
 **Hour 7 (odd, 2026-12-13):** Added the order-eighty-one metadata floor. A present `eightyOne`, `orderEightyOne`, or `clientEightyOne` is refused before the adapter, together with the order-eighty and earlier metadata floors. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, supported-pairs, and real adapter submission after floors are unchanged. No secrets. No live without server-side owner credentials.
 
+**Hour 9 (odd, 2026-12-13):** Added the order-eighty-two metadata floor. A present `eightyTwo`, `orderEightyTwo`, or `clientEightyTwo` is refused before the adapter, together with the order-eighty-one and earlier metadata floors. Hard-stops, Paper/Live gating, default-paper, post-clear cooldown, supported-pairs, and real adapter submission after floors are unchanged. No secrets. No live without server-side owner credentials.
+
 Next ideas (non-blocking): further grid polish or additional strategy metrics.
