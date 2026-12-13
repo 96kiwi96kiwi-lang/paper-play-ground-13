@@ -39,6 +39,10 @@ Hard-stops set a halt that blocks further trading until cleared. Clearing applie
 
 Momentum, mean-reversion, RSI, and a fee-aware grid with inventory ladder, reservation TTL, and anti-whipsaw rules.
 
+## Current status
+
+**Hour 3 (odd, 2026-12-13):** Wired the order-seventy-nine metadata floor into the persistent OrderManager. A present `seventyNine`, `orderSeventyNine`, or `clientSeventyNine` is refused before the adapter, together with the order-seventy-eight and earlier metadata floors.
+
 ## Never
 
 - Commit real API keys or tokens.
