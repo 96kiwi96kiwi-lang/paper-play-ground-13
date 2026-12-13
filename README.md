@@ -41,7 +41,7 @@ Momentum, mean-reversion, RSI, and a fee-aware grid with inventory ladder, reser
 
 ## Current status
 
-**Hour 21 (odd, 2026-12-13):** Wired the order-eighty-eight metadata floor into the OrderManager. A present `eightyEight`, `orderEightyEight`, or `clientEightyEight` is refused before the adapter, together with the order-eighty-seven and earlier metadata floors.
+**Hour 23 (odd, 2026-12-13):** Wired the order-eighty-nine metadata floor into the OrderManager. A present `eightyNine`, `orderEightyNine`, or `clientEightyNine` is refused before the adapter, together with the order-eighty-eight and earlier metadata floors.
 
 ## Never
 
