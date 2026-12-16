@@ -41,7 +41,7 @@ Momentum, mean-reversion, RSI, and a fee-aware grid with inventory ladder, reser
 
 ## Current status
 
-**Hour 17 (odd, 2026-12-16):** Wired the order-one-hundred-twenty-two metadata floor into the OrderManager. A present `oneHundredTwentyTwo`, `orderOneHundredTwentyTwo`, or `clientOneHundredTwentyTwo` is refused before the adapter, together with the order-one-hundred-twenty-one and earlier metadata floors.
+**Hour 19 (odd, 2026-12-16):** Wired the order-one-hundred-twenty-three metadata floor into the OrderManager. A present `oneHundredTwentyThree`, `orderOneHundredTwentyThree`, or `clientOneHundredTwentyThree` is refused before the adapter, together with the order-one-hundred-twenty-two and earlier metadata floors.
 
 ## Never
 
