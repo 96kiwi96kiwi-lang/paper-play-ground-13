@@ -1,3 +1,4 @@
+import { orderOneHundredEighteenReason } from "./order-one-hundred-eighteen";
 import { orderOneHundredSeventeenReason } from "./order-one-hundred-seventeen";
 import { orderOneHundredSixteenReason } from "./order-one-hundred-sixteen";
 import { orderOneHundredFifteenReason } from "./order-one-hundred-fifteen";
@@ -93,6 +94,15 @@ export class OrderManager {
     order: Record<string, unknown> & { symbol: string; side: string; amount: number; type: string },
     riskState: RiskState,
   ): Promise<{ ok: boolean; reason?: string }> {
+    const oneHundredEighteenReason = orderOneHundredEighteenReason(
+      order.oneHundredEighteen,
+      order.orderOneHundredEighteen,
+      order.clientOneHundredEighteen,
+    );
+    if (oneHundredEighteenReason) {
+      return { ok: false, reason: oneHundredEighteenReason };
+    }
+
     const oneHundredSeventeenReason = orderOneHundredSeventeenReason(
       order.oneHundredSeventeen,
       order.orderOneHundredSeventeen,
