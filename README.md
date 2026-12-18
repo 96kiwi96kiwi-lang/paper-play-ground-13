@@ -41,7 +41,7 @@ Momentum, mean-reversion, RSI, and a fee-aware grid with inventory ladder, reser
 
 ## Current status
 
-**Hour 7 (odd, 2026-12-18):** OrderManager.submit now also enforces the base amount precision floor (`orders.maxAmountDecimals`). After hard-stop, cooldown, pair/amount/side checks, a submit whose amount has more than the configured decimal places is refused before any adapter. Whole numbers and amounts on the cap still pass. Notional floors from Hour 5 remain. Dummy metadata floors unchanged.
+**Hour 9 (odd, 2026-12-18):** OrderManager.submit now also enforces the order-one-hundred-forty metadata floor. A present `oneHundredForty`, `orderOneHundredForty`, or `clientOneHundredForty` is refused before any adapter (matching the prior one-hundred-thirty-nine pattern). Amount precision floor from Hour 7 and notional floors remain. Dummy metadata floors extended. Default remains paper. No secrets. No live without server-side owner credentials.
 
 ## Never
 
