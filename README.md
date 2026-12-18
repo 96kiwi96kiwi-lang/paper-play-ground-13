@@ -41,7 +41,7 @@ Momentum, mean-reversion, RSI, and a fee-aware grid with inventory ladder, reser
 
 ## Current status
 
-**Hour 1 (odd, 2026-12-18):** Added the order-one-hundred-thirty-nine metadata floor and wired it into OrderManager.submit. A present `oneHundredThirtyNine`, `orderOneHundredThirtyNine`, or `clientOneHundredThirtyNine` is refused before the adapter, together with the order-one-hundred-thirty-eight and earlier metadata floors.
+**Hour 3 (odd, 2026-12-18):** Restored functional OrderManager.submit. It now refuses immediately on `riskState.haltReason` and during post-clear cooldown, validates pairs/amount/side, and delegates to the exchange adapter (`placeMarketOrder` / `placeLimitOrder`) so paper and live paths actually fill. Added `cancelStaleOpenOrders` and `positionAmount` used by bot-engine. Dummy metadata floors remain as early exits.
 
 ## Never
 
