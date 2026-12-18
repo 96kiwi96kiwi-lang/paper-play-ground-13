@@ -1,1 +1,1 @@
-See local file /tmp/progress_new.md for full content -- this is a demo; in real use the full text would be here.
+Hour 21 (2026-12-18, odd hour): Enforced order-one-hundred-forty-six metadata floor in OrderManager.submit. Present oneHundredFortySix / orderOneHundredFortySix / clientOneHundredFortySix refused before adapter. Pattern matches prior dummy floors. Default paper. No secrets. No live without server-side owner credentials.
