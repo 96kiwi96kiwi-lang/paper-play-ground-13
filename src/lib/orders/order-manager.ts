@@ -181,6 +181,40 @@ export class OrderManager {
       return { ok: false, reason: "Side must be buy or sell" };
     }
 
+    // Notional floors (always applied on the same paper/live path)
+    // Prefer explicit price; fall back to optional markPrice so markets can still be checked.
+    const mark =
+      typeof (order as { markPrice?: unknown }).markPrice === "number"
+        ? (order as { markPrice: number }).markPrice
+        : undefined;
+    const refPrice =
+      typeof order.price === "number" && order.price > 0
+        ? order.price
+        : mark && mark > 0
+          ? mark
+          : undefined;
+
+    if (order.type === "limit" && !(refPrice && refPrice > 0)) {
+      return { ok: false, reason: "Limit order requires a positive price" };
+    }
+
+    if (refPrice && refPrice > 0) {
+      const notional = order.amount * refPrice;
+      const { minOrderNotionalUsd, maxOrderNotionalUsd } = TRADING_CONFIG.orders;
+      if (notional < minOrderNotionalUsd) {
+        return {
+          ok: false,
+          reason: `Notional $${notional.toFixed(2)} below min $${minOrderNotionalUsd}`,
+        };
+      }
+      if (notional > maxOrderNotionalUsd) {
+        return {
+          ok: false,
+          reason: `Notional $${notional.toFixed(2)} above max $${maxOrderNotionalUsd}`,
+        };
+      }
+    }
+
     try {
       const placed =
         order.type === "limit" && order.price && order.price > 0

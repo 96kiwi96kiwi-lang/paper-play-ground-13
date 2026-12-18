@@ -41,7 +41,7 @@ Momentum, mean-reversion, RSI, and a fee-aware grid with inventory ladder, reser
 
 ## Current status
 
-**Hour 3 (odd, 2026-12-18):** Restored functional OrderManager.submit. It now refuses immediately on `riskState.haltReason` and during post-clear cooldown, validates pairs/amount/side, and delegates to the exchange adapter (`placeMarketOrder` / `placeLimitOrder`) so paper and live paths actually fill. Added `cancelStaleOpenOrders` and `positionAmount` used by bot-engine. Dummy metadata floors remain as early exits.
+**Hour 5 (odd, 2026-12-18):** OrderManager.submit now enforces the min/max order notional floors (`orders.minOrderNotionalUsd` / `maxOrderNotionalUsd`) on the shared paper/live path. After hard-stop, cooldown, and basic pair/amount/side checks, a submit is refused when `amount × reference price` falls outside the band. Limits require a positive price; markets use the supplied price (or optional markPrice). Dummy metadata floors remain as early exits.
 
 ## Never
 
