@@ -2,8 +2,9 @@ import { TRADING_CONFIG } from "@/config/trading";
 import { excessAmountDecimalsReason } from "./amount-precision";
 import type { ExchangeAdapter, UnifiedOrder } from "@/lib/exchange/types";
 import type { RiskState } from "@/lib/risk";
-import { orderOneHundredFiftySixReason } from "./order-one-hundred-fifty-six";
+import { orderOneHundredFiftyEightReason } from "./order-one-hundred-fifty-eight";
 import { orderOneHundredFiftySevenReason } from "./order-one-hundred-fifty-seven";
+import { orderOneHundredFiftySixReason } from "./order-one-hundred-fifty-six";
 import { orderOneHundredFiftyFiveReason } from "./order-one-hundred-fifty-five";
 import { orderOneHundredFiftyFourReason } from "./order-one-hundred-fifty-four";
 import { orderOneHundredFiftyThreeReason } from "./order-one-hundred-fifty-three";
@@ -180,6 +181,7 @@ export class OrderManager {
 
     // Dummy metadata floors (kept for continuity with prior hours)
     const metaChecks = [
+      orderOneHundredFiftyEightReason(order.oneHundredFiftyEight, order.orderOneHundredFiftyEight, order.clientOneHundredFiftyEight),
       orderOneHundredFiftySevenReason(order.oneHundredFiftySeven, order.orderOneHundredFiftySeven, order.clientOneHundredFiftySeven),
       orderOneHundredFiftySixReason(order.oneHundredFiftySix, order.orderOneHundredFiftySix, order.clientOneHundredFiftySix),
       orderOneHundredFiftyFiveReason(order.oneHundredFiftyFive, order.orderOneHundredFiftyFive, order.clientOneHundredFiftyFive),
