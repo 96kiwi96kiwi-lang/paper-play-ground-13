@@ -2,6 +2,7 @@ import { TRADING_CONFIG } from "@/config/trading";
 import { excessAmountDecimalsReason } from "./amount-precision";
 import type { ExchangeAdapter, UnifiedOrder } from "@/lib/exchange/types";
 import type { RiskState } from "@/lib/risk";
+import { orderOneHundredSeventyTwoReason } from "./order-one-hundred-seventy-two";
 import { orderOneHundredSeventyOneReason } from "./order-one-hundred-seventy-one";
 import { orderOneHundredSeventyReason } from "./order-one-hundred-seventy";
 import { orderOneHundredSixtyNineReason } from "./order-one-hundred-sixty-nine";
@@ -194,6 +195,7 @@ export class OrderManager {
 
     // Dummy metadata floors (kept for continuity with prior hours)
     const metaChecks = [
+      orderOneHundredSeventyTwoReason(order.oneHundredSeventyTwo, order.orderOneHundredSeventyTwo, order.clientOneHundredSeventyTwo),
       orderOneHundredSeventyOneReason(order.oneHundredSeventyOne, order.orderOneHundredSeventyOne, order.clientOneHundredSeventyOne),
       orderOneHundredSeventyReason(order.oneHundredSeventy, order.orderOneHundredSeventy, order.clientOneHundredSeventy),
       orderOneHundredSixtyNineReason(order.oneHundredSixtyNine, order.orderOneHundredSixtyNine, order.clientOneHundredSixtyNine),
