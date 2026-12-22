@@ -18,6 +18,7 @@ import { orderOneHundredEightySevenReason } from "./order-one-hundred-eighty-sev
 import { orderOneHundredEightyEightReason } from "./order-one-hundred-eighty-eight";
 import { orderOneHundredEightyNineReason } from "./order-one-hundred-eighty-nine";
 import { orderOneHundredNinetyReason } from "./order-one-hundred-ninety";
+import { orderOneHundredNinetyOneReason } from "./order-one-hundred-ninety-one";
 import { orderOneHundredEightyTwoReason } from "./order-one-hundred-eighty-two";
 import { orderOneHundredSeventyThreeReason } from "./order-one-hundred-seventy-three";
 import { orderOneHundredSeventyTwoReason } from "./order-one-hundred-seventy-two";
@@ -213,6 +214,7 @@ export class OrderManager {
 
     // Dummy metadata floors (kept for continuity with prior hours)
     const metaChecks = [
+      orderOneHundredNinetyOneReason(order.oneHundredNinetyOne, order.orderOneHundredNinetyOne, order.clientOneHundredNinetyOne),
       orderOneHundredNinetyReason(order.oneHundredNinety, order.orderOneHundredNinety, order.clientOneHundredNinety),
       orderOneHundredEightyNineReason(order.oneHundredEightyNine, order.orderOneHundredEightyNine, order.clientOneHundredEightyNine),
       orderOneHundredEightyEightReason(order.oneHundredEightyEight, order.orderOneHundredEightyEight, order.clientOneHundredEightyEight),
