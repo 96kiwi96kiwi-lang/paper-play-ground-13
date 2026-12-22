@@ -1,1 +1,0 @@
-Hour 3 (2026-12-22, odd hour): Enforced order-one-hundred-eighty-two metadata floor in OrderManager.submit. Present oneHundredEightyTwo / orderOneHundredEightyTwo / clientOneHundredEightyTwo refused before adapter. Pattern matches prior dummy floors. Default paper. No secrets. No live without server-side owner credentials.
