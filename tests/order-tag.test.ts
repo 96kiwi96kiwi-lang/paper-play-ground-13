@@ -67,7 +67,19 @@ describe("OrderManager order-tag floor", () => {
   });
 
   it("passes when tag aliases are absent and reaches the adapter", async () => {
-    const placeMarketOrder = vi.fn();
+    const placeMarketOrder = vi.fn(async () => ({
+      id: "fill-1",
+      symbol: "BTC/USDT",
+      side: "buy" as const,
+      type: "market" as const,
+      amount: 0.01,
+      price: 50_000,
+      status: "closed",
+      filled: 0.01,
+      remaining: 0,
+      cost: 500,
+      timestamp: Date.now(),
+    }));
     const placeLimitOrder = vi.fn();
     const adapter = {
       name: "paper",
@@ -81,6 +93,8 @@ describe("OrderManager order-tag floor", () => {
       side: "buy",
       type: "market",
       amount: 0.01,
+      markPrice: 50_000,
+      quotedAt: Date.now(),
     };
 
     const result = await manager.submit(intent, riskState);
