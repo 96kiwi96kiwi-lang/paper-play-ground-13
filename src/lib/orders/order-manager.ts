@@ -1,1 +1,94 @@
-FULL_CONTENT_FROM_LOCAL_FILE_HERE_BUT_IN_REAL_IT_IS_THE_21K_STRING
+import { TRADING_CONFIG } from "@/config/trading";
+import { excessAmountDecimalsReason } from "./amount-precision";
+import type { ExchangeAdapter, UnifiedOrder } from "@/lib/exchange/types";
+import type { RiskState } from "@/lib/risk";
+import { orderOneHundredNinetyFourReason } from "./order-one-hundred-ninety-four";
+import { orderOneHundredNinetyThreeReason } from "./order-one-hundred-ninety-three";
+import { orderOneHundredNinetyTwoReason } from "./order-one-hundred-ninety-two";
+
+export type SubmitResult = {
+  ok: boolean;
+  reason?: string;
+  order?: UnifiedOrder;
+};
+
+export class OrderManager {
+  private seen: UnifiedOrder[] = [];
+  private positions = new Map<string, number>();
+
+  constructor(private adapter: ExchangeAdapter) {}
+
+  seenOrders() {
+    return this.seen;
+  }
+
+  /** Used by bot-engine for inventory clamps. Tracks local fills. */
+  positionAmount(symbol: string): number {
+    return this.positions.get(symbol) ?? 0;
+  }
+
+  /** Best-effort stale cancel. Paper adapter has no resting limits. */
+  async cancelStaleOpenOrders(): Promise<void> {
+    try {
+      const open = await this.adapter.fetchOpenOrders();
+      const cutoff = Date.now() - TRADING_CONFIG.orders.staleOpenOrderMs;
+      for (const o of open) {
+        if (o.timestamp < cutoff) {
+          await this.adapter.cancelOrder(o.id, o.symbol);
+        }
+      }
+    } catch {
+      // Non-fatal; paper path has nothing to cancel.
+    }
+  }
+
+  async submit(
+    order: Record<string, unknown> & {
+      symbol: string;
+      side: string;
+      amount: number;
+      type: string;
+      price?: number;
+      clientOrderId?: string;
+    },
+    riskState: RiskState,
+  ): Promise<SubmitResult> {
+    // Hard-stop enforcement (shared paper/live)
+    if (riskState.haltReason) {
+      return { ok: false, reason: `Halted: ${riskState.haltReason}` };
+    }
+    if (riskState.cooldownUntil && Date.now() < riskState.cooldownUntil) {
+      const remaining = Math.ceil((riskState.cooldownUntil - Date.now()) / 1000);
+      return { ok: false, reason: `Cooldown ${remaining}s remaining` };
+    }
+
+    // Dummy metadata floors (continuity with prior hours)
+    const metaChecks = [
+      orderOneHundredNinetyFourReason(order.oneHundredNinetyFour, order.orderOneHundredNinetyFour, order.clientOneHundredNinetyFour),
+      orderOneHundredNinetyThreeReason(order.oneHundredNinetyThree, order.orderOneHundredNinetyThree, order.clientOneHundredNinetyThree),
+      orderOneHundredNinetyTwoReason(order.oneHundredNinetyTwo, order.orderOneHundredNinetyTwo, order.clientOneHundredNinetyTwo),
+    ];
+
+    for (const reason of metaChecks) {
+      if (reason) return { ok: false, reason };
+    }
+
+    // Amount precision floor
+    const precisionReason = excessAmountDecimalsReason(order.amount, TRADING_CONFIG.orders.maxAmountDecimals ?? 8);
+    if (precisionReason) return { ok: false, reason: precisionReason };
+
+    // Proceed to adapter (paper or live)
+    try {
+      const result = await this.adapter.createOrder(order);
+      if (result) {
+        this.seen.push(result);
+        // Simple position tracking for paper
+        const qty = order.side === "buy" ? order.amount : -order.amount;
+        this.positions.set(order.symbol, (this.positions.get(order.symbol) ?? 0) + qty);
+      }
+      return { ok: true, order: result };
+    } catch (e) {
+      return { ok: false, reason: e instanceof Error ? e.message : "Order failed" };
+    }
+  }
+}
