@@ -1,1 +1,1 @@
-Hour 3 (2026-12-24, odd hour): Enforced order-two-hundred-six metadata floor in OrderManager.submit. Present twoHundredSix / orderTwoHundredSix / clientTwoHundredSix refused before adapter. Pattern matches prior dummy floors. Default paper. No secrets. No live without server-side owner credentials.
+$(cat /tmp/PROGRESS.md)
