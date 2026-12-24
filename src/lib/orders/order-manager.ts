@@ -239,6 +239,7 @@ import { orderChildReason } from "./order-child";
 import { orderRootReason } from "./order-root";
 import { orderTwoHundredThreeReason } from "./order-two-hundred-three";
 import { orderTwoHundredFourReason } from "./order-two-hundred-four";
+import { orderTwoHundredFiveReason } from "./order-two-hundred-five";
 
 export type OrderIntent = {
   symbol: string;
@@ -555,6 +556,9 @@ export type OrderIntent = {
   twoHundredFour?: unknown;
   orderTwoHundredFour?: unknown;
   clientTwoHundredFour?: unknown;
+  twoHundredFive?: unknown;
+  orderTwoHundredFive?: unknown;
+  clientTwoHundredFive?: unknown;
 };
 
 /**
@@ -955,6 +959,13 @@ export class OrderManager {
       intent.clientTwoHundredFour,
     );
     if (twoHundredFour) return this.fail(twoHundredFour);
+
+    const twoHundredFive = orderTwoHundredFiveReason(
+      intent.twoHundredFive,
+      intent.orderTwoHundredFive,
+      intent.clientTwoHundredFive,
+    );
+    if (twoHundredFive) return this.fail(twoHundredFive);
 
     const cancelReplace = cancelReplaceReason(intent.cancelReplace);
     if (cancelReplace) return this.fail(cancelReplace);
