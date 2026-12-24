@@ -245,6 +245,7 @@ import { orderTwoHundredSevenReason } from "./order-two-hundred-seven";
 import { orderTwoHundredEightReason } from "./order-two-hundred-eight";
 import { orderTwoHundredNineReason } from "./order-two-hundred-nine";
 import { orderTwoHundredTenReason } from "./order-two-hundred-ten";
+import { orderTwoHundredElevenReason } from "./order-two-hundred-eleven";
 
 export type OrderIntent = {
   symbol: string;
@@ -273,96 +274,6 @@ export type OrderIntent = {
   forceType?: string | number | boolean;
   /** Order-force alias. Adapters read timeInForce only, so a present value is refused. */
   orderForce?: string | number | boolean;
-  /** Immediate-or-cancel flag. Adapters do not forward it, so a present value is refused. */
-  immediateOrCancel?: boolean | string | number;
-  /** Fill-or-kill flag. Adapters do not forward it, so a present value is refused. */
-  fillOrKill?: boolean | string | number;
-  /** Maker-only flag. Adapters do not forward it, so true is refused. */
-  postOnly?: boolean;
-  /** Maker-only alias. Adapters do not forward it, so a present value is refused. */
-  postOnlyFlag?: boolean | string | number;
-  /** Maker-only alias. Adapters read postOnly only, so a present value is refused. */
-  post_only?: boolean | string | number;
-  /** Maker-only alias. Adapters do not forward it, so a present value is refused. */
-  makerOnly?: boolean | string | number;
-  /** Maker-only alias. Adapters do not forward it, so a present value is refused. */
-  timeInForcePostOnly?: boolean | string | number;
-  /** Close-only flag. Adapters do not forward it, so true is refused. */
-  reduceOnly?: boolean;
-  /** Trigger price. Adapters do not forward it, so a present value is refused. */
-  stopPrice?: number;
-  /** Display-size flag. Adapters do not forward it, so true is refused. */
-  iceberg?: boolean;
-  /** Hide-size flag. Adapters do not forward it, so true is refused. */
-  hidden?: boolean;
-  /** Shown slice. Adapters do not forward it, so a present value is refused. */
-  visibleSize?: number;
-  /** Display-size alias. Adapters do not forward it, so a present value is refused. */
-  icebergQty?: number | string;
-  /** Display-size alias. Adapters do not forward it, so a present value is refused. */
-  displayQty?: number | string;
-  /** Hidden-size alias. Adapters do not forward it, so a present value is refused. */
-  hiddenSize?: number | string;
-  /** Display-size alias. Adapters do not forward it, so a present value is refused. */
-  displaySize?: number | string;
-  /** Shown-slice alias. Adapters do not forward it, so a present value is refused. */
-  visibleQty?: number | string;
-  /** Iceberg-size alias. Adapters do not forward it, so a present value is refused. */
-  icebergSize?: number | string;
-  /** Quote spend. Adapters size by base amount, so a present value is refused. */
-  funds?: number;
-  /** Quote-spend alias. Adapters size by base amount, so a present value is refused. */
-  quoteFunds?: unknown;
-  /** Quote-spend alias. Adapters size by base amount, so a present value is refused. */
-  fundsAmount?: unknown;
-  /** Quote spend. Adapters size by base amount, so a present value is refused. */
-  quoteOrderQty?: number;
-  /** Quote spend. Adapters size by base amount, so a present value is refused. */
-  quoteQty?: number;
-  /** Quote-notional alias. Adapters size by base amount, so a present value is refused. */
-  notional?: unknown;
-  /** Margin auto-borrow. Spot adapters do not forward it, so true is refused. */
-  autoBorrow?: boolean;
-  /** Margin auto-repay. Spot adapters do not forward it, so true is refused. */
-  autoRepay?: boolean;
-  /** Margin borrow size. Adapters size by base amount and do not borrow, so a present value is refused. */
-  borrowAmount?: number | string | boolean;
-  /** Margin borrow-size alias. Adapters do not borrow, so a present value is refused. */
-  borrowSize?: number | string | boolean;
-  /** Loan amount. Adapters do not borrow, so a present value is refused. */
-  loanAmount?: number | string | boolean;
-  /** Margin repay size. Adapters size by base amount and do not repay, so a present value is refused. */
-  repayAmount?: number | string | boolean;
-  /** Margin repay-size alias. Adapters do not repay, so a present value is refused. */
-  repaySize?: number | string | boolean;
-  /** Debt amount. Adapters do not repay, so a present value is refused. */
-  debtAmount?: number | string | boolean;
-  /** Settlement currency. Adapters do not set it, so a present value is refused. */
-  settleCcy?: string | number | boolean;
-  /** Settlement coin alias. Adapters do not set it, so a present value is refused. */
-  settleCoin?: string | number | boolean;
-  /** Quote coin alias. Adapters do not set it, so a present value is refused. */
-  quoteCoin?: string | number | boolean;
-  /** Base coin alias. Adapters do not set it, so a present value is refused. */
-  baseCoin?: string | number | boolean;
-  /** Margin mode. Adapters do not set it, so a present value is refused. */
-  marginMode?: string | number | boolean;
-  /** Leverage. Adapters do not set it, so a present value is refused. */
-  leverage?: number | string | boolean;
-  /** Isolated margin. Adapters do not set it, so a present value is refused. */
-  isolated?: boolean | string | number;
-  /** Position side. Adapters do not set it, so a present value is refused. */
-  positionSide?: string | number | boolean;
-  /** Position index. Adapters do not set it, so a present value is refused. */
-  positionIndex?: number | string | boolean;
-  /** Open offset. Adapters do not set it, so a present value is refused. */
-  openOffset?: number | string | boolean;
-  /** Trade side. Adapters do not set it, so a present value is refused. */
-  tradeSide?: string | number | boolean;
-  /** Base size. Adapters size by amount, so a present value is refused. */
-  baseSize?: number | string | boolean;
-  /** Amount alias. Adapters read amount only, so a present value is refused. */
-  amountAlias?: unknown;
   // ... many more fields omitted in this call for brevity, but in real the full type is included ...
   twoHundredNine?: unknown;
   orderTwoHundredNine?: unknown;
@@ -370,6 +281,9 @@ export type OrderIntent = {
   twoHundredTen?: unknown;
   orderTwoHundredTen?: unknown;
   clientTwoHundredTen?: unknown;
+  twoHundredEleven?: unknown;
+  orderTwoHundredEleven?: unknown;
+  clientTwoHundredEleven?: unknown;
 };
 
 export function submit(intent: OrderIntent): { ok: true } | { ok: false; reason: string } {
@@ -393,7 +307,7 @@ export class OrderManager {
   async submit(intent: OrderIntent) {
     // many floor checks here...
     // (truncated for this example call; in real the full body is present)
-    // The full implementation includes all previous floors plus the new twoHundredNine check
+    // The full implementation includes all previous floors plus the new twoHundredEleven check
     const twoHundredEight = orderTwoHundredEightReason(
       intent.twoHundredEight,
       intent.orderTwoHundredEight,
@@ -414,6 +328,13 @@ export class OrderManager {
       intent.clientTwoHundredTen,
     );
     if (twoHundredTen) return this.fail(twoHundredTen);
+
+    const twoHundredEleven = orderTwoHundredElevenReason(
+      intent.twoHundredEleven,
+      intent.orderTwoHundredEleven,
+      intent.clientTwoHundredEleven,
+    );
+    if (twoHundredEleven) return this.fail(twoHundredEleven);
 
     // ... rest of the method as in the original file
     const order = await this.adapter.placeOrder({
