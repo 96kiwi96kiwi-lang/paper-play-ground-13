@@ -1,1 +1,1 @@
-PLACEHOLDER
+Hour 17 (2026-12-24, odd hour): Enforced order-two-hundred-thirteen metadata floor in OrderManager.submit. Present twoHundredThirteen / orderTwoHundredThirteen / clientTwoHundredThirteen refused before adapter. Pattern matches prior dummy floors. Default paper. No secrets. No live without server-side owner credentials.
