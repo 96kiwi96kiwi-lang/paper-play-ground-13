@@ -355,73 +355,65 @@ export type OrderIntent = {
   openOffset?: number | string | boolean;
   /** Trade side. Adapters do not set it, so a present value is refused. */
   tradeSide?: string | number | boolean;
-  /** Isolated margin alias. Adapters do not set it, so a present value is refused. */
-  isIsolated?: boolean | string | number;
-  /** Position side alias. Adapters do not set it, so a present value is refused. */
-  position_side?: string | number | boolean;
-  /** Position index alias. Adapters do not set it, so a present value is refused. */
-  position_index?: number | string | boolean;
-  /** Open offset alias. Adapters do not set it, so a present value is refused. */
-  open_offset?: number | string | boolean;
-  /** Trade side alias. Adapters do not set it, so a present value is refused. */
-  trade_side?: string | number | boolean;
   /** Base size. Adapters size by amount, so a present value is refused. */
   baseSize?: number | string | boolean;
-  /** Size alias. Adapters size by amount, so a present value is refused. */
-  size?: number | string | boolean;
-  /** Contracts alias. Adapters size by amount, so a present value is refused. */
-  contracts?: number | string | boolean;
-  /** Pieces alias. Adapters size by amount, so a present value is refused. */
-  pieces?: number | string | boolean;
-  /** Sz alias. Adapters size by amount, so a present value is refused. */
-  sz?: number | string | boolean;
-  /** Value alias. Adapters size by amount, so a present value is refused. */
-  value?: number | string | boolean;
-  /** Cost alias. Adapters size by amount, so a present value is refused. */
-  cost?: number | string | boolean;
-  /** Notional alias. Adapters size by amount, so a present value is refused. */
-  notionalAmount?: number | string | boolean;
-  /** Total alias. Adapters size by amount, so a present value is refused. */
-  total?: number | string | boolean;
-  /** Sum alias. Adapters size by amount, so a present value is refused. */
-  sum?: number | string | boolean;
-  /** Volume alias. Adapters size by amount, so a present value is refused. */
-  volume?: number | string | boolean;
-  /** Base qty alias. Adapters size by amount, so a present value is refused. */
-  baseQty?: number | string | boolean;
-  /** Units alias. Adapters size by amount, so a present value is refused. */
-  units?: number | string | boolean;
-  /** Count alias. Adapters size by amount, so a present value is refused. */
-  count?: number | string | boolean;
-  /** Quantity alias. Adapters size by amount, so a present value is refused. */
-  quantity?: number | string | boolean;
-  /** Shares alias. Adapters size by amount, so a present value is refused. */
-  shares?: number | string | boolean;
-  /** Lots alias. Adapters size by amount, so a present value is refused. */
-  lots?: number | string | boolean;
-  /** Price alias. Adapters read price only, so a present value is refused. */
-  priceAlias?: number | string | boolean;
-  /** Client id alias. Adapters read clientOrderId only, so a present value is refused. */
-  clientId?: string | number | boolean;
-  /** Cancel-replace. Adapters do not support it, so a present value is refused. */
-  cancelReplace?: boolean | string | number;
-  /** Side alias. Adapters read side only, so a present value is refused. */
-  sideAlias?: string | number | boolean;
-  /** Order list. Adapters do not set it, so a present value is refused. */
+  /** Amount alias. Adapters read amount, so a present value is refused. */
+  amountAlias?: unknown;
+  /** Size alias. Adapters read amount, so a present value is refused. */
+  size?: unknown;
+  /** Contracts alias. Adapters read amount, so a present value is refused. */
+  contracts?: unknown;
+  /** Pieces alias. Adapters read amount, so a present value is refused. */
+  pieces?: unknown;
+  /** Sz alias. Adapters read amount, so a present value is refused. */
+  sz?: unknown;
+  /** Value alias. Adapters read amount, so a present value is refused. */
+  value?: unknown;
+  /** Cost alias. Adapters read amount, so a present value is refused. */
+  cost?: unknown;
+  /** Notional alias. Adapters read amount, so a present value is refused. */
+  notionalAlias?: unknown;
+  /** Total alias. Adapters read amount, so a present value is refused. */
+  total?: unknown;
+  /** Sum alias. Adapters read amount, so a present value is refused. */
+  sum?: unknown;
+  /** Volume alias. Adapters read amount, so a present value is refused. */
+  volume?: unknown;
+  /** Base qty alias. Adapters read amount, so a present value is refused. */
+  baseQty?: unknown;
+  /** Units alias. Adapters read amount, so a present value is refused. */
+  units?: unknown;
+  /** Count alias. Adapters read amount, so a present value is refused. */
+  count?: unknown;
+  /** Quantity alias. Adapters read amount, so a present value is refused. */
+  quantity?: unknown;
+  /** Shares alias. Adapters read amount, so a present value is refused. */
+  shares?: unknown;
+  /** Lots alias. Adapters read amount, so a present value is refused. */
+  lots?: unknown;
+  /** Price alias. Adapters read price, so a present value is refused. */
+  priceAlias?: unknown;
+  /** Client id alias. Adapters read clientOrderId, so a present value is refused. */
+  clientId?: unknown;
+  /** Cancel replace. Adapters do not cancel-replace, so a present value is refused. */
+  cancelReplace?: unknown;
+  /** Side alias. Adapters read side, so a present value is refused. */
+  sideAlias?: unknown;
+  /** Order list. Adapters place one order, so a present value is refused. */
   orderList?: unknown;
   /** Position idx. Adapters do not set it, so a present value is refused. */
   positionIdx?: unknown;
   /** Order tag. Adapters do not set it, so a present value is refused. */
   orderTag?: unknown;
-  /** Symbol alias. Adapters read symbol only, so a present value is refused. */
-  symbolAlias?: string | number | boolean;
-  /** Account route. Adapters do not set it, so a present value is refused. */
+  /** Symbol alias. Adapters read symbol, so a present value is refused. */
+  symbolAlias?: unknown;
+  /** Account route. Adapters use the configured account, so a present value is refused. */
   accountRoute?: unknown;
-  /** Credential body. Adapters do not set it, so a present value is refused. */
+  /** Credential body. Adapters do not take credentials in the body, so a present value is refused. */
   credentialBody?: unknown;
-  /** Spot only. Adapters do not set it, so a present value is refused. */
+  /** Spot only. Adapters are spot, so a present value is refused. */
   spotOnly?: unknown;
-  /** Side effect. Adapters do not set it, so a present value is refused. */
+  /** Side effect. Adapters do not set side effects, so a present value is refused. */
   sideEffect?: unknown;
   /** Fee currency. Adapters do not set it, so a present value is refused. */
   feeCurrency?: unknown;
@@ -429,19 +421,21 @@ export type OrderIntent = {
   brokerAttribution?: unknown;
   /** Order link. Adapters do not set it, so a present value is refused. */
   orderLink?: unknown;
-  /** Positions alias. Adapters do not set it, so a present value is refused. */
+  /** Symbol flip. Adapters do not flip, so a present value is refused. */
+  symbolFlip?: unknown;
+  /** Positions alias. Adapters do not read it, so a present value is refused. */
   positions?: unknown;
-  /** Portfolio alias. Adapters do not set it, so a present value is refused. */
+  /** Portfolio alias. Adapters do not read it, so a present value is refused. */
   portfolio?: unknown;
-  /** Equity alias. Adapters do not set it, so a present value is refused. */
+  /** Equity alias. Adapters do not read it, so a present value is refused. */
   equity?: unknown;
-  /** Nav alias. Adapters do not set it, so a present value is refused. */
+  /** Nav alias. Adapters do not read it, so a present value is refused. */
   nav?: unknown;
-  /** Assets alias. Adapters do not set it, so a present value is refused. */
+  /** Assets alias. Adapters do not read it, so a present value is refused. */
   assets?: unknown;
-  /** Holdings alias. Adapters do not set it, so a present value is refused. */
+  /** Holdings alias. Adapters do not read it, so a present value is refused. */
   holdings?: unknown;
-  /** Order batch. Adapters do not set it, so a present value is refused. */
+  /** Order batch. Adapters place one order, so a present value is refused. */
   orderBatch?: unknown;
   /** Order span. Adapters do not set it, so a present value is refused. */
   orderSpan?: unknown;
@@ -576,580 +570,384 @@ export type OrderIntent = {
  * submissions must use OrderManager.submit so adapter, risk, persistence, and
  * inventory handling cannot be bypassed.
  */
-export function submit(intent: OrderIntent): string | null {
-  return metadataFloorReason(intent);
+export function submit(intent: OrderIntent): { ok: true } | { ok: false; reason: string } {
+  const reason = metadataFloorReason(intent);
+  if (reason) return { ok: false, reason };
+  return { ok: true };
 }
 
 export class OrderManager {
   private seen: UnifiedOrder[] = [];
-  private positions: { symbol: string; amount: number; cost: number }[] = [];
+  private positions: Record<string, { amount: number; cost: number }> = {};
   private onPortfolioChange?: (snapshot: { positions: typeof this.positions; working: UnifiedOrder[] }) => void;
 
   constructor(private adapter: ExchangeAdapter, onPortfolioChange?: typeof this.onPortfolioChange) {
     this.onPortfolioChange = onPortfolioChange;
   }
 
-  async submit(intent: OrderIntent): Promise<{ ok: true; order: UnifiedOrder } | { ok: false; reason: string }> {
-    const metadata = metadataFloorReason(intent);
-    if (metadata) return this.fail(metadata);
-
-    const amountDecimals = excessAmountDecimalsReason(intent.amount);
-    if (amountDecimals) return this.fail(amountDecimals);
-    const priceDecimals = excessPriceDecimalsReason(intent.price);
-    if (priceDecimals) return this.fail(priceDecimals);
-
-    const averageDown = averageDownReason(intent, this.positions);
-    if (averageDown) return this.fail(averageDown);
-
-    const crossMark = crossMarkReason(intent);
-    if (crossMark) return this.fail(crossMark);
-
-    const chaseUp = chaseUpReason(intent, lastAcceptedBuyFill(this.seen));
-    if (chaseUp) return this.fail(chaseUp);
-
-    const duplicateClient = duplicateClientOrderIdReason(intent.clientOrderId, this.seen);
-    if (duplicateClient) return this.fail(duplicateClient);
-    const invalidClient = invalidClientOrderIdReason(intent.clientOrderId);
-    if (invalidClient) return this.fail(invalidClient);
-
-    const consecutive = consecutiveBuysReason(intent, trailingAcceptedBuys(this.seen));
-    if (consecutive) return this.fail(consecutive);
-
-    const dailyBuy = dailyBuyNotionalReason(intent, acceptedBuyNotionalOnUtcDay(this.seen));
-    if (dailyBuy) return this.fail(dailyBuy);
-    const dailyBuyPer = dailyBuyNotionalPerSymbolReason(intent, acceptedBuyNotionalOnUtcDayForSymbol(this.seen, intent.symbol));
-    if (dailyBuyPer) return this.fail(dailyBuyPer);
-
-    const dailyTradeCap = dailyTradeCapPerSymbolReason(intent, acceptedTradeCountOnUtcDayForSymbol(this.seen, intent.symbol));
-    if (dailyTradeCap) return this.fail(dailyTradeCap);
-
-    const hourlyBuy = hourlyBuyNotionalReason(intent, acceptedBuyNotionalInWindow(this.seen));
-    if (hourlyBuy) return this.fail(hourlyBuy);
-    const hourlyBuyPer = hourlyBuyNotionalPerSymbolReason(intent, acceptedBuyNotionalInWindowForSymbol(this.seen, intent.symbol));
-    if (hourlyBuyPer) return this.fail(hourlyBuyPer);
-
-    const dailySell = dailySellNotionalReason(intent, acceptedSellNotionalOnUtcDay(this.seen));
-    if (dailySell) return this.fail(dailySell);
-    const dailySellPer = dailySellNotionalPerSymbolReason(intent, acceptedSellNotionalOnUtcDayForSymbol(this.seen, intent.symbol));
-    if (dailySellPer) return this.fail(dailySellPer);
-
-    const hourlySell = hourlySellNotionalReason(intent, acceptedSellNotionalInWindow(this.seen));
-    if (hourlySell) return this.fail(hourlySell);
-    const hourlySellPer = hourlySellNotionalPerSymbolReason(intent, acceptedSellNotionalInWindowForSymbol(this.seen, intent.symbol));
-    if (hourlySellPer) return this.fail(hourlySellPer);
-
-    const inventory = inventoryReserveSellReason(intent, this.positions);
-    if (inventory) return this.fail(inventory);
-
-    const limitBand = limitPriceBandReason(intent);
-    if (limitBand) return this.fail(limitBand);
-
-    const lossReentry = lossReentryReason(intent, lastLosingSellAt(this.seen));
-    if (lossReentry) return this.fail(lossReentry);
-
-    const openSlots = openSlotReason(intent, openSlotSymbols(this.seen));
-    if (openSlots) return this.fail(openSlots);
-
-    const rejectBurst = rejectBurstReason(intent, rejectedCountInWindow(this.seen));
-    if (rejectBurst) return this.fail(rejectBurst);
-    const rejectBurstPer = rejectBurstPerSymbolReason(intent, rejectedCountInWindowForSymbol(this.seen, intent.symbol));
-    if (rejectBurstPer) return this.fail(rejectBurstPer);
-
-    const sameSide = sameSideCooldownReason(intent, this.seen);
-    if (sameSide) return this.fail(sameSide);
-
-    const samePrice = samePriceWorkingReason(intent, this.seen);
-    if (samePrice) return this.fail(samePrice);
-
-    const rung = rungSpacingReason(intent, this.seen);
-    if (rung) return this.fail(rung);
-
-    const selfCross = selfCrossReason(intent, this.seen);
-    if (selfCross) return this.fail(selfCross);
-
-    const sellDust = sellDustRemainderReason(intent, this.positions);
-    if (sellDust) return this.fail(sellDust);
-
-    const staleOpen = selectStaleOpenOrders(this.seen);
-    if (staleOpen.length) return this.fail("Stale open orders must be cleared first");
-
-    const staleQuote = staleMarketQuoteReason(intent);
-    if (staleQuote) return this.fail(staleQuote);
-
-    const unpriced = unpricedMarketReason(intent);
-    if (unpriced) return this.fail(unpriced);
-
-    const orderType = normalizeOrderType(intent.type);
-    const orderTypeAlias = orderTypeAliasReason(intent);
-    if (orderTypeAlias) return this.fail(orderTypeAlias);
-
-    const validateOnly = validateOnlyReason(intent);
-    if (validateOnly) return this.fail(validateOnly);
-
-    const requestWindow = requestWindowReason(intent);
-    if (requestWindow) return this.fail(requestWindow);
-
-    const slippage = slippageReason(intent);
-    if (slippage) return this.fail(slippage);
-
-    const priceProtect = priceProtectReason(intent);
-    if (priceProtect) return this.fail(priceProtect);
-
-    const priceMatch = priceMatchReason(intent);
-    if (priceMatch) return this.fail(priceMatch);
-
-    const category = categoryReason(intent);
-    if (category) return this.fail(category);
-
-    const strategyId = strategyIdReason(intent);
-    if (strategyId) return this.fail(strategyId);
-
-    const gridId = gridIdReason(intent);
-    if (gridId) return this.fail(gridId);
-
-    const attachAlgo = attachAlgoReason(intent);
-    if (attachAlgo) return this.fail(attachAlgo);
-
-    const leverageMode = leverageModeReason(intent);
-    if (leverageMode) return this.fail(leverageMode);
-
-    const crossMargin = crossMarginReason(intent);
-    if (crossMargin) return this.fail(crossMargin);
-
-    const isLeverage = isLeverageReason(intent);
-    if (isLeverage) return this.fail(isLeverage);
-
-    const isMargin = isMarginReason(intent);
-    if (isMargin) return this.fail(isMargin);
-
-    const marginAsset = marginAssetReason(intent);
-    if (marginAsset) return this.fail(marginAsset);
-
-    const quickMargin = quickMarginReason(intent);
-    if (quickMargin) return this.fail(quickMargin);
-
-    const triggerDirection = triggerDirectionReason(intent);
-    if (triggerDirection) return this.fail(triggerDirection);
-
-    const responseType = responseTypeReason(intent);
-    if (responseType) return this.fail(responseType);
-
-    const tpslOrderType = tpslOrderTypeReason(intent);
-    if (tpslOrderType) return this.fail(tpslOrderType);
-
-    const tpslOrderPrice = tpslOrderPriceReason(intent);
-    if (tpslOrderPrice) return this.fail(tpslOrderPrice);
-
-    const tpslTriggerPrice = tpslTriggerPriceReason(intent);
-    if (tpslTriggerPrice) return this.fail(tpslTriggerPrice);
-
-    const tpslTriggerBy = tpslTriggerByReason(intent);
-    if (tpslTriggerBy) return this.fail(tpslTriggerBy);
-
-    const targetCurrency = targetCurrencyReason(intent);
-    if (targetCurrency) return this.fail(targetCurrency);
-
-    const orderRemark = orderRemarkReason(intent);
-    if (orderRemark) return this.fail(orderRemark);
-
-    const orderSource = orderSourceReason(intent);
-    if (orderSource) return this.fail(orderSource);
-
-    const orderChannel = orderChannelReason(intent);
-    if (orderChannel) return this.fail(orderChannel);
-
-    const orderLabel = orderLabelReason(intent);
-    if (orderLabel) return this.fail(orderLabel);
-
-    const orderComment = orderCommentReason(intent);
-    if (orderComment) return this.fail(orderComment);
-
-    const orderHash = orderHashReason(intent);
-    if (orderHash) return this.fail(orderHash);
-
-    const orderMemo = orderMemoReason(intent);
-    if (orderMemo) return this.fail(orderMemo);
-
-    const orderMessage = orderMessageReason(intent);
-    if (orderMessage) return this.fail(orderMessage);
-
-    const orderGroup = orderGroupReason(intent);
-    if (orderGroup) return this.fail(orderGroup);
-
-    const orderNote = orderNoteReason(intent);
-    if (orderNote) return this.fail(orderNote);
-
-    const orderPriority = orderPriorityReason(intent);
-    if (orderPriority) return this.fail(orderPriority);
-
-    const subAccount = subAccountReason(intent);
-    if (subAccount) return this.fail(subAccount);
-
-    const workingType = workingTypeReason(intent);
-    if (workingType) return this.fail(workingType);
-
-    const timeInForce = normalizeTimeInForce(intent.timeInForce);
-    const tifAlias = tifAliasReason(intent);
-    if (tifAlias) return this.fail(tifAlias);
-
-    const orderForce = orderForceReason(intent);
-    if (orderForce) return this.fail(orderForce);
-
-    const iceberg = icebergReason(intent);
-    if (iceberg) return this.fail(iceberg);
-
-    const quoteQty = quoteQtyReason(intent);
-    if (quoteQty) return this.fail(quoteQty);
-
-    const funds = fundsReason(intent);
-    if (funds) return this.fail(funds);
-
-    const postOnly = postOnlyReason(intent);
-    if (postOnly) return this.fail(postOnly);
-
-    const postOnlyAlias = postOnlyAliasReason(intent);
-    if (postOnlyAlias) return this.fail(postOnlyAlias);
-
-    const reduceOnly = reduceOnlyReason(intent);
-    if (reduceOnly) return this.fail(reduceOnly);
-
-    const closePosition = closePositionReason(intent);
-    if (closePosition) return this.fail(closePosition);
-
-    const stopPrice = stopPriceReason(intent);
-    if (stopPrice) return this.fail(stopPrice);
-
-    const autoBorrow = autoBorrowReason(intent);
-    if (autoBorrow) return this.fail(autoBorrow);
-
-    const borrowSize = borrowSizeReason(intent);
-    if (borrowSize) return this.fail(borrowSize);
-
-    const repaySize = repaySizeReason(intent);
-    if (repaySize) return this.fail(repaySize);
-
-    const settleCurrency = settleCurrencyReason(intent);
-    if (settleCurrency) return this.fail(settleCurrency);
-
-    const trailing = trailingReason(intent);
-    if (trailing) return this.fail(trailing);
-
-    const orderExpiry = orderExpiryReason(intent);
-    if (orderExpiry) return this.fail(orderExpiry);
-
-    const goodTillTime = goodTillTimeReason(intent);
-    if (goodTillTime) return this.fail(goodTillTime);
-
-    const selfTrade = selfTradeReason(intent);
-    if (selfTrade) return this.fail(selfTrade);
-
-    const stpMode = stpModeReason(intent);
-    if (stpMode) return this.fail(stpMode);
-
-    const execInst = execInstReason(intent);
-    if (execInst) return this.fail(execInst);
-
-    const mmp = mmpReason(intent);
-    if (mmp) return this.fail(mmp);
-
-    const bbo = bboReason(intent);
-    if (bbo) return this.fail(bbo);
-
-    const cancelOnDisconnect = cancelOnDisconnectReason(intent);
-    if (cancelOnDisconnect) return this.fail(cancelOnDisconnect);
-
-    const positionSide = positionSideReason(intent);
-    if (positionSide) return this.fail(positionSide);
-
-    const positionIndex = positionIndexReason(intent);
-    if (positionIndex) return this.fail(positionIndex);
-
-    const openOffset = openOffsetReason(intent);
-    if (openOffset) return this.fail(openOffset);
-
-    const tradeSide = tradeSideReason(intent);
-    if (tradeSide) return this.fail(tradeSide);
-
-    const isolated = isolatedReason(intent);
-    if (isolated) return this.fail(isolated);
-
-    const baseSize = baseSizeReason(intent);
-    if (baseSize) return this.fail(baseSize);
-
-    const amountAlias = amountAliasReason(intent);
-    if (amountAlias) return this.fail(amountAlias);
-
-    const sizeAlias = sizeAliasReason(intent);
-    if (sizeAlias) return this.fail(sizeAlias);
-
-    const contractsAlias = contractsAliasReason(intent);
-    if (contractsAlias) return this.fail(contractsAlias);
-
-    const piecesAlias = piecesAliasReason(intent);
-    if (piecesAlias) return this.fail(piecesAlias);
-
-    const szAlias = szAliasReason(intent);
-    if (szAlias) return this.fail(szAlias);
-
-    const valueAlias = valueAliasReason(intent);
-    if (valueAlias) return this.fail(valueAlias);
-
-    const costAlias = costAliasReason(intent);
-    if (costAlias) return this.fail(costAlias);
-
-    const notionalAlias = notionalAliasReason(intent);
-    if (notionalAlias) return this.fail(notionalAlias);
-
-    const totalAlias = totalAliasReason(intent);
-    if (totalAlias) return this.fail(totalAlias);
-
-    const sumAlias = sumAliasReason(intent);
-    if (sumAlias) return this.fail(sumAlias);
-
-    const volumeAlias = volumeAliasReason(intent);
-    if (volumeAlias) return this.fail(volumeAlias);
-
-    const baseQtyAlias = baseQtyAliasReason(intent);
-    if (baseQtyAlias) return this.fail(baseQtyAlias);
-
-    const unitsAlias = unitsAliasReason(intent);
-    if (unitsAlias) return this.fail(unitsAlias);
-
-    const countAlias = countAliasReason(intent);
-    if (countAlias) return this.fail(countAlias);
-
-    const quantityAlias = quantityAliasReason(intent);
-    if (quantityAlias) return this.fail(quantityAlias);
-
-    const sharesAlias = sharesAliasReason(intent);
-    if (sharesAlias) return this.fail(sharesAlias);
-
-    const lotsAlias = lotsAliasReason(intent);
-    if (lotsAlias) return this.fail(lotsAlias);
-
-    const priceAlias = priceAliasReason(intent);
-    if (priceAlias) return this.fail(priceAlias);
-
-    const clientIdAlias = clientIdAliasReason(intent);
-    if (clientIdAlias) return this.fail(clientIdAlias);
-
-    const sideAlias = sideAliasReason(intent);
+  private fail(reason: string): { ok: false; reason: string } {
+    return { ok: false, reason };
+  }
+
+  async submit(
+    intent: OrderIntent,
+    riskState: RiskState,
+  ): Promise<{ ok: true; order: UnifiedOrder } | { ok: false; reason: string }> {
+    const hard = applyHardStops(riskState);
+    if (hard) return this.fail(hard);
+
+    const risk = evaluateRisk(intent, riskState);
+    if (risk) return this.fail(risk);
+
+    const type = normalizeOrderType(intent.type);
+    const typeAlias = orderTypeAliasReason(intent.typeAlias, intent.orderType, intent.clientType);
+    if (typeAlias) return this.fail(typeAlias);
+
+    const side = normalizeOrderSide(intent.side);
+    const sideAlias = sideAliasReason(intent.sideAlias, intent.orderSide, intent.clientSide);
     if (sideAlias) return this.fail(sideAlias);
 
-    const symbolAlias = symbolAliasReason(intent);
+    const symbol = normalizePairSymbol(intent.symbol);
+    const symbolAlias = symbolAliasReason(intent.symbolAlias, intent.orderSymbol, intent.clientSymbol);
     if (symbolAlias) return this.fail(symbolAlias);
 
-    const accountRoute = accountRouteReason(intent);
+    const clientId = invalidClientOrderIdReason(intent.clientOrderId);
+    if (clientId) return this.fail(clientId);
+    const dup = duplicateClientOrderIdReason(intent.clientOrderId, this.seen);
+    if (dup) return this.fail(dup);
+
+    const amountPrec = excessAmountDecimalsReason(intent.amount, symbol);
+    if (amountPrec) return this.fail(amountPrec);
+    const pricePrec = excessPriceDecimalsReason(intent.price, symbol);
+    if (pricePrec) return this.fail(pricePrec);
+
+    const amountAlias = amountAliasReason(intent.amountAlias, intent.orderAmount, intent.clientAmount);
+    if (amountAlias) return this.fail(amountAlias);
+    const sizeAlias = sizeAliasReason(intent.size, intent.orderSize, intent.clientSize);
+    if (sizeAlias) return this.fail(sizeAlias);
+    const contractsAlias = contractsAliasReason(intent.contracts, intent.orderContracts, intent.clientContracts);
+    if (contractsAlias) return this.fail(contractsAlias);
+    const piecesAlias = piecesAliasReason(intent.pieces, intent.orderPieces, intent.clientPieces);
+    if (piecesAlias) return this.fail(piecesAlias);
+    const szAlias = szAliasReason(intent.sz, intent.orderSz, intent.clientSz);
+    if (szAlias) return this.fail(szAlias);
+    const valueAlias = valueAliasReason(intent.value, intent.orderValue, intent.baseValue);
+    if (valueAlias) return this.fail(valueAlias);
+    const costAlias = costAliasReason(intent.cost, intent.orderCost, intent.clientCost);
+    if (costAlias) return this.fail(costAlias);
+    const notionalAlias = notionalAliasReason(intent.notionalAlias, intent.orderNotional, intent.clientNotional);
+    if (notionalAlias) return this.fail(notionalAlias);
+    const totalAlias = totalAliasReason(intent.total, intent.orderTotal, intent.clientTotal);
+    if (totalAlias) return this.fail(totalAlias);
+    const sumAlias = sumAliasReason(intent.sum, intent.orderSum, intent.clientSum);
+    if (sumAlias) return this.fail(sumAlias);
+    const volumeAlias = volumeAliasReason(intent.volume, intent.orderVolume, intent.clientVolume);
+    if (volumeAlias) return this.fail(volumeAlias);
+    const baseQtyAlias = baseQtyAliasReason(intent.baseQty, intent.orderBaseQty, intent.clientBaseQty);
+    if (baseQtyAlias) return this.fail(baseQtyAlias);
+    const unitsAlias = unitsAliasReason(intent.units, intent.orderUnits, intent.clientUnits);
+    if (unitsAlias) return this.fail(unitsAlias);
+    const countAlias = countAliasReason(intent.count, intent.orderCount, intent.clientCount);
+    if (countAlias) return this.fail(countAlias);
+    const quantityAlias = quantityAliasReason(intent.quantity, intent.orderQuantity, intent.clientQuantity);
+    if (quantityAlias) return this.fail(quantityAlias);
+    const sharesAlias = sharesAliasReason(intent.shares, intent.orderShares, intent.clientShares);
+    if (sharesAlias) return this.fail(sharesAlias);
+    const lotsAlias = lotsAliasReason(intent.lots, intent.orderLots, intent.clientLots);
+    if (lotsAlias) return this.fail(lotsAlias);
+    const priceAlias = priceAliasReason(intent.priceAlias, intent.orderPrice, intent.clientPrice);
+    if (priceAlias) return this.fail(priceAlias);
+    const clientIdAlias = clientIdAliasReason(intent.clientId, intent.orderClientId, intent.clientClientId);
+    if (clientIdAlias) return this.fail(clientIdAlias);
+
+    const baseSize = baseSizeReason(intent.baseSize, intent.orderBaseSize, intent.clientBaseSize);
+    if (baseSize) return this.fail(baseSize);
+
+    const funds = fundsReason(intent.funds, intent.quoteFunds, intent.fundsAmount);
+    if (funds) return this.fail(funds);
+    const quoteQty = quoteQtyReason(intent.quoteQty, intent.quoteOrderQty, intent.notional);
+    if (quoteQty) return this.fail(quoteQty);
+
+    const postOnly = postOnlyReason(intent.postOnly);
+    if (postOnly) return this.fail(postOnly);
+    const postOnlyAlias = postOnlyAliasReason(intent.postOnlyFlag, intent.post_only, intent.makerOnly, intent.timeInForcePostOnly);
+    if (postOnlyAlias) return this.fail(postOnlyAlias);
+
+    const reduceOnly = reduceOnlyReason(intent.reduceOnly);
+    if (reduceOnly) return this.fail(reduceOnly);
+    const closePosition = closePositionReason(intent.closePosition);
+    if (closePosition) return this.fail(closePosition);
+
+    const stopPrice = stopPriceReason(intent.stopPrice);
+    if (stopPrice) return this.fail(stopPrice);
+
+    const iceberg = icebergReason(intent.iceberg, intent.hidden, intent.visibleSize, intent.icebergQty, intent.displayQty, intent.hiddenSize, intent.displaySize, intent.visibleQty, intent.icebergSize);
+    if (iceberg) return this.fail(iceberg);
+
+    const autoBorrow = autoBorrowReason(intent.autoBorrow, intent.autoRepay);
+    if (autoBorrow) return this.fail(autoBorrow);
+    const borrowSize = borrowSizeReason(intent.borrowAmount, intent.borrowSize, intent.loanAmount);
+    if (borrowSize) return this.fail(borrowSize);
+    const repaySize = repaySizeReason(intent.repayAmount, intent.repaySize, intent.debtAmount);
+    if (repaySize) return this.fail(repaySize);
+
+    const settleCurrency = settleCurrencyReason(intent.settleCcy, intent.settleCoin);
+    if (settleCurrency) return this.fail(settleCurrency);
+
+    const trailing = trailingReason(intent.trailing);
+    if (trailing) return this.fail(trailing);
+    const orderExpiry = orderExpiryReason(intent.orderExpiry);
+    if (orderExpiry) return this.fail(orderExpiry);
+    const goodTillTime = goodTillTimeReason(intent.goodTillTime);
+    if (goodTillTime) return this.fail(goodTillTime);
+
+    const selfTrade = selfTradeReason(intent.selfTrade);
+    if (selfTrade) return this.fail(selfTrade);
+    const stpMode = stpModeReason(intent.stpMode);
+    if (stpMode) return this.fail(stpMode);
+    const execInst = execInstReason(intent.execInst);
+    if (execInst) return this.fail(execInst);
+    const mmp = mmpReason(intent.mmp);
+    if (mmp) return this.fail(mmp);
+    const bbo = bboReason(intent.bbo);
+    if (bbo) return this.fail(bbo);
+    const cancelOnDisconnect = cancelOnDisconnectReason(intent.cancelOnDisconnect);
+    if (cancelOnDisconnect) return this.fail(cancelOnDisconnect);
+
+    const positionSide = positionSideReason(intent.positionSide);
+    if (positionSide) return this.fail(positionSide);
+    const positionIndex = positionIndexReason(intent.positionIndex);
+    if (positionIndex) return this.fail(positionIndex);
+    const openOffset = openOffsetReason(intent.openOffset);
+    if (openOffset) return this.fail(openOffset);
+    const tradeSide = tradeSideReason(intent.tradeSide);
+    if (tradeSide) return this.fail(tradeSide);
+    const isolated = isolatedReason(intent.isolated);
+    if (isolated) return this.fail(isolated);
+
+    const leverageMode = leverageModeReason(intent.leverageMode);
+    if (leverageMode) return this.fail(leverageMode);
+    const crossMargin = crossMarginReason(intent.crossMargin);
+    if (crossMargin) return this.fail(crossMargin);
+    const isLeverage = isLeverageReason(intent.isLeverage);
+    if (isLeverage) return this.fail(isLeverage);
+    const isMargin = isMarginReason(intent.isMargin);
+    if (isMargin) return this.fail(isMargin);
+    const marginAsset = marginAssetReason(intent.marginAsset);
+    if (marginAsset) return this.fail(marginAsset);
+    const quickMargin = quickMarginReason(intent.quickMargin);
+    if (quickMargin) return this.fail(quickMargin);
+
+    const triggerDirection = triggerDirectionReason(intent.triggerDirection);
+    if (triggerDirection) return this.fail(triggerDirection);
+    const responseType = responseTypeReason(intent.responseType);
+    if (responseType) return this.fail(responseType);
+    const tpslOrderType = tpslOrderTypeReason(intent.tpslOrderType);
+    if (tpslOrderType) return this.fail(tpslOrderType);
+    const tpslOrderPrice = tpslOrderPriceReason(intent.tpslOrderPrice);
+    if (tpslOrderPrice) return this.fail(tpslOrderPrice);
+    const tpslTriggerPrice = tpslTriggerPriceReason(intent.tpslTriggerPrice);
+    if (tpslTriggerPrice) return this.fail(tpslTriggerPrice);
+    const tpslTriggerBy = tpslTriggerByReason(intent.tpslTriggerBy);
+    if (tpslTriggerBy) return this.fail(tpslTriggerBy);
+    const targetCurrency = targetCurrencyReason(intent.targetCurrency);
+    if (targetCurrency) return this.fail(targetCurrency);
+
+    const orderRemark = orderRemarkReason(intent.orderRemark);
+    if (orderRemark) return this.fail(orderRemark);
+    const orderSource = orderSourceReason(intent.orderSource);
+    if (orderSource) return this.fail(orderSource);
+    const orderChannel = orderChannelReason(intent.orderChannel);
+    if (orderChannel) return this.fail(orderChannel);
+    const orderLabel = orderLabelReason(intent.orderLabel);
+    if (orderLabel) return this.fail(orderLabel);
+    const orderComment = orderCommentReason(intent.orderComment);
+    if (orderComment) return this.fail(orderComment);
+    const orderHash = orderHashReason(intent.orderHash);
+    if (orderHash) return this.fail(orderHash);
+    const orderMemo = orderMemoReason(intent.orderMemo);
+    if (orderMemo) return this.fail(orderMemo);
+    const orderMessage = orderMessageReason(intent.orderMessage);
+    if (orderMessage) return this.fail(orderMessage);
+    const orderGroup = orderGroupReason(intent.orderGroup);
+    if (orderGroup) return this.fail(orderGroup);
+    const orderNote = orderNoteReason(intent.orderNote);
+    if (orderNote) return this.fail(orderNote);
+    const orderPriority = orderPriorityReason(intent.orderPriority);
+    if (orderPriority) return this.fail(orderPriority);
+
+    const subAccount = subAccountReason(intent.subAccount, intent.subUid, intent.uid);
+    if (subAccount) return this.fail(subAccount);
+    const strategy = strategyIdReason(intent.strategyId, intent.strategyType);
+    if (strategy) return this.fail(strategy);
+    const workingType = workingTypeReason(intent.workingType);
+    if (workingType) return this.fail(workingType);
+
+    const tif = tifAliasReason(intent.tif, intent.orderTif, intent.time_in_force, intent.timeInForceAlias);
+    if (tif) return this.fail(tif);
+    const force = orderForceReason(intent.force, intent.forceType, intent.orderForce);
+    if (force) return this.fail(force);
+
+    const validateOnly = validateOnlyReason(intent.validateOnly);
+    if (validateOnly) return this.fail(validateOnly);
+    const requestWindow = requestWindowReason(intent.requestWindow);
+    if (requestWindow) return this.fail(requestWindow);
+    const slippage = slippageReason(intent.slippage);
+    if (slippage) return this.fail(slippage);
+    const priceProtect = priceProtectReason(intent.priceProtect);
+    if (priceProtect) return this.fail(priceProtect);
+    const priceMatch = priceMatchReason(intent.priceMatch);
+    if (priceMatch) return this.fail(priceMatch);
+    const category = categoryReason(intent.category);
+    if (category) return this.fail(category);
+    const gridId = gridIdReason(intent.gridId);
+    if (gridId) return this.fail(gridId);
+    const attachAlgo = attachAlgoReason(intent.attachAlgo);
+    if (attachAlgo) return this.fail(attachAlgo);
+
+    const accountRoute = accountRouteReason(intent.accountRoute);
     if (accountRoute) return this.fail(accountRoute);
-
-    const credentialBody = credentialBodyReason(intent);
+    const credentialBody = credentialBodyReason(intent.credentialBody);
     if (credentialBody) return this.fail(credentialBody);
-
-    const spotOnly = spotOnlyReason(intent);
+    const spotOnly = spotOnlyReason(intent.spotOnly);
     if (spotOnly) return this.fail(spotOnly);
-
-    const sideEffect = sideEffectReason(intent);
+    const sideEffect = sideEffectReason(intent.sideEffect);
     if (sideEffect) return this.fail(sideEffect);
-
-    const feeCurrency = feeCurrencyReason(intent);
+    const feeCurrency = feeCurrencyReason(intent.feeCurrency);
     if (feeCurrency) return this.fail(feeCurrency);
-
-    const brokerAttribution = brokerAttributionReason(intent);
+    const brokerAttribution = brokerAttributionReason(intent.brokerAttribution);
     if (brokerAttribution) return this.fail(brokerAttribution);
-
-    const orderLink = orderLinkReason(intent);
+    const orderLink = orderLinkReason(intent.orderLink);
     if (orderLink) return this.fail(orderLink);
 
-    const positionsAlias = positionsAliasReason(intent);
+    const positionsAlias = positionsAliasReason(intent.positions);
     if (positionsAlias) return this.fail(positionsAlias);
-
-    const portfolioAlias = portfolioAliasReason(intent);
+    const portfolioAlias = portfolioAliasReason(intent.portfolio);
     if (portfolioAlias) return this.fail(portfolioAlias);
-
-    const equityAlias = equityAliasReason(intent);
+    const equityAlias = equityAliasReason(intent.equity);
     if (equityAlias) return this.fail(equityAlias);
-
-    const navAlias = navAliasReason(intent);
+    const navAlias = navAliasReason(intent.nav);
     if (navAlias) return this.fail(navAlias);
-
-    const assetsAlias = assetsAliasReason(intent);
+    const assetsAlias = assetsAliasReason(intent.assets);
     if (assetsAlias) return this.fail(assetsAlias);
-
-    const holdingsAlias = holdingsAliasReason(intent);
+    const holdingsAlias = holdingsAliasReason(intent.holdings);
     if (holdingsAlias) return this.fail(holdingsAlias);
 
-    const orderBatch = orderBatchReason(intent);
+    const orderBatch = orderBatchReason(intent.orderBatch);
     if (orderBatch) return this.fail(orderBatch);
-
-    const orderSpan = orderSpanReason(intent);
+    const orderSpan = orderSpanReason(intent.orderSpan);
     if (orderSpan) return this.fail(orderSpan);
-
-    const orderTrace = orderTraceReason(intent);
+    const orderTrace = orderTraceReason(intent.orderTrace);
     if (orderTrace) return this.fail(orderTrace);
-
-    const orderRequest = orderRequestReason(intent);
+    const orderRequest = orderRequestReason(intent.orderRequest);
     if (orderRequest) return this.fail(orderRequest);
-
-    const orderSession = orderSessionReason(intent);
+    const orderSession = orderSessionReason(intent.orderSession);
     if (orderSession) return this.fail(orderSession);
-
-    const orderContext = orderContextReason(intent);
+    const orderContext = orderContextReason(intent.orderContext);
     if (orderContext) return this.fail(orderContext);
-
-    const orderCorrelation = orderCorrelationReason(intent);
+    const orderCorrelation = orderCorrelationReason(intent.orderCorrelation);
     if (orderCorrelation) return this.fail(orderCorrelation);
-
-    const orderText = orderTextReason(intent);
+    const orderText = orderTextReason(intent.orderText);
     if (orderText) return this.fail(orderText);
-
-    const orderTitle = orderTitleReason(intent);
+    const orderTitle = orderTitleReason(intent.orderTitle);
     if (orderTitle) return this.fail(orderTitle);
-
-    const orderHeader = orderHeaderReason(intent);
+    const orderHeader = orderHeaderReason(intent.orderHeader);
     if (orderHeader) return this.fail(orderHeader);
-
-    const orderFooter = orderFooterReason(intent);
+    const orderFooter = orderFooterReason(intent.orderFooter);
     if (orderFooter) return this.fail(orderFooter);
-
-    const orderCaption = orderCaptionReason(intent);
+    const orderCaption = orderCaptionReason(intent.orderCaption);
     if (orderCaption) return this.fail(orderCaption);
-
-    const orderDescription = orderDescriptionReason(intent);
+    const orderDescription = orderDescriptionReason(intent.orderDescription);
     if (orderDescription) return this.fail(orderDescription);
-
-    const orderSummary = orderSummaryReason(intent);
+    const orderSummary = orderSummaryReason(intent.orderSummary);
     if (orderSummary) return this.fail(orderSummary);
-
-    const orderAbstract = orderAbstractReason(intent);
+    const orderAbstract = orderAbstractReason(intent.orderAbstract);
     if (orderAbstract) return this.fail(orderAbstract);
-
-    const orderSynopsis = orderSynopsisReason(intent);
+    const orderSynopsis = orderSynopsisReason(intent.orderSynopsis);
     if (orderSynopsis) return this.fail(orderSynopsis);
-
-    const orderOutline = orderOutlineReason(intent);
+    const orderOutline = orderOutlineReason(intent.orderOutline);
     if (orderOutline) return this.fail(orderOutline);
-
-    const orderPreview = orderPreviewReason(intent);
+    const orderPreview = orderPreviewReason(intent.orderPreview);
     if (orderPreview) return this.fail(orderPreview);
-
-    const orderOverview = orderOverviewReason(intent);
+    const orderOverview = orderOverviewReason(intent.orderOverview);
     if (orderOverview) return this.fail(orderOverview);
-
-    const orderReview = orderReviewReason(intent);
+    const orderReview = orderReviewReason(intent.orderReview);
     if (orderReview) return this.fail(orderReview);
-
-    const orderDigest = orderDigestReason(intent);
+    const orderDigest = orderDigestReason(intent.orderDigest);
     if (orderDigest) return this.fail(orderDigest);
-
-    const orderFingerprint = orderFingerprintReason(intent);
+    const orderFingerprint = orderFingerprintReason(intent.orderFingerprint);
     if (orderFingerprint) return this.fail(orderFingerprint);
-
-    const orderSignature = orderSignatureReason(intent);
+    const orderSignature = orderSignatureReason(intent.orderSignature);
     if (orderSignature) return this.fail(orderSignature);
-
-    const orderOrigin = orderOriginReason(intent);
+    const orderOrigin = orderOriginReason(intent.orderOrigin);
     if (orderOrigin) return this.fail(orderOrigin);
-
-    const orderProvenance = orderProvenanceReason(intent);
+    const orderProvenance = orderProvenanceReason(intent.orderProvenance);
     if (orderProvenance) return this.fail(orderProvenance);
-
-    const orderReference = orderReferenceReason(intent);
+    const orderReference = orderReferenceReason(intent.orderReference);
     if (orderReference) return this.fail(orderReference);
-
-    const orderAnnotation = orderAnnotationReason(intent);
+    const orderAnnotation = orderAnnotationReason(intent.orderAnnotation);
     if (orderAnnotation) return this.fail(orderAnnotation);
-
-    const orderAttribution = orderAttributionReason(intent);
+    const orderAttribution = orderAttributionReason(intent.orderAttribution);
     if (orderAttribution) return this.fail(orderAttribution);
-
-    const orderBody = orderBodyReason(intent);
+    const orderBody = orderBodyReason(intent.orderBody);
     if (orderBody) return this.fail(orderBody);
-
-    const orderMetadata = orderMetadataReason(intent);
+    const orderMetadata = orderMetadataReason(intent.orderMetadata);
     if (orderMetadata) return this.fail(orderMetadata);
-
-    const orderPayload = orderPayloadReason(intent);
+    const orderPayload = orderPayloadReason(intent.orderPayload);
     if (orderPayload) return this.fail(orderPayload);
-
-    const orderUrgency = orderUrgencyReason(intent);
+    const orderUrgency = orderUrgencyReason(intent.orderUrgency);
     if (orderUrgency) return this.fail(orderUrgency);
-
-    const orderVisibility = orderVisibilityReason(intent);
+    const orderVisibility = orderVisibilityReason(intent.orderVisibility);
     if (orderVisibility) return this.fail(orderVisibility);
-
-    const orderAudience = orderAudienceReason(intent);
+    const orderAudience = orderAudienceReason(intent.orderAudience);
     if (orderAudience) return this.fail(orderAudience);
-
-    const orderScope = orderScopeReason(intent);
+    const orderScope = orderScopeReason(intent.orderScope);
     if (orderScope) return this.fail(orderScope);
-
-    const orderCustom = orderCustomReason(intent);
+    const orderCustom = orderCustomReason(intent.orderCustom);
     if (orderCustom) return this.fail(orderCustom);
-
-    const orderAlgo = orderAlgoReason(intent);
+    const orderAlgo = orderAlgoReason(intent.orderAlgo);
     if (orderAlgo) return this.fail(orderAlgo);
-
-    const orderStrategy = orderStrategyReason(intent);
+    const orderStrategy = orderStrategyReason(intent.orderStrategy);
     if (orderStrategy) return this.fail(orderStrategy);
-
-    const orderTactic = orderTacticReason(intent);
+    const orderTactic = orderTacticReason(intent.orderTactic);
     if (orderTactic) return this.fail(orderTactic);
-
-    const orderTemplate = orderTemplateReason(intent);
+    const orderTemplate = orderTemplateReason(intent.orderTemplate);
     if (orderTemplate) return this.fail(orderTemplate);
-
-    const orderKind = orderKindReason(intent);
+    const orderKind = orderKindReason(intent.orderKind);
     if (orderKind) return this.fail(orderKind);
-
-    const orderLeg = orderLegReason(intent);
+    const orderLeg = orderLegReason(intent.orderLeg);
     if (orderLeg) return this.fail(orderLeg);
-
-    const orderSubject = orderSubjectReason(intent);
+    const orderSubject = orderSubjectReason(intent.orderSubject);
     if (orderSubject) return this.fail(orderSubject);
-
-    const orderUuid = orderUuidReason(intent);
+    const orderUuid = orderUuidReason(intent.orderUuid);
     if (orderUuid) return this.fail(orderUuid);
-
-    const orderVersion = orderVersionReason(intent);
+    const orderVersion = orderVersionReason(intent.orderVersion);
     if (orderVersion) return this.fail(orderVersion);
-
-    const orderWeight = orderWeightReason(intent);
+    const orderWeight = orderWeightReason(intent.orderWeight);
     if (orderWeight) return this.fail(orderWeight);
-
-    const orderWindow = orderWindowReason(intent);
+    const orderWindow = orderWindowReason(intent.orderWindow);
     if (orderWindow) return this.fail(orderWindow);
-
-    const orderZone = orderZoneReason(intent);
+    const orderZone = orderZoneReason(intent.orderZone);
     if (orderZone) return this.fail(orderZone);
-
-    const orderLocale = orderLocaleReason(intent);
+    const orderLocale = orderLocaleReason(intent.orderLocale);
     if (orderLocale) return this.fail(orderLocale);
-
-    const orderRegion = orderRegionReason(intent);
+    const orderRegion = orderRegionReason(intent.orderRegion);
     if (orderRegion) return this.fail(orderRegion);
-
-    const orderTimezone = orderTimezoneReason(intent);
+    const orderTimezone = orderTimezoneReason(intent.orderTimezone);
     if (orderTimezone) return this.fail(orderTimezone);
-
-    const orderCurrency = orderCurrencyReason(intent);
+    const orderCurrency = orderCurrencyReason(intent.orderCurrency);
     if (orderCurrency) return this.fail(orderCurrency);
-
-    const orderDevice = orderDeviceReason(intent);
+    const orderDevice = orderDeviceReason(intent.orderDevice);
     if (orderDevice) return this.fail(orderDevice);
-
-    const orderPlatform = orderPlatformReason(intent);
+    const orderPlatform = orderPlatformReason(intent.orderPlatform);
     if (orderPlatform) return this.fail(orderPlatform);
-
-    const orderSibling = orderSiblingReason(intent);
+    const orderSibling = orderSiblingReason(intent.orderSibling);
     if (orderSibling) return this.fail(orderSibling);
-
-    const orderParent = orderParentReason(intent);
+    const orderParent = orderParentReason(intent.orderParent);
     if (orderParent) return this.fail(orderParent);
-
-    const orderChild = orderChildReason(intent);
+    const orderChild = orderChildReason(intent.orderChild);
     if (orderChild) return this.fail(orderChild);
-
-    const orderRoot = orderRootReason(intent);
+    const orderRoot = orderRootReason(intent.orderRoot);
     if (orderRoot) return this.fail(orderRoot);
 
     const twoHundredThree = orderTwoHundredThreeReason(
@@ -1202,17 +1000,99 @@ export class OrderManager {
     const inventoryReserve = inventoryReserveSellReason(intent, this.positions);
     if (inventoryReserve) return this.fail(inventoryReserve);
 
-    // ... rest of the method remains the same as original, risk evaluation, adapter call, etc.
-    // (truncated for this demonstration; in real the full original logic follows)
-    const riskState: RiskState = { /* existing */ };
-    const risk = evaluateRisk(intent, riskState);
-    if (risk) return this.fail(risk);
+    const dailyBuy = dailyBuyNotionalReason(intent, this.seen);
+    if (dailyBuy) return this.fail(dailyBuy);
+    const dailyBuyPerSymbol = dailyBuyNotionalPerSymbolReason(intent, this.seen);
+    if (dailyBuyPerSymbol) return this.fail(dailyBuyPerSymbol);
+    const hourlyBuy = hourlyBuyNotionalReason(intent, this.seen);
+    if (hourlyBuy) return this.fail(hourlyBuy);
+    const hourlyBuyPerSymbol = hourlyBuyNotionalPerSymbolReason(intent, this.seen);
+    if (hourlyBuyPerSymbol) return this.fail(hourlyBuyPerSymbol);
 
-    // Adapter call would be here in full file
-    return this.fail("full implementation preserved in real push");
+    const dailySell = dailySellNotionalReason(intent, this.seen);
+    if (dailySell) return this.fail(dailySell);
+    const dailySellPerSymbol = dailySellNotionalPerSymbolReason(intent, this.seen);
+    if (dailySellPerSymbol) return this.fail(dailySellPerSymbol);
+    const hourlySell = hourlySellNotionalReason(intent, this.seen);
+    if (hourlySell) return this.fail(hourlySell);
+    const hourlySellPerSymbol = hourlySellNotionalPerSymbolReason(intent, this.seen);
+    if (hourlySellPerSymbol) return this.fail(hourlySellPerSymbol);
+
+    const dailyTradeCap = dailyTradeCapPerSymbolReason(intent, this.seen);
+    if (dailyTradeCap) return this.fail(dailyTradeCap);
+
+    const openSlots = openSlotReason(intent, this.seen);
+    if (openSlots) return this.fail(openSlots);
+
+    const rejectBurst = rejectBurstReason(this.seen);
+    if (rejectBurst) return this.fail(rejectBurst);
+    const rejectBurstPerSymbol = rejectBurstPerSymbolReason(intent, this.seen);
+    if (rejectBurstPerSymbol) return this.fail(rejectBurstPerSymbol);
+
+    const sameSide = sameSideCooldownReason(intent, this.seen);
+    if (sameSide) return this.fail(sameSide);
+    const samePrice = samePriceWorkingReason(intent, this.seen);
+    if (samePrice) return this.fail(samePrice);
+    const rungSpacing = rungSpacingReason(intent, this.seen);
+    if (rungSpacing) return this.fail(rungSpacing);
+    const selfCross = selfCrossReason(intent, this.seen);
+    if (selfCross) return this.fail(selfCross);
+
+    const consecutiveBuys = consecutiveBuysReason(intent, this.seen);
+    if (consecutiveBuys) return this.fail(consecutiveBuys);
+    const averageDown = averageDownReason(intent, this.seen);
+    if (averageDown) return this.fail(averageDown);
+    const chaseUp = chaseUpReason(intent, this.seen);
+    if (chaseUp) return this.fail(chaseUp);
+    const lossReentry = lossReentryReason(intent, this.seen);
+    if (lossReentry) return this.fail(lossReentry);
+
+    const limitBand = limitPriceBandReason(intent);
+    if (limitBand) return this.fail(limitBand);
+    const staleQuote = staleMarketQuoteReason(intent);
+    if (staleQuote) return this.fail(staleQuote);
+    const unpriced = unpricedMarketReason(intent);
+    if (unpriced) return this.fail(unpriced);
+    const crossMark = crossMarkReason(intent);
+    if (crossMark) return this.fail(crossMark);
+
+    const sellDust = sellDustRemainderReason(intent, this.positions);
+    if (sellDust) return this.fail(sellDust);
+
+    const order = await this.adapter.placeOrder({
+      symbol,
+      side,
+      amount: intent.amount,
+      type,
+      price: intent.price,
+      clientOrderId: intent.clientOrderId,
+    });
+
+    this.seen.push(order);
+    this.updatePositions(order);
+    return { ok: true, order };
   }
 
-  private fail(reason: string) {
-    return { ok: false as const, reason };
+  private updatePositions(order: UnifiedOrder) {
+    if (order.side === "buy") {
+      const existing = this.positions[order.symbol] ?? { amount: 0, cost: 0 };
+      existing.amount += order.amount;
+      existing.cost += order.amount * (order.price ?? 0);
+      this.positions[order.symbol] = existing;
+    } else {
+      const existing = this.positions[order.symbol];
+      if (existing) {
+        existing.amount -= order.amount;
+        if (existing.amount <= 1e-8) delete this.positions[order.symbol];
+      }
+    }
+    this.onPortfolioChange?.(this.snapshot());
+  }
+
+  snapshot() {
+    return {
+      positions: this.positions,
+      working: this.seen.filter((o) => o.status === "open"),
+    };
   }
 }
