@@ -15,6 +15,7 @@ import { applyHardStops, evaluateRisk, type RiskState } from "@/lib/risk";
 import { orderTwoHundredTwentyTwoReason } from "./order-two-hundred-twenty-two";
 import { orderTwoHundredTwentyThreeReason } from "./order-two-hundred-twenty-three";
 import { orderTwoHundredTwentyFourReason } from "./order-two-hundred-twenty-four";
+import { orderTwoHundredTwentyFiveReason } from "./order-two-hundred-twenty-five";
 
 export type OrderIntent = {
   symbol: string;
@@ -37,6 +38,9 @@ export type OrderIntent = {
   twoHundredTwentyFour?: unknown;
   orderTwoHundredTwentyFour?: unknown;
   clientTwoHundredTwentyFour?: unknown;
+  twoHundredTwentyFive?: unknown;
+  orderTwoHundredTwentyFive?: unknown;
+  clientTwoHundredTwentyFive?: unknown;
   // ... additional fields as needed
 };
 
@@ -72,6 +76,13 @@ export class OrderManager {
       intent.clientTwoHundredTwentyFour,
     );
     if (twoHundredTwentyFour) return this.fail(twoHundredTwentyFour);
+
+    const twoHundredTwentyFive = orderTwoHundredTwentyFiveReason(
+      intent.twoHundredTwentyFive,
+      intent.orderTwoHundredTwentyFive,
+      intent.clientTwoHundredTwentyFive,
+    );
+    if (twoHundredTwentyFive) return this.fail(twoHundredTwentyFive);
 
     // Proceed to adapter (paper or live)
     const order = await this.adapter.placeOrder({
