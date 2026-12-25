@@ -16,6 +16,7 @@ import { orderTwoHundredTwentyTwoReason } from "./order-two-hundred-twenty-two";
 import { orderTwoHundredTwentyThreeReason } from "./order-two-hundred-twenty-three";
 import { orderTwoHundredTwentyFourReason } from "./order-two-hundred-twenty-four";
 import { orderTwoHundredTwentyFiveReason } from "./order-two-hundred-twenty-five";
+import { orderTwoHundredTwentySixReason } from "./order-two-hundred-twenty-six";
 
 export type OrderIntent = {
   symbol: string;
@@ -41,6 +42,9 @@ export type OrderIntent = {
   twoHundredTwentyFive?: unknown;
   orderTwoHundredTwentyFive?: unknown;
   clientTwoHundredTwentyFive?: unknown;
+  twoHundredTwentySix?: unknown;
+  orderTwoHundredTwentySix?: unknown;
+  clientTwoHundredTwentySix?: unknown;
   // ... additional fields as needed
 };
 
@@ -83,6 +87,13 @@ export class OrderManager {
       intent.clientTwoHundredTwentyFive,
     );
     if (twoHundredTwentyFive) return this.fail(twoHundredTwentyFive);
+
+    const twoHundredTwentySix = orderTwoHundredTwentySixReason(
+      intent.twoHundredTwentySix,
+      intent.orderTwoHundredTwentySix,
+      intent.clientTwoHundredTwentySix,
+    );
+    if (twoHundredTwentySix) return this.fail(twoHundredTwentySix);
 
     // Proceed to adapter (paper or live)
     const order = await this.adapter.placeOrder({
