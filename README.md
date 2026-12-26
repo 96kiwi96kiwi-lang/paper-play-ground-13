@@ -41,7 +41,7 @@ Momentum, mean-reversion, RSI, and a fee-aware grid with inventory ladder, reser
 
 ## Current status
 
-**Hour 1 (odd, 2026-12-26):** OrderManager.submit now also enforces the order-two-hundred-twenty-nine metadata floor. A present `twoHundredTwentyNine`, `orderTwoHundredTwentyNine`, or `clientTwoHundredTwentyNine` is refused before any adapter (matching the prior two-hundred-twenty-eight pattern). Dummy metadata floors extended. Default remains paper. No secrets. No live without server-side owner credentials.
+**Hour 3 (odd, 2026-12-26):** OrderManager.submit now also enforces the order-two-hundred-thirty metadata floor. A present `twoHundredThirty`, `orderTwoHundredThirty`, or `clientTwoHundredThirty` is refused before any adapter (matching the prior two-hundred-twenty-nine pattern). Dummy metadata floors extended. Default remains paper. No secrets. No live without server-side owner credentials.
 
 ## Never
 
